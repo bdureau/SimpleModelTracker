@@ -40,6 +40,11 @@ public class GlobalConfig {
 
     private int telemetryVoice = 0;
 
+    // index in AppConfigData.getItemsAnnounceInterval(): 2 = 15 s (previous fixed value)
+    private int announceInterval = 2;
+    // index in AppConfigData.getItemsDistanceMinChange(): 0 = always announce
+    private int distanceMinChange = 0;
+
     //map color
     private int mapColor = 0;
 
@@ -73,6 +78,8 @@ public class GlobalConfig {
         say_warning_event = false;
         say_liftoff_event = false;
         telemetryVoice = 0;
+        announceInterval = 2;
+        distanceMinChange = 0;
         rocketLatitude = 0.0f;
         rocketLongitude = 0.0f;
         //allowManualRecording = true;
@@ -150,6 +157,10 @@ public class GlobalConfig {
             int telemetryVoice = appConfig.getInt("telemetryVoice", 0);
             setTelemetryVoice(telemetryVoice);
 
+            //voice announcements
+            setAnnounceInterval(appConfig.getInt("announceInterval", 2));
+            setDistanceMinChange(appConfig.getInt("distanceMinChange", 0));
+
             //rocketLatitude
             float rocketLatitude = appConfig.getFloat("rocketLatitude", 0.0f);
             setRocketLatitude(rocketLatitude);
@@ -184,10 +195,13 @@ public class GlobalConfig {
         edit.putBoolean("say_warning_event", getWarning_event());
         edit.putBoolean("say_liftoff_event", getLiftOff_event());
         edit.putInt("telemetryVoice", getTelemetryVoice());
+        edit.putInt("announceInterval", getAnnounceInterval());
+        edit.putInt("distanceMinChange", getDistanceMinChange());
         edit.putFloat("rocketLatitude", getRocketLatitude());
         edit.putFloat("rocketLongitude", getRocketLongitude());
 
-        edit.commit();
+        // apply() writes to the disk in the background: the values are available at once
+        edit.apply();
 
     }
 
@@ -346,6 +360,39 @@ public class GlobalConfig {
 
     public int getTelemetryVoice() {
         return telemetryVoice;
+    }
+
+    public int getAnnounceInterval() {
+        return announceInterval;
+    }
+
+    public void setAnnounceInterval(int value) {
+        if (value >= 0 && value < AppConfigData.ANNOUNCE_INTERVALS_S.length)
+            announceInterval = value;
+    }
+
+    // interval between two distance / "not connected" announcements in ms
+    public long getAnnounceIntervalMs() {
+        return AppConfigData.ANNOUNCE_INTERVALS_S[announceInterval] * 1000L;
+    }
+
+    public int getDistanceMinChange() {
+        return distanceMinChange;
+    }
+
+    public void setDistanceMinChange(int value) {
+        if (value >= 0 && value < AppConfigData.DISTANCE_MIN_CHANGES.length)
+            distanceMinChange = value;
+    }
+
+    // minimum change of the distance, in the application units, to announce it again (0 = always)
+    public int getDistanceMinChangeValue() {
+        return AppConfigData.DISTANCE_MIN_CHANGES[distanceMinChange];
+    }
+
+    // true if the application units are feet
+    public boolean useFeet() {
+        return units == 1;
     }
 
     public void setRocketLatitude(float value) {

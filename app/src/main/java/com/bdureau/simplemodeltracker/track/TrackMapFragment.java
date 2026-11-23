@@ -8,12 +8,14 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 
 import com.bdureau.simplemodeltracker.BuildConfig;
 import com.bdureau.simplemodeltracker.ConsoleApplication;
 import com.bdureau.simplemodeltracker.R;
+import com.bdureau.simplemodeltracker.config.AppConfigData;
 
 import org.osmdroid.api.IMapController;
 import org.osmdroid.config.Configuration;
@@ -39,16 +41,25 @@ public class TrackMapFragment extends Fragment {
     private TextView textViewdistance;
 
     public void setDistance(String value) {
-        textViewdistance.setText(value);
+        if (textViewdistance != null)
+            textViewdistance.setText(value);
     }
 
-    public TrackMapFragment(ConsoleApplication pBT) {
-        myBT = pBT;
+    // Android recreates fragments with the empty constructor: no parameter here
+    public TrackMapFragment() {
+    }
+
+    // icon of the tracked model, chosen in the application settings
+    private void updateModelIcon() {
+        if (markerDest != null && myBT != null && getContext() != null)
+            markerDest.setIcon(ContextCompat.getDrawable(getContext(),
+                    AppConfigData.getModelIcon(myBT.getAppConf().getModelType())));
     }
 
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        myBT = (ConsoleApplication) requireActivity().getApplication();
         Configuration.getInstance().load(this.getContext(),
                 PreferenceManager.getDefaultSharedPreferences(this.getContext()));
         Configuration.getInstance().setUserAgentValue(BuildConfig.APPLICATION_ID);
@@ -62,22 +73,12 @@ public class TrackMapFragment extends Fragment {
         mMap.setMultiTouchControls(true);
 
         marker = new Marker(mMap);
-        marker.setIcon(getResources().getDrawable(R.drawable.ic_person_map));
+        marker.setIcon(ContextCompat.getDrawable(requireContext(), R.drawable.ic_person_map));
         mMap.getOverlays().add(marker);
 
 
         markerDest = new Marker(mMap);
-        if (myBT.getAppConf().getModelType() == 0) {
-            markerDest.setIcon(getResources().getDrawable(R.drawable.ic_rocket_map));
-        } else if(myBT.getAppConf().getModelType() == 1) {
-            markerDest.setIcon(getResources().getDrawable(R.drawable.ic_boat_map));
-        } else if(myBT.getAppConf().getModelType() == 2) {
-            markerDest.setIcon(getResources().getDrawable(R.drawable.ic_car_map));
-        } else if(myBT.getAppConf().getModelType() == 3) {
-            markerDest.setIcon(getResources().getDrawable(R.drawable.ic_hot_air_balloon_map));
-        } else if(myBT.getAppConf().getModelType() == 4) {
-            markerDest.setIcon(getResources().getDrawable(R.drawable.ic_plane_map));
-        }
+        updateModelIcon();
         mMap.getOverlays().add(markerDest);
 
         polyline = new Polyline();
@@ -97,9 +98,23 @@ public class TrackMapFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        ViewCreated = false;
+        if (mMap != null)
+            mMap.onDetach();
+        mMap = null;
+        mapController = null;
+        marker = null;
+        markerDest = null;
+        polyline = null;
+        textViewdistance = null;
+    }
+
     public void updateMap(double latitude, double longitude, double rocketLatitude, double rocketLongitude) {
         GeoPoint dest = new GeoPoint(rocketLatitude, rocketLongitude);
-        if (mMap != null) {
+        if (mMap != null && mapController != null) {
             //tabPage1
             GeoPoint latLng = new GeoPoint(latitude, longitude);
             mapController.setCenter(latLng);
@@ -133,8 +148,10 @@ public class TrackMapFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        Configuration.getInstance().load(getView().getContext(),
-                PreferenceManager.getDefaultSharedPreferences(getView().getContext()));
+        Configuration.getInstance().load(requireContext(),
+                PreferenceManager.getDefaultSharedPreferences(requireContext()));
+        // the model type may have been changed in the settings
+        updateModelIcon();
         if (mMap != null) {
             mMap.onResume();
         } else {
@@ -145,8 +162,8 @@ public class TrackMapFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        Configuration.getInstance().save(getView().getContext(),
-                PreferenceManager.getDefaultSharedPreferences(getView().getContext()));
+        Configuration.getInstance().save(requireContext(),
+                PreferenceManager.getDefaultSharedPreferences(requireContext()));
         if (mMap != null) {
             mMap.onPause();
         }

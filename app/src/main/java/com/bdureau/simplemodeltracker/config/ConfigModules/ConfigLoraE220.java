@@ -836,7 +836,7 @@ public class ConfigLoraE220 extends AppCompatActivity {
             if (mPhysicaloid.isOpened())
                 new getAllConfigAsyc().execute();
             else
-                msg("Not connected!!");
+                msg(getString(R.string.module_not_connected));
         }
     }
 

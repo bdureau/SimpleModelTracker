@@ -1,9 +1,7 @@
 package com.bdureau.simplemodeltracker.config.AppConfig;
 
-import android.os.Build;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
-import android.speech.tts.Voice;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,34 +10,32 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.Spinner;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 
 import com.bdureau.simplemodeltracker.ConsoleApplication;
+import com.bdureau.simplemodeltracker.LanguageHelper;
 import com.bdureau.simplemodeltracker.R;
 import com.bdureau.simplemodeltracker.config.AppConfigData;
 
-import java.util.Locale;
-
 public class AppConfig2Fragment extends Fragment {
     private CheckBox cbConnectedDisconnectedEvent, cbDistanceEvent;
-    private CheckBox  cbAcquisitionSatelliteEvent, cbNotConnectedEvent;
+    private CheckBox cbAcquisitionSatelliteEvent, cbNotConnectedEvent;
+    private Spinner spAnnounceInterval, spDistanceMinChange;
 
     private ConsoleApplication BT;
     private Button btnTestVoice;
     private TextToSpeech mTTS;
     private Spinner spTelemetryVoice;
     private int nbrVoices = 0;
+    // voices received before the view was created
+    private String[] pendingVoices = null;
     boolean ViewCreated = false;
     private AppConfigData appConfigData;
 
-    public AppConfig2Fragment(ConsoleApplication lBT,
-                              AppConfigData cfgData) {
-        BT = lBT;
-        appConfigData = cfgData;
+    // Android recreates fragments with the empty constructor: no parameter here
+    public AppConfig2Fragment() {
     }
 
     public boolean getConnectedDisconnectedEvent() {
@@ -74,16 +70,34 @@ public class AppConfig2Fragment extends Fragment {
         cbNotConnectedEvent.setChecked(value);
     }
 
-    public void setVoices(String itemsVoices[]) {
+    public int getAnnounceInterval() {
+        return spAnnounceInterval.getSelectedItemPosition();
+    }
+
+    public void setAnnounceInterval(int value) {
+        spAnnounceInterval.setSelection(value);
+    }
+
+    public int getDistanceMinChange() {
+        return spDistanceMinChange.getSelectedItemPosition();
+    }
+
+    public void setDistanceMinChange(int value) {
+        spDistanceMinChange.setSelection(value);
+    }
+
+    public void setVoices(String[] itemsVoices) {
+        if (!ViewCreated || getActivity() == null) {
+            pendingVoices = itemsVoices;
+            return;
+        }
         nbrVoices = itemsVoices.length;
-        ArrayAdapter<String> adapterVoice = new ArrayAdapter<String>(this.getActivity(),
+        ArrayAdapter<String> adapterVoice = new ArrayAdapter<String>(getActivity(),
                 android.R.layout.simple_spinner_dropdown_item, itemsVoices);
         spTelemetryVoice.setAdapter(adapterVoice);
         if (BT.getAppConf().getTelemetryVoice() < nbrVoices)
             spTelemetryVoice.setSelection(BT.getAppConf().getTelemetryVoice());
     }
-
-
 
     public void setTelemetryVoice(int value) {
         if (value < nbrVoices)
@@ -91,18 +105,19 @@ public class AppConfig2Fragment extends Fragment {
     }
 
     public int getTelemetryVoice() {
-        return (int) this.spTelemetryVoice.getSelectedItemId();
+        int pos = this.spTelemetryVoice.getSelectedItemPosition();
+        return (pos >= 0) ? pos : 0;
     }
 
     public boolean isViewCreated() {
         return ViewCreated;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        BT = (ConsoleApplication) requireActivity().getApplication();
+        appConfigData = new AppConfigData(requireContext());
 
         View view = inflater.inflate(R.layout.fragment_app_config_tab2, container, false);
         cbConnectedDisconnectedEvent = (CheckBox) view.findViewById(R.id.checkBoxAllowTelemetryEvent1);
@@ -117,100 +132,65 @@ public class AppConfig2Fragment extends Fragment {
         cbDistanceEvent.setChecked(BT.getAppConf().getDistance_event());
         cbNotConnectedEvent.setChecked(BT.getAppConf().getNotConnected_event());
 
+        // interval between two announcements
+        spAnnounceInterval = (Spinner) view.findViewById(R.id.spinnerAnnounceInterval);
+        spAnnounceInterval.setAdapter(new ArrayAdapter<String>(requireActivity(),
+                android.R.layout.simple_spinner_dropdown_item, appConfigData.getItemsAnnounceInterval()));
+        spAnnounceInterval.setSelection(BT.getAppConf().getAnnounceInterval());
 
+        // minimum change of the distance to announce it again
+        spDistanceMinChange = (Spinner) view.findViewById(R.id.spinnerDistanceMinChange);
+        spDistanceMinChange.setAdapter(new ArrayAdapter<String>(requireActivity(),
+                android.R.layout.simple_spinner_dropdown_item, appConfigData.getItemsDistanceMinChange()));
+        spDistanceMinChange.setSelection(BT.getAppConf().getDistanceMinChange());
 
         btnTestVoice = (Button) view.findViewById(R.id.butTestVoice);
         btnTestVoice.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (mTTS != null)
+                    mTTS.shutdown();
                 //init text to speech
                 mTTS = new TextToSpeech(getContext(), new TextToSpeech.OnInitListener() {
                     @Override
                     public void onInit(int status) {
-                        if (status == TextToSpeech.SUCCESS) {
-                            int result = 0;
-
-                            if (Locale.getDefault().getLanguage().equals("en"))
-                                //result = mTTS.setLanguage(Locale.ENGLISH);
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else if (Locale.getDefault().getLanguage().equals("fr"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else if (Locale.getDefault().getLanguage().equals("es"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                                //result = mTTS.setLanguage(Locale.FRENCH);
-                            else if (Locale.getDefault().getLanguage().equals("tr"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else if (Locale.getDefault().getLanguage().equals("nl"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else if (Locale.getDefault().getLanguage().equals("it"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else if (Locale.getDefault().getLanguage().equals("hu"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else if (Locale.getDefault().getLanguage().equals("ru"))
-                                result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                            else
-                                result = mTTS.setLanguage(Locale.ENGLISH);
-
-
-                            Log.d("Voice", BT.getAppConf().getTelemetryVoice() + "");
-                            try {
-                                for (Voice tmpVoice : mTTS.getVoices()) {
-                                    Log.d("Voice", tmpVoice.getName());
-                                    if (tmpVoice.getName().equals(spTelemetryVoice.getSelectedItem().toString())) {
-                                        mTTS.setVoice(tmpVoice);
-                                        Log.d("Voice", "Found voice");
-                                        break;
-                                    }
-                                }
-                            } catch (Exception e) {
-                                msg(Locale.getDefault().getLanguage());
-                            }
-
-                            mTTS.setPitch(1.0f);
-                            mTTS.setSpeechRate(1.0f);
-                            if (Locale.getDefault().getLanguage().equals("en"))
-                                mTTS.speak("Bearaltimeter altimeters are the best", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("fr"))
-                                mTTS.speak("Les altimètres Bearaltimeter sont les meilleurs", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("es"))
-                                mTTS.speak("Los altimietros Bearaltimeter son los mejores", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("it"))
-                                mTTS.speak("Gli altimetri Bearaltimeter sono i migliori", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("tr"))
-                                mTTS.speak("Roket inis yapti", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("nl"))
-                                mTTS.speak("De Bearaltimeter-hoogtemeters zijn de beste", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("hu"))
-                                mTTS.speak("A Bearaltiméter a legjobb", TextToSpeech.QUEUE_FLUSH, null);
-                            if (Locale.getDefault().getLanguage().equals("ru"))
-                                mTTS.speak("Медвежатник - это лучшее", TextToSpeech.QUEUE_FLUSH, null);
-                            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                                Log.e("TTS", "Language not supported");
-                            } else {
-                                //msg(Locale.getDefault().getLanguage());
-                            }
-                        } else {
+                        if (status != TextToSpeech.SUCCESS || !isAdded()) {
                             Log.e("TTS", "Init failed");
+                            return;
                         }
+                        // language and voice exactly as on the main screen
+                        int result = LanguageHelper.setupTts(mTTS, BT.getAppConf(), getTelemetryVoice());
+                        if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED)
+                            Log.e("TTS", "Language not supported");
+                        mTTS.setPitch(1.0f);
+                        mTTS.setSpeechRate(1.0f);
+                        // the sentence is in strings.xml, in the language of the application
+                        mTTS.speak(getString(R.string.tts_test_phrase), TextToSpeech.QUEUE_FLUSH, null, "test");
                     }
                 });
-
             }
         });
         ViewCreated = true;
+        if (pendingVoices != null) {
+            String[] v = pendingVoices;
+            pendingVoices = null;
+            setVoices(v);
+        }
         return view;
     }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        ViewCreated = false;
+    }
+
     @Override
     public void onDestroy() {
         super.onDestroy();
-        //mTTS.shutdown();
-        try {
+        if (mTTS != null) {
             mTTS.shutdown();
-        } catch (Exception e) {
-            e.printStackTrace();
+            mTTS = null;
         }
-    }
-    private void msg(String s) {
-        Toast.makeText(getContext(), s, Toast.LENGTH_LONG).show();
     }
 }

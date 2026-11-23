@@ -13,6 +13,7 @@ import android.webkit.WebView;
 import android.widget.Button;
 
 import com.bdureau.simplemodeltracker.ConsoleApplication;
+import com.bdureau.simplemodeltracker.LanguageHelper;
 import com.bdureau.simplemodeltracker.R;
 
 import java.util.Locale;
@@ -52,27 +53,10 @@ public class HelpActivity extends AppCompatActivity {
         Intent newint = getIntent();
         String FileName = newint.getStringExtra("help_file");
 
-        if(myBT.getAppConf().getApplicationLanguage()==0) {
-            //use phone language
-            try {
-                Log.d("language", Locale.getDefault().getLanguage());
-                if (Locale.getDefault().getLanguage() == "fr")
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_fr.html");
-                else if (Locale.getDefault().getLanguage() == "es")
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_es.html");
-                else if (Locale.getDefault().getLanguage() == "it")
-                    webView.loadUrl("file:///android_asset/help/" + FileName + "_it.html");
-                else
-                    webView.loadUrl("file:///android_asset/help/" + FileName + ".html");
-            } catch (Exception e) {
-                e.printStackTrace();
-                webView.loadUrl("file:///android_asset/help/" + FileName + ".html");
-            }
-        } else {
-            //force it to English
-            webView.loadUrl("file:///android_asset/help/" + FileName + ".html");
-            Log.d("language", "Default it to English");
-        }
+        // help file in the application language (fr, es, it, nl, ru), English otherwise
+        String url = LanguageHelper.getHelpUrl(myBT.getAppConf(), FileName);
+        Log.d("language", url);
+        webView.loadUrl(url);
 
         btnDismiss = (Button) findViewById(R.id.butClose);
         btnDismiss.setOnClickListener(new View.OnClickListener() {

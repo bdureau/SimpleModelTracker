@@ -10,7 +10,7 @@ package com.bdureau.simplemodeltracker;
  *                 audio announcements. Supports USB OTG and Bluetooth serial links.
  *
  * Author:         Bear Instruments / Rocket Telemetry Team
- * Target Platform: Android API 21+ (Compatible with Android 13/14 modern broadcast restrictions)
+ * Target Platform: Android API 23+ (Compatible with Android 13/14 modern broadcast restrictions)
  * =================================================================================================
  */
 import android.Manifest;
@@ -32,13 +32,14 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
-import android.speech.tts.Voice;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -56,6 +57,7 @@ import androidx.viewpager.widget.ViewPager;
 import com.bdureau.simplemodeltracker.Help.AboutActivity;
 import com.bdureau.simplemodeltracker.Help.HelpActivity;
 import com.bdureau.simplemodeltracker.config.AppTabConfigActivity;
+import com.bdureau.simplemodeltracker.config.GlobalConfig;
 import com.bdureau.simplemodeltracker.config.ConfigModules.Config3DR;
 import com.bdureau.simplemodeltracker.config.ConfigModules.ConfigBT;
 import com.bdureau.simplemodeltracker.config.ConfigModules.ConfigLoraE220;
@@ -70,20 +72,30 @@ import org.osmdroid.config.Configuration;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Timer;
-import java.util.TimerTask;
 
 public class MainScreenActivity extends AppCompatActivity {
     public String TAG = "MainScreenActivity";
-    private static ViewPager mViewPager; // it is static to avoid losing the map
+    // not static: a static view leaks the whole activity
+    private ViewPager mViewPager;
     String address = null;
 
     private static final int REQUEST_LOCATION_PERMISSION = 1;
+
+    // messages sent to the handler
+    private static final int MSG_SENTENCE = 1;
+    private static final int MSG_CONNECTION_LOST = 2;
+
+    // no valid GPS fix during this time while connected = "satellite acquisition lost"
+    private static final long SIGNAL_LOST_DELAY_MS = 30000;
+    // the "satellite acquisition lost" message is repeated at most every minute
+    private static final long SIGNAL_LOST_REPEAT_MS = 60000;
+    // the model position is saved at most every 5 s (it was saved for every GPS sentence)
+    private static final long SAVE_POSITION_INTERVAL_MS = 5000;
+    private static final long VOICE_TICK_MS = 1000;
 
     private TextView[] dotsSlide;
     private LinearLayout linearDots;
@@ -100,30 +112,34 @@ public class MainScreenActivity extends AppCompatActivity {
     private Button btnDismiss, butAudio, btnConnect;
     private ConsoleApplication myBT;
     Thread rocketTelemetry;
-    // read by the telemetry thread and the timers: volatile so that every thread sees the change
+    // read by the telemetry thread: volatile so that every thread sees the change
     private volatile boolean telemetry = false;
     private TextToSpeech mTTS;
+    private boolean ttsReady = false;
 
-    private long notConnectedTime = 0;
-    private long lastSpeakNotConnectedTime = 1000;
-
-    private volatile long lastReceivedMessageTime = 0;
-
-    private volatile boolean soundOn = true;
+    private boolean soundOn = true;
     private boolean sateliteAcquisitionCompleteSaid = false;
     Intent locIntent = null;
 
     UsbManager usbManager;
     UsbDevice device;
-    volatile double distance;
-    volatile boolean receiving = false;
-    Timer timerDistance;
-    Timer timerNotReceiving;
+    // distance phone - model, always in meters (converted only for display and voice)
+    double distance;
+    private boolean havePhonePosition = false;
+
+    private final Parser parser = new Parser();
+
+    // voice announcements (all times from SystemClock.elapsedRealtime())
+    private long connectedTime = 0;
+    private long lastFixTime = 0;
+    private long lastSignalLostSpeakTime = 0;
+    private boolean signalLostSaid = false;
+    private long lastDistanceSpeakTime = 0;
+    private double lastSpokenDistance = -1;
+    private long lastNotConnectedSpeakTime = 0;
+    private long lastPositionSaveTime = 0;
 
     public final String ACTION_USB_PERMISSION = "com.bdureau.simplemodeltracker.USB_PERMISSION";
-
-    // Languages for which the text to speech uses the language of the phone
-    private static final List<String> TTS_LANGUAGES = Arrays.asList("en", "fr", "tr", "nl", "es", "it", "hu", "ru");
 
     private final BroadcastReceiver broadcastReceiver = new BroadcastReceiver() { //Broadcast Receiver to automatically start and stop the Serial connection.
         @Override
@@ -149,14 +165,15 @@ public class MainScreenActivity extends AppCompatActivity {
                         }
                         startTelemetry();
                     } else {
+                        msg(getString(R.string.connection_failed));
                         setDisconnectedUI();
                     }
                 } else {
-                    msg("PERM NOT GRANTED");
+                    msg(getString(R.string.usb_permission_denied));
                     setDisconnectedUI();
                 }
             } else if (action.equals(UsbManager.ACTION_USB_DEVICE_ATTACHED)) {
-                msg("I can connect via usb");
+                msg(getString(R.string.usb_device_detected));
                 myBT.setConnectionType("usb");
                 btnConnect.setCompoundDrawablesWithIntrinsicBounds(R.drawable.wifi32x32,
                         0, 0, 0);
@@ -180,54 +197,149 @@ public class MainScreenActivity extends AppCompatActivity {
         @Override
         public void handleMessage(@NonNull Message msg) {
             switch (msg.what) {
-                case 1:
-                    lastReceivedMessageTime = System.currentTimeMillis();
-                    Parser p = new Parser();
+                case MSG_SENTENCE:
+                    String sentence = (String) msg.obj;
                     try {
-                        Location l = p.parse((String) msg.obj);
-                        if (l != null) {
-                            setLatitudeValue(l.getLatitude());
-                            setLongitudeValue(l.getLongitude());
-                            int nbrOfSat = (l.getExtras() != null) ? l.getExtras().getInt("satellites") : 0;
-                            if (!sateliteAcquisitionCompleteSaid && nbrOfSat > 2) {
-                                sateliteAcquisitionCompleteSaid = true;
-                                if (myBT.getAppConf().getAcquisition_satellite_event())
-                                    speak(getString(R.string.sat_acq_complete_msg));
-                            } else if (sateliteAcquisitionCompleteSaid && nbrOfSat < 3) {
-                                sateliteAcquisitionCompleteSaid = false;
-                            }
-
-                            if (tabPage2 != null) {
-                                tabPage2.setLatitudeValue(l.getLatitude() + "");
-                                tabPage2.setLongitudeValue(l.getLongitude() + "");
-                                tabPage2.setHdopVal(l.getAccuracy() + "");
-                                tabPage2.setGPSAltitudeVal(l.getAltitude() + "");
-                                tabPage2.setGPSSpeedVal(l.getSpeed() + "");
-                                tabPage2.setSatellitesVal(nbrOfSat + "");
-                                receiving = true;
-                            } else {
-                                receiving = false;
-                                sateliteAcquisitionCompleteSaid = false;
-                            }
-                        } else {
-                            Log.d(TAG, "Connection lost");
-                            sateliteAcquisitionCompleteSaid = false;
-                            notConnectedTime = System.currentTimeMillis();
-                            if ((notConnectedTime - lastSpeakNotConnectedTime) > 60000) {
-                                if (myBT.getAppConf().getAcquisition_satellite_event())
-                                    speak(getString(R.string.sat_acq_lost_msg));
-                                lastSpeakNotConnectedTime = notConnectedTime;
-                            }
-                        }
+                        String type = Parser.sentenceType(sentence);
+                        if (Parser.TYPE_GGA.equals(type))
+                            onGgaSentence(sentence);
+                        else if (Parser.TYPE_RMC.equals(type) || Parser.TYPE_VTG.equals(type))
+                            onSpeedSentence(sentence);
                     } catch (Exception e) {
-                        e.printStackTrace();
+                        Log.e(TAG, "cannot parse " + sentence, e);
                     }
                     if (tabPage3 != null)
-                        tabPage3.setTrame((String) msg.obj);
+                        tabPage3.setTrame(sentence);
+                    break;
+                case MSG_CONNECTION_LOST:
+                    onConnectionLost();
                     break;
             }
         }
     };
+
+    private void onGgaSentence(String sentence) {
+        Location l = parser.parse(sentence);
+        if (l == null) {
+            // valid sentence but no fix (or bad checksum): the watchdog announces the loss
+            Log.d(TAG, "no fix");
+            sateliteAcquisitionCompleteSaid = false;
+            return;
+        }
+        lastFixTime = SystemClock.elapsedRealtime();
+        signalLostSaid = false;
+        setLatitudeValue(l.getLatitude());
+        setLongitudeValue(l.getLongitude());
+
+        Bundle extras = l.getExtras();
+        int nbrOfSat = (extras != null) ? extras.getInt(Parser.EXTRA_SATELLITES, 0) : 0;
+        if (!sateliteAcquisitionCompleteSaid && nbrOfSat > 2) {
+            sateliteAcquisitionCompleteSaid = true;
+            if (myBT.getAppConf().getAcquisition_satellite_event())
+                speak(getString(R.string.sat_acq_complete_msg));
+        } else if (sateliteAcquisitionCompleteSaid && nbrOfSat < 3) {
+            sateliteAcquisitionCompleteSaid = false;
+        }
+
+        if (tabPage2 != null) {
+            boolean feet = myBT.getAppConf().useFeet();
+            tabPage2.setLatitudeValue(l.getLatitude() + "");
+            tabPage2.setLongitudeValue(l.getLongitude() + "");
+            if (extras != null && extras.containsKey(Parser.EXTRA_HDOP))
+                tabPage2.setHdopVal(String.format(Locale.getDefault(), "%.1f", extras.getFloat(Parser.EXTRA_HDOP)));
+            else
+                tabPage2.setHdopVal("-");
+            if (l.hasAltitude())
+                tabPage2.setGPSAltitudeVal(String.format(Locale.getDefault(), "%.1f %s",
+                        LocationUtils.toDisplayUnits(l.getAltitude(), feet),
+                        getString(feet ? R.string.unit_short_feet : R.string.unit_short_meters)));
+            tabPage2.setSatellitesVal(nbrOfSat + "");
+        }
+    }
+
+    // GGA has no speed: it comes from the RMC and VTG sentences
+    private void onSpeedSentence(String sentence) {
+        Float speed = parser.parseSpeed(sentence);
+        if (speed == null || tabPage2 == null)
+            return;
+        boolean feet = myBT.getAppConf().useFeet();
+        tabPage2.setGPSSpeedVal(String.format(Locale.getDefault(), "%.1f %s",
+                LocationUtils.toDisplaySpeed(speed, feet),
+                getString(feet ? R.string.speed_mph : R.string.speed_kmh)));
+    }
+
+    // the Bluetooth link or the USB cable has been lost without the user disconnecting
+    private void onConnectionLost() {
+        if (!myBT.getConnected())
+            return; // already disconnected by the user
+        Log.d(TAG, "connection lost");
+        myBT.Disconnect();
+        myBT.setConnected(false);
+        setDisconnectedUI();
+        if (myBT.getAppConf().getConnectedDisconnected_event())
+            speak(getString(R.string.disconnected));
+    }
+
+    /*
+     * Every voice announcement is decided here, once per second, on the main thread:
+     * - distance, at the interval chosen in the settings and only if it changed enough
+     * - "not connected", at the same interval
+     * - "satellite acquisition lost" when no valid fix was received for 30 s while connected
+     */
+    private final Runnable voiceTick = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                onVoiceTick();
+            } catch (Exception e) {
+                Log.e(TAG, "voice tick", e);
+            }
+            handler.postDelayed(this, VOICE_TICK_MS);
+        }
+    };
+
+    private void onVoiceTick() {
+        long now = SystemClock.elapsedRealtime();
+        GlobalConfig cfg = myBT.getAppConf();
+        long interval = cfg.getAnnounceIntervalMs();
+
+        if (!myBT.getConnected()) {
+            if (cfg.getNotConnected_event() && now - lastNotConnectedSpeakTime >= interval) {
+                speak(getString(R.string.notconnected_msg));
+                lastNotConnectedSpeakTime = now;
+            }
+            return;
+        }
+
+        // signal watchdog
+        long lastSignal = Math.max(lastFixTime, connectedTime);
+        if (now - lastSignal > SIGNAL_LOST_DELAY_MS) {
+            sateliteAcquisitionCompleteSaid = false;
+            if (!signalLostSaid || now - lastSignalLostSpeakTime >= SIGNAL_LOST_REPEAT_MS) {
+                if (cfg.getAcquisition_satellite_event())
+                    speak(getString(R.string.sat_acq_lost_msg));
+                lastSignalLostSpeakTime = now;
+                signalLostSaid = true;
+            }
+            return;
+        }
+
+        // distance
+        if (cfg.getDistance_event() && havePhonePosition && hasRocketPosition()
+                && now - lastDistanceSpeakTime >= interval) {
+            lastDistanceSpeakTime = now;
+            double d = LocationUtils.toDisplayUnits(distance, cfg.useFeet());
+            int minChange = cfg.getDistanceMinChangeValue();
+            if (lastSpokenDistance < 0 || minChange <= 0 || Math.abs(d - lastSpokenDistance) >= minChange) {
+                lastSpokenDistance = d;
+                speak(getString(R.string.distance) + " " + Math.round(d) + " " + cfg.getUnitsValue());
+            }
+        }
+    }
+
+    private boolean hasRocketPosition() {
+        return rocketLatitude != 0.0f || rocketLongitude != 0.0f;
+    }
 
     // Coordinates can be negative (west of Greenwich, southern hemisphere): 0 means "no fix"
     private void setLatitudeValue(double value) {
@@ -243,7 +355,11 @@ public class MainScreenActivity extends AppCompatActivity {
         if (value != 0.0 && !Double.isNaN(value)) {
             rocketLongitude = (float) value;
             myBT.getAppConf().setRocketLongitude(rocketLongitude);
-            myBT.getAppConf().SaveConfig();
+            long now = SystemClock.elapsedRealtime();
+            if (now - lastPositionSaveTime >= SAVE_POSITION_INTERVAL_MS) {
+                lastPositionSaveTime = now;
+                myBT.getAppConf().SaveConfig();
+            }
         }
     }
 
@@ -264,9 +380,9 @@ public class MainScreenActivity extends AppCompatActivity {
         Toast.makeText(getApplicationContext(), s, Toast.LENGTH_LONG).show();
     }
 
-    // Speaks a message if the sound is on (callable from any thread)
+    // Speaks a message if the sound is on
     private void speak(String text) {
-        if (soundOn && mTTS != null)
+        if (soundOn && mTTS != null && ttsReady)
             mTTS.speak(text, TextToSpeech.QUEUE_FLUSH, null, "SimpleModelTracker");
     }
 
@@ -283,6 +399,9 @@ public class MainScreenActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         myBT = (ConsoleApplication) getApplication();
+        // "Application language" setting (phone language or English); does nothing if
+        // the language is already the right one
+        LanguageHelper.applyAppLanguage(myBT.getAppConf());
         Configuration.getInstance().setUserAgentValue(getPackageName());
 
         org.osmdroid.config.IConfigurationProvider osmConf = org.osmdroid.config.Configuration.getInstance();
@@ -292,9 +411,8 @@ public class MainScreenActivity extends AppCompatActivity {
         osmConf.setOsmdroidTileCache(tileCache);
 
         receiver = new LocationBroadCastReceiver();
-        if (Build.VERSION.SDK_INT >= 23
-                && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_LOCATION_PERMISSION);
+        if (!hasLocationPermission()) {
+            requestLocationPermissions();
         } else {
             startService();
         }
@@ -332,7 +450,8 @@ public class MainScreenActivity extends AppCompatActivity {
         setContentView(R.layout.activity_mainscreen_tab);
 
         myBT.setHandler(handler);
-        myBT.setConnectionType("usb");
+        if (!myBT.getConnected())
+            myBT.setConnectionType("usb");
 
         rocketLatitude = myBT.getAppConf().getRocketLatitude();
 
@@ -358,41 +477,13 @@ public class MainScreenActivity extends AppCompatActivity {
             @Override
             public void onInit(int status) {
                 if (status == TextToSpeech.SUCCESS) {
-                    String language = Locale.getDefault().getLanguage();
-                    int result;
-                    if (language.equals("en"))
-                        result = mTTS.setLanguage(Locale.ENGLISH);
-                    else if (language.equals("fr"))
-                        result = mTTS.setLanguage(Locale.FRENCH);
-                    else if (TTS_LANGUAGES.contains(language))
-                        result = mTTS.setLanguage(Locale.getDefault());
-                    else
-                        result = mTTS.setLanguage(Locale.ENGLISH);
-
-                    Log.d("Voice", myBT.getAppConf().getTelemetryVoice() + "");
-
-                    int i = 0;
-                    try {
-                        if (mTTS.getVoices() != null) {
-                            for (Voice tmpVoice : mTTS.getVoices()) {
-                                if (tmpVoice.getName().startsWith(language)) {
-                                    Log.d("Voice", tmpVoice.getName());
-                                    if (myBT.getAppConf().getTelemetryVoice() == i) {
-                                        mTTS.setVoice(tmpVoice);
-                                        Log.d("Voice", "Found voice");
-                                        break;
-                                    }
-                                    i++;
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        Log.e("TTS", "Cannot set the voice", e);
-                    }
-
+                    // same language and voice list as the settings screen
+                    int result = LanguageHelper.setupTts(mTTS, myBT.getAppConf(),
+                            myBT.getAppConf().getTelemetryVoice());
                     if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                         Log.e("TTS", "Language not supported");
                     }
+                    ttsReady = true;
                 } else {
                     Log.e("TTS", "Init failed");
                 }
@@ -405,6 +496,12 @@ public class MainScreenActivity extends AppCompatActivity {
         btnConnect = (Button) findViewById(R.id.butConnect);
         btnConnect.setCompoundDrawablesWithIntrinsicBounds(R.drawable.wifi_error32x32,
                 0, 0, 0);
+        if (myBT.getConnected()) {
+            // the activity has been recreated (e.g. language change) while connected
+            btnConnect.setCompoundDrawablesWithIntrinsicBounds(R.drawable.wifi32x32,
+                    0, 0, 0);
+            startTelemetry();
+        }
 
         butAudio = (Button) findViewById(R.id.butAudio);
         butAudio.setCompoundDrawablesWithIntrinsicBounds(R.drawable.audio_on32x32,
@@ -422,6 +519,8 @@ public class MainScreenActivity extends AppCompatActivity {
             public void onClick(View v) {
                 if (soundOn) {
                     soundOn = false;
+                    if (mTTS != null)
+                        mTTS.stop();
                     butAudio.setCompoundDrawablesWithIntrinsicBounds(R.drawable.audio_off_32x32,
                             0, 0, 0);
                 } else {
@@ -472,47 +571,15 @@ public class MainScreenActivity extends AppCompatActivity {
             }
         });
 
-        //tell the distance every 15 seconds
-        timerDistance = new Timer();
-        timerDistance.scheduleAtFixedRate(new TimerTask() {
-
-            @Override
-            public void run() {
-                if (soundOn) {
-                    if (myBT.getConnected()) {
-                        if (myBT.getAppConf().getDistance_event()) {
-                            speak(getString(R.string.distance) + " " + (int) distance + " "
-                                    + myBT.getAppConf().getUnitsValue());
-                        }
-                        Log.d(TAG, "unit value:" + myBT.getAppConf().getUnitsValue());
-                    } else {
-                        if (myBT.getAppConf().getNotConnected_event())
-                            speak(getString(R.string.notconnected_msg));
-                    }
-                }
-            }
-
-        }, 0, 15000);
-
-        timerNotReceiving = new Timer();
-        timerNotReceiving.scheduleAtFixedRate(new TimerTask() {
-
-            @Override
-            public void run() {
-                if (!receiving) {
-                    if (myBT.getAppConf().getAcquisition_satellite_event())
-                        speak(getString(R.string.sat_acq_lost_msg));
-                }
-            }
-
-        }, 0, 30000);
+        // voice announcements (replace the two timers, see onVoiceTick)
+        handler.postDelayed(voiceTick, VOICE_TICK_MS);
     }
 
     private void setupViewPager(ViewPager viewPager) {
         adapter = new SectionsStatusPageAdapter(getSupportFragmentManager());
 
-        tabPage1 = new TrackMapFragment(myBT);
-        tabPage2 = new TrackInfoFragment(myBT);
+        tabPage1 = new TrackMapFragment();
+        tabPage2 = new TrackInfoFragment();
         tabPage3 = new TrackGPSTrameFragment();
 
         adapter.addFragment(tabPage1, "TAB1");
@@ -521,6 +588,8 @@ public class MainScreenActivity extends AppCompatActivity {
 
         linearDots = findViewById(R.id.idAltiStatusLinearDots);
         agregaIndicateDots(0, adapter.getCount());
+        // keep the 3 pages alive: the map is not destroyed when the 3rd page is shown
+        viewPager.setOffscreenPageLimit(2);
         viewPager.setAdapter(adapter);
         viewPager.addOnPageChangeListener(viewListener);
     }
@@ -582,6 +651,21 @@ public class MainScreenActivity extends AppCompatActivity {
             return mFragmentList.get(position);
         }
 
+        // When Android recreates the activity, the fragments restored by the fragment manager
+        // are used instead of the new ones: keep a reference to the fragments really shown
+        @NonNull
+        @Override
+        public Object instantiateItem(@NonNull ViewGroup container, int position) {
+            Object f = super.instantiateItem(container, position);
+            if (f instanceof TrackMapFragment)
+                tabPage1 = (TrackMapFragment) f;
+            else if (f instanceof TrackInfoFragment)
+                tabPage2 = (TrackInfoFragment) f;
+            else if (f instanceof TrackGPSTrameFragment)
+                tabPage3 = (TrackGPSTrameFragment) f;
+            return f;
+        }
+
         @Override
         public int getCount() {
             return mFragmentList.size();
@@ -613,6 +697,9 @@ public class MainScreenActivity extends AppCompatActivity {
 
     public void startTelemetry() {
         telemetry = true;
+        connectedTime = SystemClock.elapsedRealtime();
+        signalLostSaid = false;
+        lastSpokenDistance = -1;
         // only one reading thread at a time
         if (rocketTelemetry != null && rocketTelemetry.isAlive())
             return;
@@ -623,7 +710,12 @@ public class MainScreenActivity extends AppCompatActivity {
             public void run() {
                 while (telemetry) {
                     if (myBT.getConnected()) {
-                        myBT.ReadResult(1000);
+                        String ret = myBT.ReadResult(1000);
+                        if (ret != null && ret.startsWith(ConsoleApplication.READ_ERROR)) {
+                            // the stream is closed: tell the UI thread and stop reading
+                            handler.obtainMessage(MSG_CONNECTION_LOST).sendToTarget();
+                            break;
+                        }
                     } else {
                         // wait instead of looping at full speed while not connected
                         try {
@@ -635,28 +727,50 @@ public class MainScreenActivity extends AppCompatActivity {
                 }
             }
         };
-        rocketTelemetry = new Thread(r);
+        rocketTelemetry = new Thread(r, "telemetry");
         rocketTelemetry.start();
+    }
+
+    private boolean hasLocationPermission() {
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    // Android 12+ ignores a request for the fine location alone: coarse must be asked too.
+    // Android 13+ needs the notification permission to show the tracking notification.
+    private void requestLocationPermissions() {
+        List<String> perms = new ArrayList<>();
+        perms.add(Manifest.permission.ACCESS_FINE_LOCATION);
+        perms.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+            perms.add(Manifest.permission.POST_NOTIFICATIONS);
+        requestPermissions(perms.toArray(new String[0]), REQUEST_LOCATION_PERMISSION);
     }
 
     private void startService() {
         if (!locationReceiverRegistered) {
             // ACT_LOC is sent by our own LocationService: the receiver does not need to be exported
-            IntentFilter filter = new IntentFilter("ACT_LOC");
+            IntentFilter filter = new IntentFilter(LocationService.ACTION_LOCATION);
             ContextCompat.registerReceiver(this, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
             locationReceiverRegistered = true;
         }
         if (locIntent == null) {
             locIntent = new Intent(MainScreenActivity.this, LocationService.class);
-            startService(locIntent);
+            // foreground service: the location continues with the screen off
+            ContextCompat.startForegroundService(this, locIntent);
         }
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
+        handler.removeCallbacks(voiceTick);
+        // stop the reading thread: if the activity is recreated (configuration change)
+        // the new activity starts its own thread on the same connection
         telemetry = false;
-        if (locIntent != null)
+        // save the last model position
+        myBT.getAppConf().SaveConfig();
+        if (isFinishing() && locIntent != null)
             stopService(locIntent);
         if (locationReceiverRegistered) {
             unregisterReceiver(receiver);
@@ -666,10 +780,6 @@ public class MainScreenActivity extends AppCompatActivity {
             unregisterReceiver(broadcastReceiver);
             usbReceiverRegistered = false;
         }
-        if (timerDistance != null)
-            timerDistance.cancel();
-        if (timerNotReceiving != null)
-            timerNotReceiving.cancel();
         if (mTTS != null) {
             mTTS.stop();
             mTTS.shutdown();
@@ -680,10 +790,10 @@ public class MainScreenActivity extends AppCompatActivity {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_LOCATION_PERMISSION) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            if (hasLocationPermission()) {
                 startService();
             } else {
-                Toast.makeText(this, "permission need to be granted", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, R.string.location_permission_required, Toast.LENGTH_LONG).show();
             }
         }
     }
@@ -692,41 +802,35 @@ public class MainScreenActivity extends AppCompatActivity {
     public void onResume() {
         super.onResume();
         // restart the location updates if the permission was granted meanwhile (e.g. in the settings)
-        if (Build.VERSION.SDK_INT < 23
-                || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED)
+        if (hasLocationPermission())
             startService();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        myBT.getAppConf().SaveConfig();
     }
 
     public class LocationBroadCastReceiver extends BroadcastReceiver {
         @Override
         public void onReceive(Context context, Intent intent) {
-            if ("ACT_LOC".equals(intent.getAction())) {
+            if (LocationService.ACTION_LOCATION.equals(intent.getAction())) {
                 double latitude = intent.getDoubleExtra("latitude", 0d);
                 double longitude = intent.getDoubleExtra("longitude", 0d);
+                havePhonePosition = true;
 
                 if (tabPage2 != null) {
                     tabPage2.setTelLatitudeValue(latitude + "");
                     tabPage2.setTelLongitudeValue(longitude + "");
                 }
+                // in meters
                 distance = LocationUtils.distanceBetweenCoordinate(latitude, rocketLatitude, longitude, rocketLongitude);
-
-                //Warn if we have not received GPS trame for one minute
-                if ((System.currentTimeMillis() - lastReceivedMessageTime) > 60000) {
-                    notConnectedTime = System.currentTimeMillis();
-                    if ((notConnectedTime - lastSpeakNotConnectedTime) > 60000) {
-                        speak(getString(R.string.sat_acq_lost_msg));
-                        lastSpeakNotConnectedTime = notConnectedTime;
-                    }
-                }
 
                 if (tabPage1 != null) {
                     tabPage1.updateMap(latitude, longitude, rocketLatitude, rocketLongitude);
-                    tabPage1.setDistance(String.format(Locale.getDefault(), "%.2f", distance) + " " + myBT.getAppConf().getUnitsValue());
+                    double d = LocationUtils.toDisplayUnits(distance, myBT.getAppConf().useFeet());
+                    tabPage1.setDistance(String.format(Locale.getDefault(), "%.2f", d) + " " + myBT.getAppConf().getUnitsValue());
                 }
             }
         }
@@ -858,6 +962,7 @@ public class MainScreenActivity extends AppCompatActivity {
 
             if (!ConnectSuccess) {
                 Log.d(TAG, "connection unsuccessfull");
+                msg(getString(R.string.connection_failed));
             } else {
                 //Connected.
                 myBT.setConnected(true);

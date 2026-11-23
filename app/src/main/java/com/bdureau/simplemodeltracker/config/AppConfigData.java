@@ -43,6 +43,21 @@ public class AppConfigData {
 
 
 
+    // voice announcements: interval in seconds and minimum distance change (application units)
+    public static final int[] ANNOUNCE_INTERVALS_S = {5, 10, 15, 30, 60};
+    public static final int[] DISTANCE_MIN_CHANGES = {0, 5, 10, 25, 50, 100};
+
+    // model types: same order as itemsModel
+    public static final int MODEL_ROCKET = 0;
+    public static final int MODEL_BOAT = 1;
+    public static final int MODEL_CAR = 2;
+    public static final int MODEL_BALLOON = 3;
+    public static final int MODEL_PLANE = 4;
+    public static final int MODEL_DRONE = 5;
+
+    private String[] itemsAnnounceInterval = null;
+    private String[] itemsDistanceMinChange = null;
+
     private String rocketLatitude = "0.0";
     private String rocketLongitude = "0.0";
 
@@ -79,8 +94,45 @@ public class AppConfigData {
                 context.getResources().getString(R.string.model_boat), //boat
                 context.getResources().getString(R.string.model_car), //car
                 context.getResources().getString(R.string.model_ballon), //ballon
-                context.getResources().getString(R.string.model_plane) //plane
+                context.getResources().getString(R.string.model_plane), //plane
+                context.getResources().getString(R.string.model_drone) //drone
         };
+
+        itemsAnnounceInterval = new String[ANNOUNCE_INTERVALS_S.length];
+        for (int i = 0; i < ANNOUNCE_INTERVALS_S.length; i++)
+            itemsAnnounceInterval[i] = context.getResources().getString(R.string.seconds_value, ANNOUNCE_INTERVALS_S[i]);
+
+        itemsDistanceMinChange = new String[DISTANCE_MIN_CHANGES.length];
+        itemsDistanceMinChange[0] = context.getResources().getString(R.string.announce_always);
+        for (int i = 1; i < DISTANCE_MIN_CHANGES.length; i++)
+            itemsDistanceMinChange[i] = String.valueOf(DISTANCE_MIN_CHANGES[i]);
+    }
+
+    // icon of the model on the map and in the configuration screen
+    public static int getModelIcon(int modelType) {
+        switch (modelType) {
+            case MODEL_BOAT:
+                return R.drawable.ic_boat_map;
+            case MODEL_CAR:
+                return R.drawable.ic_car_map;
+            case MODEL_BALLOON:
+                return R.drawable.ic_hot_air_balloon_map;
+            case MODEL_PLANE:
+                return R.drawable.ic_plane_map;
+            case MODEL_DRONE:
+                return R.drawable.ic_drone_map;
+            case MODEL_ROCKET:
+            default:
+                return R.drawable.ic_rocket_map;
+        }
+    }
+
+    public String[] getItemsAnnounceInterval() {
+        return itemsAnnounceInterval;
+    }
+
+    public String[] getItemsDistanceMinChange() {
+        return itemsDistanceMinChange;
     }
     public String [] getItemsLanguages() {
         return itemsLanguages;
@@ -101,7 +153,7 @@ public class AppConfigData {
         return itemsUnits;
     }
     public String getUnitsByNbr(int unitNbr) {
-        return itemsUnits[unitNbr];
+        return (unitNbr >= 0 && unitNbr < itemsUnits.length) ? itemsUnits[unitNbr] : itemsUnits[0];
     }
 
     public String[] getItemsFontSize() {
@@ -126,7 +178,9 @@ public class AppConfigData {
         return itemsConnectionType[connectionTypeNbr];
     }
     public String[] getItemsModelType() {return itemsModel;}
-    public String getModelTypeByNbr(int modelType) {return itemsModel[modelType];}
+    public String getModelTypeByNbr(int modelType) {
+        return (modelType >= 0 && modelType < itemsModel.length) ? itemsModel[modelType] : itemsModel[0];
+    }
 
     public String [] getItemsColorMap() {
         return itemsColor;

@@ -32,7 +32,7 @@
     <string name="titre_application_pref">Application preferences</string>
     <string name="map_line_color">Map Line Color</string>
     <string name="altigps_config">AltiGPS config</string>
-    <string name="application_langage_config">Application langage</string>
+    <string name="application_langage_config">Application language</string>
     <string name="application_units_config">Application Units</string>
     <string name="baud_rate">Baud Rate</string>
     <string name="connection_type">Connection Type</string>
@@ -160,8 +160,8 @@
     <string name="MS_msg1">Connecting...</string>
     <string name="MS_msg2">Please wait!!!</string>
     <string name="notconnected_msg">You are not connected please connect the receiver module</string>
-    <string name="sat_acq_complete_msg">Satelite acquisition complete</string>
-    <string name="sat_acq_lost_msg">Satelite acquisition lost</string>
+    <string name="sat_acq_complete_msg">Satellite acquisition complete</string>
+    <string name="sat_acq_lost_msg">Satellite acquisition lost</string>
     <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Credit goes to Philippe Huguenin-Bergenat \n for all the testing</string>
     <string name="distance">Distance</string>
 
@@ -172,8 +172,41 @@
     <string name="model_rocket">Rocket</string>
     <string name="model_boat">Boat</string>
     <string name="model_car">Car</string>
-    <string name="model_ballon">Hot air ballon</string>
+    <string name="model_ballon">Hot air balloon</string>
     <string name="model_plane">Plane</string>
     <string name="model_type">Model type:</string>
 
+
+    <!-- added: voice announcements, drone, messages -->
+    <string name="model_drone">Drone</string>
+    <string name="telemetry_config">Telemetry config</string>
+    <string name="event_connected_disconnected">Connected/Disconnected event</string>
+    <string name="event_satellite_acquisition">Satellite acquisition event</string>
+    <string name="event_distance">Distance event</string>
+    <string name="event_not_connected">Not connected event</string>
+    <string name="announce_interval">Announcement interval</string>
+    <string name="distance_min_change">Announce the distance if it changed by</string>
+    <string name="announce_always">Always</string>
+    <string name="seconds_value">%1$d s</string>
+    <string name="unit_short_meters">m</string>
+    <string name="unit_short_feet">ft</string>
+    <string name="speed_kmh">km/h</string>
+    <string name="speed_mph">mph</string>
+    <string name="usb_permission_denied">USB permission not granted</string>
+    <string name="usb_device_detected">USB device detected, connecting</string>
+    <string name="connection_failed">Connection failed</string>
+    <string name="location_permission_required">The location permission is needed to compute the distance to the model</string>
+    <string name="notification_channel_tracking">Tracking</string>
+    <string name="notification_tracking_text">Tracking in progress</string>
+    <string name="module_not_connected">Not connected!</string>
+    <string name="share_error">Cannot create the screenshot</string>
+    <string name="tts_test_phrase">This is the Simple Model Tracker voice. Distance 120 meters.</string>
+    <string name="lora_e32_configure_title">Configure Lora E32 module</string>
+    <string name="lora_io_mode">IO Mode</string>
+    <string name="lora_fixed_mode">Fixed Mode</string>
+    <string name="lora_wor_timing">WOR timing:</string>
+    <string name="lora_fec">FEC:</string>
+    <string name="lora_e220_settings">Lora E220 settings...</string>
+    <string name="lora_e32_settings">Lora E32 settings...</string>
+    <string name="copyright" translatable="false">Copyright (c) Boris du Reau 2016-2026</string>
 </resources>

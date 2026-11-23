@@ -19,6 +19,7 @@ import androidx.core.content.ContextCompat;
 import com.bdureau.simplemodeltracker.config.GlobalConfig;
 import com.bdureau.simplemodeltracker.connection.BluetoothConnection;
 import com.bdureau.simplemodeltracker.connection.UsbConnection;
+import com.bdureau.simplemodeltracker.nmea.Parser;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -35,7 +36,7 @@ public class ConsoleApplication extends Application {
     public long lastReceived = 0;
     public String commandRet = "";
 
-    private boolean exit = false;
+    private volatile boolean exit = false;
     private GlobalConfig AppConf = null;
     private String address, moduleName;
     private String myTypeOfConnection = "bluetooth";
@@ -136,30 +137,25 @@ public class ConsoleApplication extends Application {
                 }
             }
             state = BTCon.connect(address, getApplicationContext());
-            Log.d("TAG", "connecting BT 4...");
             setConnectionType("bluetooth");
-
-
-
-            /*if (!isConnectionValid()) {
+            if (!state) {
+                Log.d("TAG", "Disconnected");
                 Disconnect();
-                state = false;
-            }*/
-            /*try {
-                while (getInputStream().available() <= 0) ;
-            } catch (IOException e) {
-
+                BTCon.setBTConnected(false);
+                return false;
             }
-            String myMessage = "";
-            myMessage = ReadResult(3000);
-            Log.d("TAG",myMessage);*/
+            // wait (3 s max) for the socket to be really connected
             long timer2 = System.currentTimeMillis();
-            Log.d("TAG","timer2"+timer2);
-            while ((System.currentTimeMillis() - timer2  ) < 3000) {
-                Log.d("TAG","test"+timer2);
-                state = BTCon.getBtSocket().isConnected();
-                if(state)
+            while ((System.currentTimeMillis() - timer2) < 3000) {
+                state = BTCon.getBtSocket() != null && BTCon.getBtSocket().isConnected();
+                if (state)
                     break;
+                try {
+                    Thread.sleep(50);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
             }
 
             if (!state) {
@@ -218,80 +214,80 @@ public class ConsoleApplication extends Application {
         this.exit = b;
     }
 
+    // longest valid NMEA sentence is 82 characters: anything longer is garbage
+    private static final int MAX_SENTENCE_LENGTH = 120;
+    // sentence being received; kept between two calls of ReadResult so that nothing is lost
+    private StringBuilder pendingSentence = null;
+    // prefix of the value returned by ReadResult when the connection is lost
+    public static final String READ_ERROR = "error:";
+
+    /**
+     * Reads the data received during "timeout" ms and sends every GGA, RMC and VTG sentence
+     * (any talker: $GP, $GN, $GL ...) to the handler.
+     * Never blocks: the stream is only read when data is available, and the method returns
+     * when the stream is closed (disconnection).
+     *
+     * @return "" or, if the connection is lost, a message starting with READ_ERROR
+     */
     public String ReadResult(long timeout) {
-
-        // Reads in data while data is available
-
         this.exit = false;
         lastData = "";
-        String fullBuff = "";
-        String myMessage = "";
-        lastReceived = System.currentTimeMillis();
+        long start = System.currentTimeMillis();
         try {
-
             while (!this.exit) {
-                if ((System.currentTimeMillis() - lastReceived) > timeout)
-                    this.exit = true;
-                if (getInputStream() != null)
-                    if (getInputStream().available() > 0) {
-                        // Read in the available character
-                        char ch = (char) getInputStream().read();
-                        lastData = lastData + ch;
-                        if (ch == '$') {
-                            // read entire sentence until the end
-                            String tempBuff = "";
-                            while (ch != '\n') {
-                                // this is not the end of our command
-                                ch = (char) getInputStream().read();
-                                if (ch != '\r')
-                                    if (ch != '\n')
-                                        tempBuff = tempBuff
-                                                + Character.toString(ch);
-                            }
-                            if (ch == '\r') {
-                                ch = (char) getInputStream().read();
-                            }
-
-                            // Sentence currentSentence = null;
-                            String currentSentence[] = new String[50];
-                            if (!tempBuff.isEmpty()) {
-                                //currentSentence = readSentence(tempBuff);
-                                currentSentence = tempBuff.split(",");
-
-                                fullBuff = fullBuff + tempBuff;
-                            }
-
-                            //long chk = 0;
-                            if (currentSentence != null)
-                                if (currentSentence.length > 2)
-                                    switch (currentSentence[0]) {
-                                        case "GPGGA":
-
-                                            if (mHandler != null) {
-                                                Log.d("Cons", currentSentence[0]);
-                                                // Value 1 contain the current altitude
-                                                if (currentSentence.length > 1) {
-                                                    mHandler.obtainMessage(1, String.valueOf("$" + tempBuff)).sendToTarget();
-                                                    Log.d("Cons", tempBuff);
-                                                }
-                                            }
-                                            break;
-
-                                        case "UNKNOWN":
-                                            setDataReady(true);
-                                            commandRet = currentSentence[0];
-                                            break;
-                                        default:
-
-                                            break;
-                                    }
-                        }
+                if ((System.currentTimeMillis() - start) > timeout)
+                    break;
+                InputStream in = getInputStream();
+                if (in == null || in.available() <= 0) {
+                    // nothing to read: wait a little instead of looping at full speed
+                    try {
+                        Thread.sleep(10);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        break;
                     }
+                    continue;
+                }
+                int b = in.read();
+                if (b < 0) {
+                    // end of stream: the connection has been closed
+                    pendingSentence = null;
+                    return READ_ERROR + "end of stream";
+                }
+                char ch = (char) b;
+                if (ch == '$') {
+                    pendingSentence = new StringBuilder("$");
+                } else if (pendingSentence != null) {
+                    if (ch == '\n' || ch == '\r') {
+                        String sentence = pendingSentence.toString();
+                        pendingSentence = null;
+                        handleSentence(sentence);
+                    } else {
+                        pendingSentence.append(ch);
+                        if (pendingSentence.length() > MAX_SENTENCE_LENGTH)
+                            pendingSentence = null;
+                    }
+                }
             }
         } catch (IOException e) {
-            myMessage = myMessage + " " + "error:" + e.getMessage();
+            pendingSentence = null;
+            return READ_ERROR + e.getMessage();
         }
-        return myMessage;
+        return "";
+    }
+
+    private void handleSentence(String sentence) {
+        if (sentence.length() < 2)
+            return;
+        lastData = sentence;
+        String type = Parser.sentenceType(sentence);
+        if (Parser.TYPE_GGA.equals(type) || Parser.TYPE_RMC.equals(type) || Parser.TYPE_VTG.equals(type)) {
+            if (mHandler != null)
+                mHandler.obtainMessage(1, sentence).sendToTarget();
+        } else if (sentence.startsWith("$UNKNOWN")) {
+            setDataReady(true);
+            commandRet = "UNKNOWN";
+        }
     }
 
     public void setDataReady(boolean value) {

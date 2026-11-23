@@ -21,6 +21,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -29,6 +30,7 @@ import android.widget.TextView;
 import com.bdureau.simplemodeltracker.ConsoleApplication;
 import com.bdureau.simplemodeltracker.Help.AboutActivity;
 import com.bdureau.simplemodeltracker.Help.HelpActivity;
+import com.bdureau.simplemodeltracker.LanguageHelper;
 import com.bdureau.simplemodeltracker.R;
 import com.bdureau.simplemodeltracker.ShareHandler;
 import com.bdureau.simplemodeltracker.config.AppConfig.AppConfig1Fragment;
@@ -36,7 +38,6 @@ import com.bdureau.simplemodeltracker.config.AppConfig.AppConfig2Fragment;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 
 public class AppTabConfigActivity extends AppCompatActivity {
@@ -99,63 +100,31 @@ public class AppTabConfigActivity extends AppCompatActivity {
             }
         });
 
+        // same engine, language and voice order as the main screen (see LanguageHelper)
         mTTS = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
             @Override
             public void onInit(int status) {
-                if (status == TextToSpeech.SUCCESS) {
-                    int result = 0;
-
-                    if (Locale.getDefault().getLanguage() == "en")
-                        result = mTTS.setLanguage(Locale.ENGLISH);
-                    else if (Locale.getDefault().getLanguage() == "fr")
-                        result = mTTS.setLanguage(Locale.FRENCH);
-                    else if (Locale.getDefault().getLanguage() == "tr")
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else if (Locale.getDefault().getLanguage() == "es")
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else if (Locale.getDefault().getLanguage() == "nl")
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else if (Locale.getDefault().getLanguage() == "it")
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else if (Locale.getDefault().getLanguage() == "hu")
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else if (Locale.getDefault().getLanguage() == "ru")
-                        result = mTTS.setLanguage(getResources().getConfiguration().locale);
-                    else
-                        result = mTTS.setLanguage(Locale.ENGLISH);
-                    try {
-                        String[] itemsVoices;
-                        String items = "";
-                        for (Voice tmpVoice : mTTS.getVoices()) {
-                            if (tmpVoice.getName().startsWith(Locale.getDefault().getLanguage())) {
-                                if (items.equals(""))
-                                    items = tmpVoice.getName();
-                                else
-                                    items = items + "," + tmpVoice.getName();
-                                Log.d("Voice", tmpVoice.getName());
-                            }
-                        }
-
-                        itemsVoices = items.split(",");
-
-                        appConfigPage2.setVoices(itemsVoices);
-                        if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                            Log.e("TTS", "Language not supported");
-                        } else {
-
-                        }
-                    } catch (Exception e) {
-
-                    }
-                } else {
+                if (status != TextToSpeech.SUCCESS) {
                     Log.e("TTS", "Init failed");
+                    return;
                 }
+                int result = mTTS.setLanguage(LanguageHelper.getTtsLocale(myBT.getAppConf()));
+                if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED)
+                    Log.e("TTS", "Language not supported");
+                List<Voice> voices = LanguageHelper.getVoices(mTTS, myBT.getAppConf());
+                String[] itemsVoices = new String[voices.size()];
+                for (int k = 0; k < voices.size(); k++) {
+                    itemsVoices[k] = voices.get(k).getName();
+                    Log.d("Voice", itemsVoices[k]);
+                }
+                if (appConfigPage2 != null)
+                    appConfigPage2.setVoices(itemsVoices);
             }
-        }, "com.google.android.tts");
+        });
     }
 
     private void SaveConfig() {
-        if(appConfigPage1.isViewCreated()) {
+        if (appConfigPage1 != null && appConfigPage1.isViewCreated()) {
             myBT.getAppConf().setApplicationLanguage(appConfigPage1.getAppLanguage());
             myBT.getAppConf().setUnits(appConfigPage1.getAppUnit());
             myBT.getAppConf().setBaudRate(appConfigPage1.getBaudRate());
@@ -163,21 +132,25 @@ public class AppTabConfigActivity extends AppCompatActivity {
             myBT.getAppConf().setModelType(appConfigPage1.getModelType());
             myBT.getAppConf().setMapColor(appConfigPage1.getMapColor());
         }
-        if(appConfigPage2.isViewCreated()) {
+        if (appConfigPage2 != null && appConfigPage2.isViewCreated()) {
             myBT.getAppConf().setAcquisition_satellite_event(appConfigPage2.getAcquisitionSatelliteEvent());
             myBT.getAppConf().setConnectedDisconnected_event(appConfigPage2.getConnectedDisconnectedEvent());
             myBT.getAppConf().setDistance_event(appConfigPage2.getDistanceEvent());
             myBT.getAppConf().setNotConnected_event(appConfigPage2.getNotConnectedEvent());
             myBT.getAppConf().setTelemetryVoice(appConfigPage2.getTelemetryVoice());
+            myBT.getAppConf().setAnnounceInterval(appConfigPage2.getAnnounceInterval());
+            myBT.getAppConf().setDistanceMinChange(appConfigPage2.getDistanceMinChange());
         }
         myBT.getAppConf().SaveConfig();
+        // the screens are recreated in the chosen language if it changed
+        LanguageHelper.applyAppLanguage(myBT.getAppConf());
         invalidateOptionsMenu();
         finish();
     }
 
     private void RestoreToDefault() {
         myBT.getAppConf().ResetDefaultConfig();
-        if(appConfigPage1.isViewCreated()) {
+        if (appConfigPage1 != null && appConfigPage1.isViewCreated()) {
             appConfigPage1.setAppLanguage(myBT.getAppConf().getApplicationLanguage());
             appConfigPage1.setAppUnit(myBT.getAppConf().getUnits());
             appConfigPage1.setBaudRate(myBT.getAppConf().getBaudRate());
@@ -186,12 +159,14 @@ public class AppTabConfigActivity extends AppCompatActivity {
             appConfigPage1.setMapColor(myBT.getAppConf().getMapColor());
 
         }
-        if(appConfigPage2.isViewCreated()) {
+        if (appConfigPage2 != null && appConfigPage2.isViewCreated()) {
             appConfigPage2.setNotConnectedEvent(myBT.getAppConf().getNotConnected_event());
             appConfigPage2.setAcquisitionSatelliteEvent(myBT.getAppConf().getAcquisition_satellite_event());
             appConfigPage2.setConnectedDisconnectedEvent(myBT.getAppConf().getConnectedDisconnected_event());
             appConfigPage2.setDistanceEvent(myBT.getAppConf().getDistance_event());
             appConfigPage2.setTelemetryVoice(myBT.getAppConf().getTelemetryVoice());
+            appConfigPage2.setAnnounceInterval(myBT.getAppConf().getAnnounceInterval());
+            appConfigPage2.setDistanceMinChange(myBT.getAppConf().getDistanceMinChange());
         }
     }
 
@@ -199,8 +174,8 @@ public class AppTabConfigActivity extends AppCompatActivity {
     private void setupViewPager(ViewPager viewPager) {
         adapter = new AppTabConfigActivity.SectionsPageAdapter(getSupportFragmentManager());
 
-        appConfigPage1 = new AppConfig1Fragment(myBT, appConfigData);
-        appConfigPage2 = new AppConfig2Fragment(myBT, appConfigData);
+        appConfigPage1 = new AppConfig1Fragment();
+        appConfigPage2 = new AppConfig2Fragment();
 
         adapter.addFragment(appConfigPage1, "TAB1");
         adapter.addFragment(appConfigPage2, "TAB2");
@@ -271,6 +246,17 @@ public class AppTabConfigActivity extends AppCompatActivity {
             return mFragmentList.get(position);
         }
 
+        // When Android recreates the activity, keep a reference to the fragments really shown
+        @Override
+        public Object instantiateItem(ViewGroup container, int position) {
+            Object f = super.instantiateItem(container, position);
+            if (f instanceof AppConfig1Fragment)
+                appConfigPage1 = (AppConfig1Fragment) f;
+            else if (f instanceof AppConfig2Fragment)
+                appConfigPage2 = (AppConfig2Fragment) f;
+            return f;
+        }
+
         @Override
         public int getCount() {
             return mFragmentList.size();
@@ -280,7 +266,8 @@ public class AppTabConfigActivity extends AppCompatActivity {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        //mTTS.shutdown();
+        if (mTTS != null)
+            mTTS.shutdown();
     }
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {

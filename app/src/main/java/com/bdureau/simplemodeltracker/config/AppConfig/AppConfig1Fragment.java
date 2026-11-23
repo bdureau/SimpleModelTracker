@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 
@@ -31,10 +32,8 @@ public class AppConfig1Fragment extends Fragment {
 
     private AppConfigData appConfigData;
 
-    public AppConfig1Fragment(ConsoleApplication lBT,
-                              AppConfigData cfgData) {
-        BT = lBT;
-        appConfigData = cfgData;
+    // Android recreates fragments with the empty constructor: no parameter here
+    public AppConfig1Fragment() {
     }
 
     public int getMapColor() {
@@ -94,7 +93,8 @@ public class AppConfig1Fragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        BT = (ConsoleApplication) requireActivity().getApplication();
+        appConfigData = new AppConfigData(requireContext());
         View view = inflater.inflate(R.layout.fragment_app_config_tab, container, false);
         // map color
         spMapColor = (Spinner) view.findViewById(R.id.spinnerMapColor);
@@ -139,17 +139,8 @@ public class AppConfig1Fragment extends Fragment {
         spModelType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
-                if (spModelType.getSelectedItemId()== 0) {
-                    imageAlti.setImageDrawable(getResources().getDrawable(R.drawable.ic_rocket_map, view.getContext().getTheme()));
-                } else if (spModelType.getSelectedItemId()== 1) {
-                    imageAlti.setImageDrawable(getResources().getDrawable(R.drawable.ic_boat_map, view.getContext().getTheme()));
-                } else if (spModelType.getSelectedItemId()== 2) {
-                    imageAlti.setImageDrawable(getResources().getDrawable(R.drawable.ic_car_map, view.getContext().getTheme()));
-                } else if (spModelType.getSelectedItemId()== 3) {
-                    imageAlti.setImageDrawable(getResources().getDrawable(R.drawable.ic_hot_air_balloon_map, view.getContext().getTheme()));
-                }else if (spModelType.getSelectedItemId()== 4) {
-                    imageAlti.setImageDrawable(getResources().getDrawable(R.drawable.ic_plane_map, view.getContext().getTheme()));
-                }
+                imageAlti.setImageDrawable(ContextCompat.getDrawable(view.getContext(),
+                        AppConfigData.getModelIcon((int) spModelType.getSelectedItemId())));
             }
 
             @Override
@@ -165,6 +156,12 @@ public class AppConfig1Fragment extends Fragment {
         spModelType.setSelection(BT.getAppConf().getModelType());
         ViewCreated = true;
         return view;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        ViewCreated = false;
     }
     @Override
     public void onDestroy() {

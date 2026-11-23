@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.bdureau.simplemodeltracker.ConsoleApplication;
 import com.bdureau.simplemodeltracker.R;
 
 public class TrackInfoFragment extends Fragment {
@@ -19,10 +18,9 @@ public class TrackInfoFragment extends Fragment {
     private TextView txtViewTelLatitudeValue, txtViewTelLongitudeValue;
     private TextView txtViewSatellitesVal, txtViewHdopVal, txtViewGPSAltitudeVal, txtViewGPSSpeedVal;
     private TextView txtViewLocationAgeValue, txtViewTimeSatValue;
-    private ConsoleApplication lBT;
 
-    public TrackInfoFragment(ConsoleApplication bt) {
-        lBT = bt;
+    // Android recreates fragments with the empty constructor: no parameter here
+    public TrackInfoFragment() {
     }
 
     public void setLatitudeValue(String value) {
@@ -98,5 +96,11 @@ public class TrackInfoFragment extends Fragment {
 
         ViewCreated = true;
         return view;
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        ViewCreated = false;
     }
 }

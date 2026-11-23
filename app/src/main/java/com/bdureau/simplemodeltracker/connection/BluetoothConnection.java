@@ -70,9 +70,12 @@ public class BluetoothConnection {
             state = true;
             setBTConnected(true);
 
-        } catch (IOException e) {
-            state = false;//if the try failed, you can check the exception here
+        } catch (IOException | RuntimeException e) {
+            // IOException: device not reachable
+            // IllegalArgumentException: invalid address, SecurityException: permission removed
+            state = false;
             setBTConnected(false);
+            Disconnect();
         }
         return state;
     }
@@ -94,13 +97,13 @@ public class BluetoothConnection {
 
 
     public InputStream getInputStream () {
-        InputStream tmpIn = null;
+        if (btSocket == null)
+            return null;
         try {
-            tmpIn = btSocket.getInputStream();
+            return btSocket.getInputStream();
         } catch (IOException e) {
-
+            return null;
         }
-        return tmpIn;
     }
     public void Disconnect() {
         if (btSocket != null) //If the btSocket is busy
@@ -117,18 +120,24 @@ public class BluetoothConnection {
     }
 
     public void write (String data) {
+        if (btSocket == null)
+            return;
         try {
             btSocket.getOutputStream().write(data.getBytes());
         } catch (IOException e) {
         }
     }
     public void flush() {
+        if (btSocket == null)
+            return;
         try {
-        btSocket.getOutputStream().flush();
+            btSocket.getOutputStream().flush();
         } catch (IOException e) {
         }
     }
     public void clearInput() {
+        if (btSocket == null)
+            return;
         try {
             btSocket.getInputStream().skip(btSocket.getInputStream().available());
         } catch (IOException e) {

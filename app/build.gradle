@@ -33,7 +33,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     buildToolsVersion '37.0.0'
-    compileSdkMinor 1
+    compileSdkMinor 2
     /*buildFeatures {
         buildConfig true
     }*/

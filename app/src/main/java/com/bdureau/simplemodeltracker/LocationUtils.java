@@ -5,6 +5,23 @@ import org.osmdroid.util.GeoPoint;
 
 
 public class LocationUtils {
+    public static final double METERS_TO_FEET = 3.28084;
+    public static final double MPS_TO_KMH = 3.6;
+    public static final double MPS_TO_MPH = 2.23694;
+
+    /**
+     * Converts a distance in meters to the application units (meters or feet)
+     */
+    public static double toDisplayUnits(double meters, boolean feet) {
+        return feet ? meters * METERS_TO_FEET : meters;
+    }
+
+    /**
+     * Converts a speed in m/s to km/h (metric) or mph (feet)
+     */
+    public static double toDisplaySpeed(double metersPerSecond, boolean feet) {
+        return metersPerSecond * (feet ? MPS_TO_MPH : MPS_TO_KMH);
+    }
     /**
      * Calculate distance between two points in latitude and longitude taking
      * into account height difference. If you are not interested in height

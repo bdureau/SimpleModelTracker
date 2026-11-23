@@ -35,6 +35,11 @@ public class UsbConnection {
     public boolean connect( UsbManager usbManager,UsbDevice device, int baudRate) {
         boolean connected = false;
         connection = usbManager.openDevice(device);
+        if (connection == null) {
+            Log.d("SERIAL", "CANNOT OPEN DEVICE");
+            setUSBConnected(false);
+            return false;
+        }
         serialPort = UsbSerialDevice.createUsbSerialDevice(device, connection);
         if (serialPort != null) {
             if (serialPort.open()) { //Set Serial Connection Parameters.
@@ -54,19 +59,41 @@ public class UsbConnection {
         } else {
             Log.d("SERIAL", "PORT IS NULL");
         }
+        if (!connected)
+            closeAll();
         setUSBConnected(connected);
         return connected;
 
     }
+
+    // Closes the input stream first (it unblocks a reader), then the port and the device
+    private void closeAll() {
+        if (usbInputStream != null) {
+            usbInputStream.close();
+            usbInputStream = null;
+        }
+        if (serialPort != null) {
+            try {
+                serialPort.close();
+            } catch (RuntimeException e) {
+                Log.d("SERIAL", "error closing the port", e);
+            }
+            serialPort = null;
+        }
+        if (connection != null) {
+            connection.close();
+            connection = null;
+        }
+    }
+
     public void Disconnect() {
-        serialPort.close();
+        closeAll();
         setUSBConnected(false);
     }
 
     public void write (String data) {
-
-        serialPort.write(data.getBytes());
-
+        if (serialPort != null)
+            serialPort.write(data.getBytes());
     }
 
     public void flush () {
@@ -74,8 +101,10 @@ public class UsbConnection {
     }
 
     public void clearInput() {
+        if (usbInputStream == null)
+            return;
         try {
-        usbInputStream.skip(usbInputStream.available());
+            usbInputStream.skip(usbInputStream.available());
         } catch (IOException e) {
         }
     }
@@ -97,7 +126,8 @@ public class UsbConnection {
    public class SerialInputStream extends InputStream implements UsbSerialInterface.UsbReadCallback
     {
         protected final UsbSerialInterface device;
-        protected ArrayBlockingQueue data = new ArrayBlockingQueue<Integer>(256);
+        // 4 KB: several seconds of NMEA at 9600 baud
+        protected final ArrayBlockingQueue<Integer> data = new ArrayBlockingQueue<>(4096);
 
         protected volatile boolean is_open;
 
@@ -121,7 +151,7 @@ public class UsbConnection {
             {
                 try
                 {
-                    return (Integer)data.take();
+                    return data.take();
                 } catch (InterruptedException e)
                 {
                     // ignore, will be retried by while loop
@@ -130,28 +160,26 @@ public class UsbConnection {
             return -1;
         }
 
+        @Override
         public void close()
         {
             is_open = false;
-            try
-            {
-                data.put(-1);
-            } catch (InterruptedException e)
-            {
-                e.printStackTrace();
-            }
+            // never blocks: room is made for the end of stream marker
+            data.clear();
+            data.offer(-1);
         }
 
         public void onReceivedData(byte[] new_data)
         {
+            if (!is_open)
+                return;
             for (byte b : new_data)
             {
-                try
-                {
-                    data.put(((int)b) & 0xff);
-                } catch (InterruptedException e)
-                {
-                    // ignore, possibly losing bytes when buffer is full
+                // offer does not block the USB thread: if the buffer is full the oldest
+                // byte is dropped (the sentence will fail its checksum and be ignored)
+                if (!data.offer(((int) b) & 0xff)) {
+                    data.poll();
+                    data.offer(((int) b) & 0xff);
                 }
             }
         }
