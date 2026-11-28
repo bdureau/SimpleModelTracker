@@ -1,117 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul, ol {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .img-container {
-            margin: 10px 0 16px 0;
-        }
-        .img-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #e53e3e;
-            padding: 12px 14px;
-            margin: 16px 0;
-            border-radius: 0 4px 4px 0;
-            color: #9b2c2c;
-            font-weight: 600;
-        }
-        .note {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .note p:last-child, .warning p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DR telemetry module configuration</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>3DR Telemetry Module Configuration</h1>
-<p>To enable long-range telemetry, replace the standard Bluetooth module with a 3DR radio telemetry module.</p>
-<div class="img-container">
-    <img src="file:///android_asset/help/images/3DR_module-small.png" alt="3DR Module"/>
-</div>
-<p>Ensure your Android device battery can supply adequate power to the 3DR radio. If using a high-power transceiver, connect an external power supply or powered USB hub.</p>
-
-<h2>Required Hardware</h2>
+<h1>3DR telemetry module configuration</h1>
+<p>The 3DR radio modules give a longer range than Bluetooth. They work in pairs: one in the model, one connected to the phone. This screen reads and changes their settings.</p>
+<img src="file:///android_asset/help/images/3DR_module-small.png" alt="">
+<h2>What you need</h2>
 <ul>
-    <li><strong>USB-to-TTL serial cable</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="USB-to-TTL serial cable"/></div>
-    </li>
-    <li><strong>USB OTG adapter (USB-C or Micro-USB depending on your device)</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB OTG adapter (USB-C or Micro-USB depending on your device)"/></div>
-    </li>
-    <li><strong>JST adapter board and matching JST connection wiring</strong></li>
+<li>A USB-TTL cable.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>A USB OTG adapter (USB-C or micro-USB, depending on your phone).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Wires or an adapter board to connect the module to the cable.</li>
 </ul>
-
-<div class="note">
-    <p>Factory default modules usually operate at 57600 baud. However, the altimeter or GPS board runs at 38400 baud by default. Ensure your communication parameters match.</p>
-    <p>3DR radio systems operate in pairs: you must configure both the onboard airborne transmitter and the ground receiver with identical settings (Net ID, frequency, channels, and baud rate).</p>
-</div>
-
-<div class="warning">
-    <p>CAUTION: Never disconnect the module or cable while read or write operations are in progress.</p>
-</div>
-
-<h2>Retrieving the Module Configuration</h2>
+<div class="note">New modules are usually set to 57600 baud, while the boards use 38400 baud by default. The <b>two modules of the pair</b> must have the same settings: baud rate, Net ID, frequencies, channels and air speed.</div>
+<div class="note">A powerful module may draw more current than the phone can give: use a powered USB hub if needed.</div>
+<div class="warn">Never unplug the module or the cable while the configuration is read or written.</div>
+<h2>Read the configuration</h2>
 <ol>
-    <li>Connect the 3DR module to your Android device using the USB OTG adapter and TTL serial cable.</li>
-    <li>Tap <strong>[Retrieve cfg]</strong>. The application will scan through multiple standard baud rates until communication is established.</li>
-    <li>Once synchronized, the current module parameters will load into the form.</li>
+<li>Connect the module to the phone with the TTL cable and the OTG adapter.</li>
+<li>Tap <b>Retrieve config</b>. The app tries the usual speeds until the module answers.</li>
+<li>The current settings of the module are displayed.</li>
 </ol>
-
-<h2>Saving the Module Configuration</h2>
+<h2>Save the configuration</h2>
 <ol>
-    <li>Adjust the settings as required (baud rate, Net ID, frequency band, air speed, power level). Ensure the baud rate matches your altimeter board.</li>
-    <li>Tap <strong>[Save cfg]</strong>. The AT parameters will be written and saved to non-volatile memory (EEPROM). If an error occurs, the process halts safely.</li>
+<li>Change the settings (baud rate, Net ID, frequencies, air speed, power...).</li>
+<li>Tap <b>Save Config</b>: the settings are written in the module memory. If an error occurs, nothing is changed.</li>
 </ol>
-
-<p><em>Note: Repeat this configuration procedure for both modules of your 3DR transceiver pair.</em></p>
+<div class="note">Do the same for the second module of the pair, with the same values.</div>
 </body>
 </html>

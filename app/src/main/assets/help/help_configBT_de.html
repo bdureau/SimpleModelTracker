@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Bluetooth-Modul einstellen</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Ein Bluetooth-Modul einstellen</h1>
+<p>Dieser Bildschirm stellt ein Bluetooth-Modul ein (HC-05, HC-06, JDY-30, JDY-31, SPP, AT-09), damit es mit Ihrem Tracker oder Empfänger funktioniert: Name, PIN und Geschwindigkeit.</p>
+<img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="">
+<h2>Was Sie brauchen</h2>
+<ul>
+<li>Ein USB-TTL-Kabel.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Einen USB-OTG-Adapter (USB-C oder Micro-USB, je nach Telefon).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Kabel oder eine Adapterplatine, um das Modul mit dem Kabel zu verbinden.</li>
+</ul>
+<div class="note">Neue Module sind meist auf 9600 Baud eingestellt, die Platinen verwenden standardmäßig 38400 Baud. Beide müssen dieselbe Geschwindigkeit haben.</div>
+<div class="warn">Trennen Sie nie das Modul oder das Kabel, während die Konfiguration gelesen oder geschrieben wird.</div>
+<h2>Konfiguration lesen</h2>
+<ol>
+<li>Verbinden Sie das Modul mit dem TTL-Kabel und dem OTG-Adapter mit dem Telefon.</li>
+<li>Wählen Sie den Typ Ihres Moduls in der Liste. Unsicher? Versuchen Sie HC-05, HC-06 oder Unknown.</li>
+<li>Tippen Sie auf <b>Konfiguration lesen</b>. Die App versucht 38400 Baud, dann die anderen Geschwindigkeiten, bis das Modul antwortet.</li>
+<li>Die aktuellen Einstellungen des Moduls werden angezeigt.</li>
+</ol>
+<h2>Konfiguration speichern</h2>
+<ol>
+<li>Ändern Sie Name, PIN und Geschwindigkeit (38400, passend zu den Platinen).</li>
+<li>Tippen Sie auf <b>Konfiguration speichern</b>. Bei einem Fehler wird nichts geändert.</li>
+</ol>
+<div class="note">Wiederholen Sie dies für jedes Modul, das Sie einstellen möchten.</div>
+</body>
+</html>

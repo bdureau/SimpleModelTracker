@@ -1,75 +1,44 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .highlight {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .highlight p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration de l'application</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Configuration de Simple Model Tracker</h1>
-<p>L'apparence visuelle, les unités et le comportement de l'application se configurent facilement via deux écrans dédiés.</p>
-
-<h2>Premier écran : Paramètres généraux</h2>
+<h1>Configuration de l'application</h1>
+<p>Les réglages sont sur deux pages : glissez à gauche ou à droite. Appuyez sur <b>Enregistrer</b> (icône disquette) pour garder vos changements, sur <b>Défaut</b> pour revenir aux valeurs par défaut, et sur la <b>coche</b> pour fermer.</p>
+<h2>Page 1 : général</h2>
 <ul>
-    <li><strong>Couleur du tracé :</strong> Choisissez la couleur de la ligne de suivi affichée sur la carte.</li>
-    <li><strong>Langue de l'aide :</strong> Sélectionnez la langue des fichiers d'aide. L'anglais étant la langue principale de développement, elle reste toujours à jour.</li>
-    <li><strong>Unités de l'application :</strong> Basculez entre le système métrique (mètres, km/h) et le système impérial (pieds, mph).</li>
-    <li><strong>Vitesse en bauds (Baud rate) :</strong> Modifiez la vitesse de communication série si vous utilisez un module de télémétrie plus lent.</li>
-    <li><strong>Type de connexion :</strong> Choisissez entre une liaison Bluetooth ou USB OTG. Le Bluetooth offre une meilleure fiabilité si votre connecteur USB a du jeu.</li>
-    <li><strong>Type de modèle :</strong> Personnalisez l'icône du marqueur sur la carte en fonction du type de modèle ou de fusée suivi.</li>
+<li><b>Couleur Ligne Carte</b> : couleur de la ligne tracée sur la carte entre vous et le modèle.</li>
+<li><b>Langue Application</b> : <b>Langue du téléphone</b> suit le téléphone ; sinon la langue choisie est utilisée pour les écrans, la voix et cette aide, quelle que soit la langue du téléphone.</li>
+<li><b>Unités Application</b> : mètres (km/h) ou pieds (mph).</li>
+<li><b>Baud Rate</b> : vitesse de la liaison avec le récepteur. Elle doit être la même que celle du module récepteur (38400 par défaut).</li>
+<li><b>Type de Connexion</b> : <b>USB</b> (câble et adaptateur OTG) ou <b>Bluetooth</b>. Le Bluetooth évite les soucis de câble qui bouge.</li>
+<li><b>Type de Modèle</b> : icône du modèle sur la carte, et son nom dans les annonces.</li>
 </ul>
-
-<h2>Deuxième écran : Télémétrie vocale</h2>
-<div class="highlight">
-    <p>Configurez la synthèse vocale pour les annonces de télémétrie en temps réel. Lorsque vous suivez visuellement votre modèle des yeux, les alertes sonores vous permettent de rester informé sans regarder l'écran. Vous pouvez choisir les événements à annoncer et sélectionner la voix souhaitée.</p>
-</div>
+<h2>Page 2 : annonces vocales</h2>
+<ul>
+<li><b>Annonce connecté/déconnecté</b> : annonce la connexion et la déconnexion du récepteur.</li>
+<li><b>Annonce acquisition satellites</b> : annonce quand le traceur a trouvé ses satellites, et quand il les a perdus.</li>
+<li><b>Annonce distance</b> : annonce la distance au modèle.</li>
+<li><b>Annonce non connecté</b> : vous rappelle que le récepteur n'est pas connecté.</li>
+<li><b>Intervalle des annonces</b> : temps entre deux annonces (5 à 60 secondes).</li>
+<li><b>Annoncer la distance si elle a changé de</b> : la distance n'est redite que si elle a changé d'au moins cette valeur (<b>Toujours</b> = à chaque intervalle).</li>
+<li><b>Voix Télémetrie</b> : voix utilisée pour les annonces ; appuyez sur <b>Test Voix</b> pour l'écouter.</li>
+</ul>
+<div class="note">Les voix viennent du moteur de synthèse vocale du téléphone. Si aucune voix n'est proposée pour votre langue, installez-la dans les réglages Android (Synthèse vocale).</div>
 </body>
 </html>

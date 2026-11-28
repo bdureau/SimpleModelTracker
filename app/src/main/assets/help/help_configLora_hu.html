@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRa modul beállítása (Ebyte E220 / E32)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>LoRa modul beállítása (Ebyte E220 / E32)</h1>
+<p>Az Ebyte LoRa modulok kis teljesítménnyel is nagy hatótávolságúak. Párban működnek: az egyik a modellben, a másik a telefonhoz csatlakoztatva. A menüben külön képernyő van az <b>E220</b> és az <b>E32</b> modulokhoz.</p>
+<h2>Kipróbált modulok</h2>
+<ul>
+<li>E220-400T22D, E220-400T30D, E220-400T30S</li>
+<li>E220-900T22S, E220-900T30D, E220-900T30S</li>
+<li>Az azonos családba tartozó E32 modulok</li>
+</ul>
+<img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="">
+<img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="">
+<h2>Amire szüksége van</h2>
+<ul>
+<li>Egy USB-TTL kábel.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Egy USB OTG adapter (USB-C vagy micro-USB, a telefontól függően).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Vezetékek vagy adapterpanel a modul és a kábel összekötéséhez.</li>
+</ul>
+<div class="note"><b>Beállító mód</b>: a modul csatlakoztatása előtt tegye fel mindkét <b>M0 és M1</b> jumpert (mindkét láb magas szinten). Ebben a módban a modul mindig 9600 baudon kommunikál.</div>
+<div class="note">A <b>pár két modulján</b> azonos csatorna, cím, rádiós sebesség és kulcs kell. A soros sebességüknek a panelekével kell megegyeznie (alapértelmezés: 38400 baud).</div>
+<div class="note">Egy 30 dBm-es (1 W) modul több áramot vehet fel, mint amennyit a telefon adni tud: szükség esetén használjon külső tápellátást.</div>
+<div class="warn">Soha ne húzza ki a modult vagy a kábelt a beállítások olvasása vagy írása közben.</div>
+<h2>A beállítások kiolvasása</h2>
+<ol>
+<li>Tegye fel az M0 és M1 jumpert, majd csatlakoztassa a modult a TTL kábellel és az OTG adapterrel.</li>
+<li>Koppintson a <b>Beállítások kiolvasása</b> gombra: az alkalmazás kiolvassa a modul beállításait.</li>
+<li>Megjelennek a jelenlegi beállítások.</li>
+</ol>
+<h2>A beállítások mentése</h2>
+<ol>
+<li>Módosítsa a beállításokat. A soros sebesség maradjon 38400 baud, a csatorna és a kulcs pedig legyen azonos a két modulon.</li>
+<li>Koppintson a <b>Beállítások mentése</b> gombra. Hiba esetén semmi sem változik.</li>
+<li>Tegye ugyanezt a második modulon is.</li>
+</ol>
+<div class="warn">Használat előtt vegye le az M0 és M1 jumpert (normál mód), különben a modulok nem adnak.</div>
+<div class="note">A LoRa modulok az ESP32 magasságmérő paneleken még nem támogatottak.</div>
+</body>
+</html>

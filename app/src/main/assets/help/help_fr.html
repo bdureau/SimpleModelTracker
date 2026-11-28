@@ -1,44 +1,67 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.5rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 1rem;
-        }
-        .highlight {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 10px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Model Tracker</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Aide de Simple Model Tracker</h1>
-<p>Cette application peut être utilisée avec un module GPS connecté à un module de télémétrie longue portée tel que Ebyte LoRa ou 3DR.</p>
-<div class="highlight">
-    <p>Elle vous permet de localiser et suivre n'importe quel modèle en affichant sa dernière position connue directement sur la carte.</p>
-</div>
-<p>La connexion au récepteur de télémétrie s'effectue soit par câble USB (OTG), soit via un module Bluetooth.</p>
+<h1>Simple Model Tracker</h1>
+<p>Simple Model Tracker vous aide à retrouver votre modèle (fusée, avion, drone, voiture, bateau ou ballon). Un traceur GPS à bord envoie sa position par radio ; l'application l'affiche sur une carte avec la distance et la direction depuis l'endroit où vous êtes.</p>
+<h2>Ce qu'il vous faut</h2>
+<ul>
+<li>Un <b>traceur GPS</b> dans le modèle, avec un module radio (LoRa E220 / E32, 3DR) ou un module Bluetooth.</li>
+<li>Le <b>récepteur</b> : le même type de module radio, branché au téléphone avec un <b>câble USB OTG</b>, ou un module Bluetooth.</li>
+<li>La <b>localisation</b> du téléphone activée, pour calculer la distance au modèle.</li>
+</ul>
+<h2>Pour commencer</h2>
+<ol>
+<li>Ouvrez le menu <b>⋮ &gt; Configuration Application</b> : choisissez le <b>type de connexion</b> (USB ou Bluetooth), la <b>vitesse (baud rate)</b> de votre récepteur (38400 par défaut) et le <b>type de modèle</b>. Enregistrez.</li>
+<li>Allumez le traceur dehors, avec le ciel bien dégagé, et attendez qu'il trouve sa position GPS.</li>
+<li><b>USB</b> : branchez le récepteur ; l'application se connecte toute seule (acceptez l'autorisation USB). <b>Bluetooth</b> : appuyez sur le bouton de <b>connexion</b> en haut à droite ; la première fois, choisissez votre module dans la liste (voir l'aide Bluetooth).</li>
+<li>Le modèle apparaît sur la carte, avec la distance en haut de l'écran.</li>
+</ol>
+<h2>Les trois pages (glissez à gauche ou à droite)</h2>
+<ul>
+<li><b>Carte</b> : vous (icône de personne), le modèle (icône de son type), la ligne entre vous, la distance et une boussole. Le bouton en bas au centre bascule entre le <b>plan</b> et la <b>vue satellite</b> (photos aériennes de l'IGN en France, Esri ailleurs).</li>
+<li><b>Infos</b> : latitude et longitude du modèle, nombre de satellites, <b>hdop</b> (précision de la position : plus il est petit, mieux c'est ; en dessous de 2 c'est bon), altitude et vitesse GPS, et la position du téléphone.</li>
+<li><b>Trames GPS</b> : les messages bruts reçus du traceur. Pratique pour vérifier que la liaison radio fonctionne.</li>
+</ul>
+<h2>Les boutons</h2>
+<ul>
+<li><b>En haut à droite</b> : connecter / déconnecter le récepteur.</li>
+<li><b>En bas à droite</b> : annonces vocales activées / coupées.</li>
+<li><b>En bas au centre</b> : plan ou vue satellite (page carte uniquement).</li>
+<li><b>En bas à gauche</b> : quitter l'application.</li>
+</ul>
+<h2>Annonces vocales</h2>
+<p>L'application peut annoncer la distance au modèle, la connexion et la perte des satellites : vous gardez les yeux sur votre modèle. Choisissez-les sur la deuxième page de la configuration.</p>
+<h2>Conseils pour retrouver votre modèle</h2>
+<ul>
+<li>Le suivi continue écran éteint (notification « Suivi en cours »).</li>
+<li>La <b>dernière position connue</b> du modèle est gardée, même après avoir fermé l'application : si le signal est perdu, rendez-vous à cette position.</li>
+<li>« Acquisition Satellites perdue » est annoncé quand aucune position valide n'a été reçue pendant 30 secondes.</li>
+<li>Pas de réseau sur le terrain ? Affichez la zone sur la carte (et en vue satellite) avant de partir : les images restent dans le téléphone.</li>
+</ul>
+<h2>Le menu</h2>
+<ul>
+<li><b>Partager</b> : envoie une capture d'écran.</li>
+<li><b>Configuration Application</b> : voir l'aide de la configuration.</li>
+<li><b>config 3DR, BT, Lora E220, Lora E32</b> : réglez vos modules radio ou Bluetooth avec un câble TTL.</li>
+<li><b>module bluetooth</b> : choisissez le récepteur Bluetooth.</li>
+<li><b>Aide</b> et <b>A propos</b>.</li>
+</ul>
 </body>
 </html>

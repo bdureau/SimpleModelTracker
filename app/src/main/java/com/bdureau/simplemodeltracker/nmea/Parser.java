@@ -4,7 +4,7 @@ import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
 
-/**
+/*
  * Parses the NMEA sentences sent by the tracker.
  * <p>
  * Any talker id is accepted: $GPGGA (GPS only) but also $GNGGA (multi constellation,

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Model Tracker</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Simple Model Tracker</h1>
+<p>O Simple Model Tracker ajuda-o a encontrar o seu modelo (foguete, avião, drone, carro, barco ou balão). Um localizador GPS a bordo envia a sua posição por rádio; a aplicação mostra-a num mapa, com a distância e a direção a partir do sítio onde está.</p>
+<h2>O que precisa</h2>
+<ul>
+<li>Um <b>localizador GPS</b> no modelo, com um módulo de rádio (LoRa E220 / E32, 3DR) ou um módulo Bluetooth.</li>
+<li>O <b>recetor</b>: o mesmo tipo de módulo de rádio, ligado ao telemóvel com um <b>cabo USB OTG</b>, ou um módulo Bluetooth.</li>
+<li>A <b>localização</b> do telemóvel ativada, para calcular a distância ao modelo.</li>
+</ul>
+<h2>Para começar</h2>
+<ol>
+<li>Abra o menu <b>⋮ &gt; Definições da aplicação</b>: escolha o <b>tipo de ligação</b> (USB ou Bluetooth), a <b>velocidade (baud)</b> do recetor (38400 por predefinição) e o <b>tipo de modelo</b>. Guarde.</li>
+<li>Ligue o localizador ao ar livre, com o céu desimpedido, e espere que obtenha a posição GPS.</li>
+<li><b>USB</b>: ligue o recetor; a aplicação liga-se sozinha (aceite a permissão USB). <b>Bluetooth</b>: toque no botão de <b>ligação</b> no canto superior direito; da primeira vez, escolha o módulo na lista (ver a ajuda Bluetooth).</li>
+<li>O modelo aparece no mapa, com a distância no topo do ecrã.</li>
+</ol>
+<h2>As três páginas (deslize para a esquerda ou para a direita)</h2>
+<ul>
+<li><b>Mapa</b>: o utilizador (ícone de pessoa), o modelo (ícone do seu tipo), a linha entre ambos, a distância e uma bússola. O botão em baixo ao centro alterna entre o <b>mapa</b> e a <b>vista de satélite</b> (fotografias aéreas do IGN em França, Esri no resto do mundo).</li>
+<li><b>Informações</b>: latitude e longitude do modelo, número de satélites, <b>hdop</b> (precisão da posição: quanto menor, melhor; abaixo de 2 é bom), altitude e velocidade GPS, e a posição do telemóvel.</li>
+<li><b>Tramas GPS</b>: as mensagens recebidas do localizador, tal como chegam. Úteis para verificar se a ligação de rádio funciona.</li>
+</ul>
+<h2>Os botões</h2>
+<ul>
+<li><b>Canto superior direito</b>: ligar / desligar o recetor.</li>
+<li><b>Canto inferior direito</b>: anúncios de voz ativados / desativados.</li>
+<li><b>Em baixo ao centro</b>: mapa ou vista de satélite (só na página do mapa).</li>
+<li><b>Canto inferior esquerdo</b>: sair da aplicação.</li>
+</ul>
+<h2>Anúncios de voz</h2>
+<p>A aplicação pode anunciar a distância ao modelo, a ligação e a perda dos satélites, para que não tire os olhos do modelo. Escolha-os na segunda página das definições.</p>
+<h2>Dicas para recuperar o modelo</h2>
+<ul>
+<li>O seguimento continua com o ecrã desligado (notificação «Seguimento em curso»).</li>
+<li>A <b>última posição conhecida</b> do modelo é guardada, mesmo depois de fechar a aplicação: se o sinal se perder, vá até essa posição.</li>
+<li>«Sinal dos satélites perdido» é anunciado quando nenhuma posição válida é recebida durante 30 segundos.</li>
+<li>Sem rede no terreno? Veja a zona no mapa (e na vista de satélite) antes de sair: as imagens ficam guardadas no telemóvel.</li>
+</ul>
+<h2>O menu</h2>
+<ul>
+<li><b>Partilhar</b>: envia uma captura de ecrã.</li>
+<li><b>Definições da aplicação</b>: ver a ajuda das definições.</li>
+<li><b>Definições 3DR, BT, LoRa E220, LoRa E32</b>: configure os módulos de rádio ou Bluetooth com um cabo TTL.</li>
+<li><b>Dispositivo Bluetooth</b>: escolha o recetor Bluetooth.</li>
+<li><b>Ajuda</b> e <b>Acerca de</b>.</li>
+</ul>
+</body>
+</html>

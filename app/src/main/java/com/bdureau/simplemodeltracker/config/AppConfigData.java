@@ -2,14 +2,15 @@ package com.bdureau.simplemodeltracker.config;
 
 import android.content.Context;
 
+import com.bdureau.simplemodeltracker.LanguageHelper;
 import com.bdureau.simplemodeltracker.R;
 
-/**
+/*
  *   @description: This class define all the values for the application conf drop down
  *
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 public class AppConfigData {
 
     private Context context;
@@ -66,11 +67,9 @@ public class AppConfigData {
     {
         context = current;
 
-        itemsLanguages = new String[]{
-                context.getResources().getString(R.string.phone_language),//"Phone language"
-                context.getResources().getString(R.string.phone_english)// "English",
-
-        };
+        // "Phone language", then every translated language, written in its own language
+        itemsLanguages = LanguageHelper.getLanguageChoices(
+                context.getResources().getString(R.string.phone_language));
         itemsUnits = new String[]{
                 context.getResources().getString(R.string.config_unit_meters),//"Meters",
                 context.getResources().getString(R.string.config_unit_feet)  //"Feet"

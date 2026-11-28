@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuração de um módulo LoRa (Ebyte E220 / E32)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Configuração de um módulo LoRa (Ebyte E220 / E32)</h1>
+<p>Os módulos LoRa da Ebyte chegam longe com pouca potência. Funcionam aos pares: um no modelo e outro ligado ao telemóvel. O menu tem um ecrã para os módulos <b>E220</b> e outro para os módulos <b>E32</b>.</p>
+<h2>Módulos testados</h2>
+<ul>
+<li>E220-400T22D, E220-400T30D, E220-400T30S</li>
+<li>E220-900T22S, E220-900T30D, E220-900T30S</li>
+<li>Módulos E32 das mesmas famílias</li>
+</ul>
+<img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="">
+<img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="">
+<h2>O que precisa</h2>
+<ul>
+<li>Um cabo USB-TTL.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Um adaptador USB OTG (USB-C ou micro-USB, conforme o telemóvel).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Fios ou uma placa adaptadora para ligar o módulo ao cabo.</li>
+</ul>
+<div class="note"><b>Modo de configuração</b>: coloque os dois jumpers <b>M0 e M1</b> (os dois pinos em nível alto) antes de ligar o módulo. Neste modo o módulo comunica sempre a 9600 baud.</div>
+<div class="note">Os <b>dois módulos do par</b> têm de ter o mesmo canal, endereço, velocidade rádio e chave. A velocidade série tem de ser a das placas (38400 baud por predefinição).</div>
+<div class="note">Um módulo de 30 dBm (1 W) pode consumir mais corrente do que o telemóvel consegue fornecer: se necessário, use uma alimentação externa.</div>
+<div class="warn">Nunca desligue o módulo nem o cabo durante a leitura ou a gravação da configuração.</div>
+<h2>Ler a configuração</h2>
+<ol>
+<li>Coloque os jumpers M0 e M1 e depois ligue o módulo com o cabo TTL e o adaptador OTG.</li>
+<li>Toque em <b>Ler configuração</b>: a aplicação lê as definições do módulo.</li>
+<li>São mostradas as definições atuais.</li>
+</ol>
+<h2>Guardar a configuração</h2>
+<ol>
+<li>Altere as definições. Mantenha a velocidade série a 38400 baud e o mesmo canal e chave nos dois módulos.</li>
+<li>Toque em <b>Guardar configuração</b>. Em caso de erro, nada é alterado.</li>
+<li>Faça o mesmo no segundo módulo.</li>
+</ol>
+<div class="warn">Retire os jumpers M0 e M1 (modo normal) antes de usar os módulos; caso contrário, não transmitem.</div>
+<div class="note">Os módulos LoRa ainda não são suportados nas placas de altímetro ESP32.</div>
+</body>
+</html>

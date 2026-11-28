@@ -211,4 +211,14 @@
     <string name="lora_fec">FEC :</string>
     <string name="lora_e220_settings">config Lora E220 ...</string>
     <string name="lora_e32_settings">config Lora E32 ...</string>
+    <string name="map_view_satellite">Satellite</string>
+    <string name="map_view_plan">Plan</string>
+    <string name="config_unsaved_title">Modifications non enregistrées</string>
+    <string name="config_unsaved_msg">Les réglages ont été modifiés mais pas enregistrés. Voulez-vous les enregistrer avant de quitter ?</string>
+    <string name="config_unsaved_save">Enregistrer</string>
+    <string name="config_unsaved_discard">Quitter sans enregistrer</string>
+    <string name="config_unsaved_stay">Rester</string>
+    <string name="config_default_title">Restaurer la configuration par défaut</string>
+    <string name="config_default_msg">Tous les réglages (langue, unités, connexion, modèle, annonces vocales...) vont être remplacés par leur valeur par défaut. Ils ne seront enregistrés qu\'en appuyant sur Enregistrer. La dernière position connue du modèle est conservée. Continuer ?</string>
+    <string name="config_default_confirm">Restaurer</string>
 </resources>

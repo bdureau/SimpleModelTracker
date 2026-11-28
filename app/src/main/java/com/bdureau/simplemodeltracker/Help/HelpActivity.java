@@ -1,10 +1,8 @@
 package com.bdureau.simplemodeltracker.Help;
 
 import androidx.appcompat.app.AppCompatActivity;
-//import androidx.appcompat.app.AppCompatDelegate;
 
 import android.content.Intent;
-//import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -16,12 +14,11 @@ import com.bdureau.simplemodeltracker.ConsoleApplication;
 import com.bdureau.simplemodeltracker.LanguageHelper;
 import com.bdureau.simplemodeltracker.R;
 
-import java.util.Locale;
 
-/**
+/*
  * @description: This read and display the html help file
  * @author: boris.dureau@neuf.fr
- **/
+ */
 
 public class HelpActivity extends AppCompatActivity {
     Button btnDismiss;

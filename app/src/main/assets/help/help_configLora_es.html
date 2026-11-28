@@ -1,144 +1,56 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul, ol {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .img-container {
-            margin: 10px 0 16px 0;
-        }
-        .img-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #e53e3e;
-            padding: 12px 14px;
-            margin: 16px 0;
-            border-radius: 0 4px 4px 0;
-            color: #9b2c2c;
-            font-weight: 600;
-        }
-        .note {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .note p:last-child, .warning p:last-child {
-            margin-bottom: 0;
-        }
-        .modules-list {
-            columns: 2;
-            -webkit-columns: 2;
-            -moz-columns: 2;
-            list-style-type: square;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuración de un módulo LoRa (Ebyte E220 / E32)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Configuración del módulo eByte LoRa E220</h1>
-<p>Para realizar telemetría de largo alcance, reemplace su módulo Bluetooth por un módulo de telemetría eByte LoRa E220.</p>
-
-<h2>Módulos compatibles y probados</h2>
-<ul class="modules-list">
-    <li><code>E220-400T30D</code></li>
-    <li><code>E220-400T30S</code></li>
-    <li><code>E220-900T30D</code></li>
-    <li><code>E220-900T30S</code></li>
-    <li><code>E220-400T22D</code></li>
-    <li><code>E220-900T22S</code></li>
-</ul>
-
-<div class="img-container">
-    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="LoRa E220-900T22S"/>
-</div>
-<div class="img-container">
-    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="LoRa E220-900T30D"/>
-</div>
-
-<h2>Material necesario</h2>
+<h1>Configuración de un módulo LoRa (Ebyte E220 / E32)</h1>
+<p>Los módulos LoRa de Ebyte llegan lejos con poca potencia. Funcionan en pareja: uno en el modelo y otro conectado al teléfono. El menú ofrece una pantalla para los módulos <b>E220</b> y otra para los módulos <b>E32</b>.</p>
+<h2>Módulos probados</h2>
 <ul>
-    <li><strong>Cable adaptador USB a serie TTL</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Cable adaptador USB a serie TTL"/></div>
-    </li>
-    <li><strong>Adaptador USB OTG (USB-C o Micro-USB según su dispositivo Android)</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptador USB OTG (USB-C o Micro-USB según su dispositivo Android)"/></div>
-    </li>
-    <li><strong>Adaptador JST y cables de conexión JST correspondientes</strong></li>
+<li>E220-400T22D, E220-400T30D, E220-400T30S</li>
+<li>E220-900T22S, E220-900T30D, E220-900T30S</li>
+<li>Módulos E32 de las mismas familias</li>
 </ul>
-
-<p>Asegúrese de que la batería de su dispositivo Android suministre suficiente energía al módulo LoRa. Si utiliza un módulo de alta potencia (30 dBm / 1W), utilice una fuente de alimentación externa.</p>
-
-<div class="note">
-    <p><strong>Modo de configuración (M0/M1): Coloque ambos puentes (jumpers) en M0 y M1 para entrar en modo de configuración.</strong></p>
-    <p>Velocidad de programación: La configuración interna del módulo opera a 9600 baudios. La velocidad de datos de vuelo debe coincidir con la de la placa altímetro (normalmente 38400 baudios).</p>
-    <p>Los módulos LoRa operan en parejas: programe tanto el transmisor embarcado como el receptor de tierra con los mismos valores (canal, dirección, velocidad en el aire y clave de cifrado).</p>
-</div>
-
-<div class="warning">
-    <p>ATENCIÓN: No desconecte el módulo ni el cable durante las operaciones de lectura o escritura.</p>
-</div>
-
-<h2>Recuperar la configuración del módulo</h2>
+<img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="">
+<img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="">
+<h2>Lo que necesita</h2>
+<ul>
+<li>Un cable USB-TTL.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Un adaptador USB OTG (USB-C o micro-USB según su teléfono).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Cables o una placa adaptadora para conectar el módulo al cable.</li>
+</ul>
+<div class="note"><b>Modo configuración</b>: coloque los dos puentes <b>M0 y M1</b> (las dos patillas en alto) antes de conectar el módulo. En este modo el módulo siempre comunica a 9600 baudios.</div>
+<div class="note">Los <b>dos módulos de la pareja</b> deben tener el mismo canal, la misma dirección, la misma velocidad de radio y la misma clave. Su velocidad serie debe ser la de las placas (38400 baudios por defecto).</div>
+<div class="note">Un módulo de 30 dBm (1 W) puede consumir más corriente de la que el teléfono puede dar: use una alimentación externa si hace falta.</div>
+<div class="warn">No desconecte nunca el módulo ni el cable mientras se lee o se escribe la configuración.</div>
+<h2>Leer la configuración</h2>
 <ol>
-    <li>Verifique que ambos puentes estén colocados y conecte el módulo a su dispositivo Android mediante el cable TTL y el adaptador USB OTG.</li>
-    <li>Pulse en <strong>[Recuperar cfg]</strong>. La aplicación se comunicará a 9600 baudios y leerá los registros del módulo.</li>
-    <li>Una vez finalizada la lectura, los parámetros actuales se mostrarán en la pantalla.</li>
+<li>Coloque los puentes M0 y M1 y conecte el módulo con el cable TTL y el adaptador OTG.</li>
+<li>Pulse <b>Leer config</b>: la aplicación lee los ajustes del módulo.</li>
+<li>Se muestran los ajustes actuales.</li>
 </ol>
-
-<h2>Guardar la nueva configuración</h2>
+<h2>Guardar la configuración</h2>
 <ol>
-    <li>Modifique los ajustes necesarios. Asegúrese de que la velocidad en baudios coincida con su altímetro (38400 por defecto).</li>
-    <li>Asegúrese de que el canal de frecuencia y la clave de cifrado sean idénticos en el transmisor y el receptor.</li>
-    <li>Pulse en <strong>[Guardar cfg]</strong>. La configuración se guardará de forma permanente. Si ocurre algún error, el guardado se cancelará de forma segura.</li>
+<li>Cambie los ajustes. Mantenga la velocidad serie en 38400 baudios y el mismo canal y la misma clave en los dos módulos.</li>
+<li>Pulse <b>Guardar config</b>. Si hay un error, no se cambia nada.</li>
+<li>Haga lo mismo con el segundo módulo.</li>
 </ol>
-
-<div class="note">
-    <p><em>Nota: Debe repetir este procedimiento de configuración de forma individual en cada módulo de la pareja.</em></p>
-    <p><strong>Importante: Retire ambos puentes (jumpers) para salir del modo de configuración antes del vuelo.</strong></p>
-    <p>Nota de compatibilidad: Los módulos de telemetría LoRa actualmente no son compatibles con las placas altímetro basadas en ESP32.</p>
-</div>
+<div class="warn">Quite los puentes M0 y M1 (modo normal) antes de usar los módulos; si no, no transmiten.</div>
+<div class="note">Los módulos LoRa todavía no son compatibles con las placas de altímetro ESP32.</div>
 </body>
 </html>

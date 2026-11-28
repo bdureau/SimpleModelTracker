@@ -23,21 +23,48 @@ import java.util.Set;
 public final class LanguageHelper {
 
     // Languages for which the application has translated texts (res/values-xx) and help files
-    public static final List<String> SUPPORTED_LANGUAGES = Arrays.asList("en", "fr", "es", "it", "nl", "ru");
+    public static final List<String> SUPPORTED_LANGUAGES = Arrays.asList(
+            "en", "fr", "es", "it", "nl", "ru", "pl", "pt", "hu", "de");
 
-    // Value of the "Application language" setting that forces English
-    private static final int LANGUAGE_ENGLISH = 1;
+    /*
+     * Values of the "Application language" setting: 0 = phone language, then one forced
+     * language per value. The order must never change (the value is saved in the settings,
+     * 1 = English as in the previous versions); new languages are added at the end.
+     */
+    private static final String[] FORCED_LANGUAGES = {
+            null, "en", "fr", "es", "it", "nl", "ru", "pl", "pt", "hu", "de"};
+    /** Name of each language in its own language, as shown in the settings (same order). */
+    private static final String[] LANGUAGE_NAMES = {
+            null, "English", "Fran\u00e7ais", "Espa\u00f1ol", "Italiano", "Nederlands", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+            "Polski", "Portugu\u00eas", "Magyar", "Deutsch"};
+
+    /**
+     * @param phoneLanguageLabel translated text of the first choice ("Phone language")
+     * @return the choices of the "Application language" setting, in the order of its values
+     */
+    public static String[] getLanguageChoices(String phoneLanguageLabel) {
+        String[] items = LANGUAGE_NAMES.clone();
+        items[0] = phoneLanguageLabel;
+        return items;
+    }
+
+    /** @return the forced language of the setting ("fr" ...), or null for the phone language */
+    private static String forcedLanguage(GlobalConfig cfg) {
+        int v = cfg.getApplicationLanguage();
+        return (v > 0 && v < FORCED_LANGUAGES.length) ? FORCED_LANGUAGES[v] : null;
+    }
 
     private LanguageHelper() {
     }
 
     /**
      * Applies the "Application language" setting to every screen of the application.
-     * "Phone language" uses the phone language, "English" forces English.
+     * "Phone language" uses the phone language, the other choices force their language.
      */
     public static void applyAppLanguage(GlobalConfig cfg) {
-        LocaleListCompat wanted = (cfg.getApplicationLanguage() == LANGUAGE_ENGLISH)
-                ? LocaleListCompat.forLanguageTags("en")
+        String forced = forcedLanguage(cfg);
+        LocaleListCompat wanted = (forced != null)
+                ? LocaleListCompat.forLanguageTags(forced)
                 : LocaleListCompat.getEmptyLocaleList();
         if (!wanted.equals(AppCompatDelegate.getApplicationLocales()))
             AppCompatDelegate.setApplicationLocales(wanted);
@@ -45,11 +72,12 @@ public final class LanguageHelper {
 
     /**
      * @return the language of the texts shown and spoken by the application ("en", "fr" ...):
-     * English if forced, else the phone language if it is translated, else English
+     * the forced language, else the phone language if it is translated, else English
      */
     public static String getLanguage(GlobalConfig cfg) {
-        if (cfg.getApplicationLanguage() == LANGUAGE_ENGLISH)
-            return "en";
+        String forced = forcedLanguage(cfg);
+        if (forced != null)
+            return forced;
         String phone = Locale.getDefault().getLanguage();
         return SUPPORTED_LANGUAGES.contains(phone) ? phone : "en";
     }

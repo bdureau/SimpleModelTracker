@@ -1,117 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul, ol {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .img-container {
-            margin: 10px 0 16px 0;
-        }
-        .img-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #e53e3e;
-            padding: 12px 14px;
-            margin: 16px 0;
-            border-radius: 0 4px 4px 0;
-            color: #9b2c2c;
-            font-weight: 600;
-        }
-        .note {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .note p:last-child, .warning p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth module configuration</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Bluetooth Module Configuration</h1>
-<p>In order to configure your Bluetooth module to connect your altimeter to your phone or tablet, it must operate at the same communication baud rate as the altimeter board.</p>
-<p>This configuration utility enables you to configure compatible modules such as HC-05, HC-06, JDY-30, JDY-31, SPP, and AT-09.</p>
-<div class="img-container">
-    <img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Bluetooth module"/>
-</div>
-
-<h2>Required Hardware</h2>
+<h1>Bluetooth module configuration</h1>
+<p>This screen sets a Bluetooth module (HC-05, HC-06, JDY-30, JDY-31, SPP, AT-09) so that it works with your tracker or receiver: name, PIN and baud rate.</p>
+<img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="">
+<h2>What you need</h2>
 <ul>
-    <li><strong>USB-to-TTL serial cable</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="USB-to-TTL serial cable"/></div>
-    </li>
-    <li><strong>USB OTG adapter (USB-C or Micro-USB depending on your Android device)</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB OTG adapter (USB-C or Micro-USB depending on your Android device)"/></div>
-    </li>
-    <li><strong>JST adapter board and matching JST connection wiring</strong></li>
+<li>A USB-TTL cable.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>A USB OTG adapter (USB-C or micro-USB, depending on your phone).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Wires or an adapter board to connect the module to the cable.</li>
 </ul>
-
-<div class="note">
-    <p>Most commercial modules arrive pre-set to 9600 baud. However, your altimeter flight board runs at 38400 baud by default. Ensure your communication parameters match.</p>
-</div>
-
-<div class="warning">
-    <p>CAUTION: Do not disconnect the module or cable while read or write operations are in progress.</p>
-</div>
-
-<h2>Retrieving the Module Configuration</h2>
+<div class="note">New modules are usually set to 9600 baud, while the boards use 38400 baud by default. Both must use the same speed.</div>
+<div class="warn">Never unplug the module or the cable while the configuration is read or written.</div>
+<h2>Read the configuration</h2>
 <ol>
-    <li>Connect the Bluetooth module to your Android device using the TTL cable and USB OTG adapter.</li>
-    <li>Select your module type from the dropdown list. If uncertain, choose HC-05, HC-06, or Unknown. If no profile works, contact support with clear pictures and references of your module.</li>
-    <li>Tap <strong>[Retrieve cfg]</strong>. The app will attempt to connect using the default 38400 baud rate. If connection fails, it will automatically cycle through various baud rates until synchronization is achieved.</li>
-    <li>Once connected, the current module parameters will load automatically into the form.</li>
+<li>Connect the module to the phone with the TTL cable and the OTG adapter.</li>
+<li>Choose the type of your module in the list. Not sure? Try HC-05, HC-06 or Unknown.</li>
+<li>Tap <b>Retrieve config</b>. The app tries 38400 baud, then the other speeds until the module answers.</li>
+<li>The current settings of the module are displayed.</li>
 </ol>
-
-<h2>Saving the Module Configuration</h2>
+<h2>Save the configuration</h2>
 <ol>
-    <li>Adjust the settings as required (module name, PIN, and baud rate). Ensure the selected baud rate matches your altimeter board (typically 38400 baud).</li>
-    <li>Tap <strong>[Save cfg]</strong>. The configuration commands will be written to the module. If any error occurs, the saving process will abort safely.</li>
+<li>Change the name, the PIN and the baud rate (38400 to match the boards).</li>
+<li>Tap <b>Save Config</b>. If an error occurs, nothing is changed.</li>
 </ol>
-
-<p><em>Note: Repeat this configuration procedure individually for each Bluetooth module you wish to configure.</em></p>
+<div class="note">Do it again for each module to set.</div>
 </body>
 </html>

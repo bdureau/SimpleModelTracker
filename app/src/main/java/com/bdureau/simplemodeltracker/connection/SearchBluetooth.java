@@ -1,10 +1,10 @@
 package com.bdureau.simplemodeltracker.connection;
-/**
+/*
  *   @description: This is to select the bluetooth module.
  *
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 
 import android.Manifest;
 import android.bluetooth.BluetoothAdapter;

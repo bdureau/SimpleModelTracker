@@ -1,44 +1,67 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.5rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 1rem;
-        }
-        .highlight {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 10px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Model Tracker</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Справка Simple Model Tracker</h1>
-<p>Это приложение может использоваться с модулем GPS, подключенным к радиомодулю дальней телеметрии, например Ebyte LoRa или 3DR.</p>
-<div class="highlight">
-    <p>Оно позволяет отслеживать модель, отображая ее последнюю известную позицию непосредственно на карте.</p>
-</div>
-<p>Подключение к модулю телеметрии возможно с помощью USB-кабеля (OTG) или через модуль Bluetooth.</p>
+<h1>Simple Model Tracker</h1>
+<p>Simple Model Tracker помогает найти вашу модель (ракету, самолёт, дрон, машину, лодку или аэростат). GPS-трекер на борту передаёт свои координаты по радио; приложение показывает их на карте вместе с расстоянием и направлением от того места, где вы находитесь.</p>
+<h2>Что понадобится</h2>
+<ul>
+<li><b>GPS-трекер</b> в модели с радиомодулем (LoRa E220 / E32, 3DR) или модулем Bluetooth.</li>
+<li><b>Приёмник</b>: такой же радиомодуль, подключённый к телефону <b>кабелем USB OTG</b>, или модуль Bluetooth.</li>
+<li>Включённое <b>определение местоположения</b> на телефоне, чтобы вычислять расстояние до модели.</li>
+</ul>
+<h2>Начало работы</h2>
+<ol>
+<li>Откройте меню <b>⋮ &gt; Настройки приложения</b>: выберите <b>тип подключения</b> (USB или Bluetooth), <b>скорость (бод)</b> приёмника (по умолчанию 38400) и <b>тип модели</b>. Сохраните.</li>
+<li>Включите трекер на улице, с открытым видом на небо, и дождитесь, пока он определит координаты.</li>
+<li><b>USB</b>: подключите приёмник; приложение подключится само (разрешите доступ к USB). <b>Bluetooth</b>: нажмите кнопку <b>подключения</b> вверху справа; в первый раз выберите свой модуль в списке (см. справку по Bluetooth).</li>
+<li>Модель появится на карте, а расстояние до неё — вверху экрана.</li>
+</ol>
+<h2>Три страницы (листайте влево или вправо)</h2>
+<ul>
+<li><b>Карта</b>: вы (значок человека), модель (значок её типа), линия между вами, расстояние и компас. Кнопка внизу по центру переключает <b>карту</b> и <b>спутниковый вид</b> (аэрофотоснимки IGN во Франции, Esri в остальном мире).</li>
+<li><b>Информация</b>: широта и долгота модели, число спутников, <b>hdop</b> (точность координат: чем меньше, тем лучше; ниже 2 — хорошо), высота и скорость по GPS, а также положение телефона.</li>
+<li><b>GPS-сообщения</b>: сообщения трекера в исходном виде. Помогают проверить, работает ли радиоканал.</li>
+</ul>
+<h2>Кнопки</h2>
+<ul>
+<li><b>Вверху справа</b>: подключить / отключить приёмник.</li>
+<li><b>Внизу справа</b>: голосовые сообщения вкл. / выкл.</li>
+<li><b>Внизу по центру</b>: карта или спутниковый вид (только на странице карты).</li>
+<li><b>Внизу слева</b>: выйти из приложения.</li>
+</ul>
+<h2>Голосовые сообщения</h2>
+<p>Приложение может сообщать расстояние до модели, подключение и потерю спутников, чтобы вы не отводили взгляд от модели. Выберите сообщения на второй странице настроек.</p>
+<h2>Советы по поиску модели</h2>
+<ul>
+<li>Слежение продолжается при выключенном экране (уведомление «Идёт отслеживание»).</li>
+<li><b>Последнее известное положение</b> модели сохраняется даже после закрытия приложения: если сигнал пропал, идите к этой точке.</li>
+<li>Сообщение «Сигнал спутников потерян» звучит, если в течение 30 секунд не пришло ни одной правильной координаты.</li>
+<li>На поле нет связи? Откройте нужный район на карте (и в спутниковом виде) заранее: снимки останутся в телефоне.</li>
+</ul>
+<h2>Меню</h2>
+<ul>
+<li><b>Поделиться</b>: отправляет снимок экрана.</li>
+<li><b>Настройки приложения</b>: см. справку по настройкам.</li>
+<li><b>Настройки 3DR, BT, Lora E220, Lora E32</b>: настройка радиомодулей или модулей Bluetooth через TTL-кабель.</li>
+<li><b>устройство Bluetooth</b>: выбор приёмника Bluetooth.</li>
+<li><b>Справка</b> и <b>О программе</b>.</li>
+</ul>
 </body>
 </html>

@@ -619,6 +619,10 @@ public class MainScreenActivity extends AppCompatActivity {
         @Override
         public void onPageSelected(int i) {
             agregaIndicateDots(i, adapter.getCount());
+            // the map / satellite button only acts on the map (first tab)
+            View mapType = findViewById(R.id.butMapType);
+            if (mapType != null)
+                mapType.setVisibility(i == 0 ? View.VISIBLE : View.GONE);
         }
 
         @Override

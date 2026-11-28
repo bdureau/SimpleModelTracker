@@ -1,117 +1,46 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul, ol {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .img-container {
-            margin: 10px 0 16px 0;
-        }
-        .img-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #e53e3e;
-            padding: 12px 14px;
-            margin: 16px 0;
-            border-radius: 0 4px 4px 0;
-            color: #9b2c2c;
-            font-weight: 600;
-        }
-        .note {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .note p:last-child, .warning p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een 3DR-telemetriemodule instellen</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Configuratie van de 3DR-telemetriemodule</h1>
-<p>Om telemetrie over lange afstand mogelijk te maken, vervangt u de standaard Bluetooth-module door een 3DR-radiomodule.</p>
-<div class="img-container">
-    <img src="file:///android_asset/help/images/3DR_module-small.png" alt="3DR Module"/>
-</div>
-<p>Zorg ervoor dat de batterij van uw Android-apparaat voldoende stroom levert aan de 3DR-module. Gebruik een externe voeding of actieve USB-hub bij modules met hoog zendvermogen.</p>
-
-<h2>Vereiste hardware</h2>
+<h1>Een 3DR-telemetriemodule instellen</h1>
+<p>De 3DR-radiomodules hebben een groter bereik dan Bluetooth. Ze werken in paren: één in het model en één aan de telefoon. Dit scherm leest en wijzigt hun instellingen.</p>
+<img src="file:///android_asset/help/images/3DR_module-small.png" alt="">
+<h2>Wat u nodig hebt</h2>
 <ul>
-    <li><strong>USB-naar-seriële TTL-kabel</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="USB-naar-seriële TTL-kabel"/></div>
-    </li>
-    <li><strong>USB OTG-adapter (USB-C of Micro-USB afhankelijk van uw apparaat)</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB OTG-adapter (USB-C of Micro-USB afhankelijk van uw apparaat)"/></div>
-    </li>
-    <li><strong>JST-adapterprintplaat en bijbehorende JST-bedrading</strong></li>
+<li>Een USB-TTL-kabel.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Een USB OTG-adapter (USB-C of micro-USB, afhankelijk van uw telefoon).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Draadjes of een adapterprint om de module op de kabel aan te sluiten.</li>
 </ul>
-
-<div class="note">
-    <p>Deze modules zijn standaard meestal ingesteld op 57600 baud. De hoogtemeter werkt standaard echter op 38400 baud. Zorg ervoor dat de communicatiesnelheden exact overeenkomen.</p>
-    <p>3DR-radiosystemen werken altijd in paren: u moet zowel de boordzender als de grondontvanger met identieke instellingen configureren (Net ID, frequentie, kanalen en baudrate).</p>
-</div>
-
-<div class="warning">
-    <p>LET OP: Koppel de module of kabel nooit los tijdens het lezen of schrijven van configuratiedata.</p>
-</div>
-
-<h2>De moduleconfiguratie ophalen</h2>
+<div class="note">Nieuwe modules staan meestal op 57600 baud, terwijl de printen standaard 38400 baud gebruiken. De <b>twee modules van het paar</b> moeten dezelfde instellingen hebben: snelheid, Net ID, frequenties, kanalen en radiosnelheid (air speed).</div>
+<div class="note">Een krachtige module kan meer stroom vragen dan de telefoon kan leveren: gebruik zo nodig een USB-hub met voeding.</div>
+<div class="warn">Koppel de module of de kabel nooit los terwijl de configuratie gelezen of geschreven wordt.</div>
+<h2>De configuratie lezen</h2>
 <ol>
-    <li>Sluit de 3DR-module aan op uw Android-apparaat met behulp van de TTL-kabel en de USB OTG-adapter.</li>
-    <li>Tik op <strong>[Retrieve cfg]</strong> (Configuratie ophalen). De app test verschillende standaardsnelheden totdat de seriële verbinding tot stand is gebracht.</li>
-    <li>Zodra de verbinding actief is, worden de huidige instellingen van de module weergegeven.</li>
+<li>Sluit de module aan op de telefoon met de TTL-kabel en de OTG-adapter.</li>
+<li>Tik op <b>Config ophalen</b>. De app probeert de gebruikelijke snelheden tot de module antwoordt.</li>
+<li>De huidige instellingen van de module worden getoond.</li>
 </ol>
-
-<h2>De nieuwe configuratie opslaan</h2>
+<h2>De configuratie opslaan</h2>
 <ol>
-    <li>Pas de gewenste instellingen aan (baudrate, Net ID, frequentieband, luchtsnelheid, zendvermogen). Zorg dat de baudrate overeenkomt met uw hoogtemeter.</li>
-    <li>Tik op <strong>[Save cfg]</strong> (Configuratie opslaan). De parameters worden opgeslagen in het permanente geheugen (EEPROM). Bij een fout wordt het proces veilig afgebroken.</li>
+<li>Wijzig de instellingen (snelheid, Net ID, frequenties, radiosnelheid, vermogen...).</li>
+<li>Tik op <b>Config opslaan</b>: de instellingen worden in het geheugen van de module geschreven. Bij een fout wordt er niets gewijzigd.</li>
 </ol>
-
-<p><em>Opmerking: Herhaal deze configuratiestappen voor beide modules van het 3DR-transceiverpaar.</em></p>
+<div class="note">Doe hetzelfde voor de tweede module van het paar, met dezelfde waarden.</div>
 </body>
 </html>

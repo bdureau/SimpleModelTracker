@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Model Tracker</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Simple Model Tracker</h1>
+<p>Simple Model Tracker hilft Ihnen, Ihr Modell wiederzufinden (Rakete, Flugzeug, Drohne, Auto, Boot oder Ballon). Ein GPS-Tracker an Bord sendet seine Position per Funk; die App zeigt sie auf einer Karte, mit der Entfernung und der Richtung von Ihrem Standort aus.</p>
+<h2>Was Sie brauchen</h2>
+<ul>
+<li>Einen <b>GPS-Tracker</b> im Modell, mit einem Funkmodul (LoRa E220 / E32, 3DR) oder einem Bluetooth-Modul.</li>
+<li>Den <b>Empfänger</b>: das gleiche Funkmodul, mit einem <b>USB-OTG-Kabel</b> am Telefon angeschlossen, oder ein Bluetooth-Modul.</li>
+<li>Den eingeschalteten <b>Standort</b> des Telefons, um die Entfernung zum Modell zu berechnen.</li>
+</ul>
+<h2>Erste Schritte</h2>
+<ol>
+<li>Öffnen Sie das Menü <b>⋮ &gt; App-Einstellungen</b>: wählen Sie die <b>Verbindungsart</b> (USB oder Bluetooth), die <b>Baudrate</b> Ihres Empfängers (Standard 38400) und den <b>Modelltyp</b>. Speichern.</li>
+<li>Schalten Sie den Tracker im Freien mit freier Sicht zum Himmel ein und warten Sie, bis er seine GPS-Position hat.</li>
+<li><b>USB</b>: Empfänger anschließen; die App verbindet sich selbst (USB-Berechtigung erlauben). <b>Bluetooth</b>: oben rechts auf die Schaltfläche <b>Verbinden</b> tippen; beim ersten Mal Ihr Modul in der Liste wählen (siehe Bluetooth-Hilfe).</li>
+<li>Das Modell erscheint auf der Karte, die Entfernung oben auf dem Bildschirm.</li>
+</ol>
+<h2>Die drei Seiten (nach links oder rechts wischen)</h2>
+<ul>
+<li><b>Karte</b>: Sie (Personen-Symbol), das Modell (Symbol seines Typs), die Linie zwischen Ihnen, die Entfernung und ein Kompass. Die Schaltfläche unten in der Mitte wechselt zwischen <b>Karte</b> und <b>Satellitenansicht</b> (Luftbilder des IGN in Frankreich, sonst Esri).</li>
+<li><b>Infos</b>: Breiten- und Längengrad des Modells, Anzahl der Satelliten, <b>hdop</b> (Genauigkeit der Position: je kleiner, desto besser; unter 2 ist gut), GPS-Höhe und -Geschwindigkeit sowie die Position des Telefons.</li>
+<li><b>GPS-Meldungen</b>: die Rohdaten des Trackers. Nützlich, um zu prüfen, ob die Funkverbindung funktioniert.</li>
+</ul>
+<h2>Die Schaltflächen</h2>
+<ul>
+<li><b>Oben rechts</b>: Empfänger verbinden / trennen.</li>
+<li><b>Unten rechts</b>: Sprachansagen ein / aus.</li>
+<li><b>Unten in der Mitte</b>: Karte oder Satellitenansicht (nur auf der Kartenseite).</li>
+<li><b>Unten links</b>: App beenden.</li>
+</ul>
+<h2>Sprachansagen</h2>
+<p>Die App kann die Entfernung zum Modell, die Verbindung und den Verlust der Satelliten ansagen, damit Sie das Modell im Blick behalten. Wählen Sie die Ansagen auf der zweiten Seite der Einstellungen.</p>
+<h2>Tipps zum Wiederfinden des Modells</h2>
+<ul>
+<li>Die Verfolgung läuft auch bei ausgeschaltetem Bildschirm weiter (Benachrichtigung „Verfolgung läuft“).</li>
+<li>Die <b>letzte bekannte Position</b> des Modells bleibt gespeichert, auch nach dem Schließen der App: Bricht das Signal ab, gehen Sie zu dieser Position.</li>
+<li>„Satellitensignal verloren“ wird angesagt, wenn 30 Sekunden lang keine gültige Position empfangen wurde.</li>
+<li>Kein Netz auf dem Gelände? Zeigen Sie das Gebiet vorher auf der Karte an (auch in der Satellitenansicht): die Bilder bleiben im Telefon gespeichert.</li>
+</ul>
+<h2>Das Menü</h2>
+<ul>
+<li><b>Teilen</b>: sendet einen Screenshot.</li>
+<li><b>App-Einstellungen</b>: siehe Hilfe zu den Einstellungen.</li>
+<li><b>3DR-, BT-, LoRa-E220-, LoRa-E32-Einstellungen</b>: Funk- oder Bluetooth-Module mit einem TTL-Kabel einstellen.</li>
+<li><b>Bluetooth-Gerät</b>: den Bluetooth-Empfänger wählen.</li>
+<li><b>Hilfe</b> und <b>Über</b>.</li>
+</ul>
+</body>
+</html>

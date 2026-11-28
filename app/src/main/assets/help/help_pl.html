@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Model Tracker</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Simple Model Tracker</h1>
+<p>Simple Model Tracker pomaga odnaleźć model (rakietę, samolot, drona, samochód, łódź lub balon). Lokalizator GPS na pokładzie wysyła swoją pozycję drogą radiową; aplikacja pokazuje ją na mapie wraz z odległością i kierunkiem od miejsca, w którym stoisz.</p>
+<h2>Czego potrzebujesz</h2>
+<ul>
+<li><b>Lokalizatora GPS</b> w modelu, z modułem radiowym (LoRa E220 / E32, 3DR) lub modułem Bluetooth.</li>
+<li><b>Odbiornika</b>: takiego samego modułu radiowego podłączonego do telefonu <b>kablem USB OTG</b> albo modułu Bluetooth.</li>
+<li>Włączonej <b>lokalizacji</b> w telefonie, aby obliczać odległość do modelu.</li>
+</ul>
+<h2>Pierwsze kroki</h2>
+<ol>
+<li>Otwórz menu <b>⋮ &gt; Ustawienia aplikacji</b>: wybierz <b>typ połączenia</b> (USB lub Bluetooth), <b>prędkość transmisji</b> odbiornika (domyślnie 38400) i <b>typ modelu</b>. Zapisz.</li>
+<li>Włącz lokalizator na zewnątrz, z widokiem na otwarte niebo, i poczekaj, aż ustali pozycję GPS.</li>
+<li><b>USB</b>: podłącz odbiornik; aplikacja połączy się sama (zaakceptuj uprawnienie USB). <b>Bluetooth</b>: dotknij przycisku <b>połączenia</b> w prawym górnym rogu; za pierwszym razem wybierz moduł z listy (patrz pomoc Bluetooth).</li>
+<li>Model pojawi się na mapie, a odległość u góry ekranu.</li>
+</ol>
+<h2>Trzy strony (przesuń w lewo lub w prawo)</h2>
+<ul>
+<li><b>Mapa</b>: Ty (ikona osoby), model (ikona jego typu), linia między Wami, odległość i kompas. Przycisk na dole pośrodku przełącza <b>mapę</b> i <b>widok satelitarny</b> (zdjęcia lotnicze IGN we Francji, Esri w innych krajach).</li>
+<li><b>Informacje</b>: szerokość i długość geograficzna modelu, liczba satelitów, <b>hdop</b> (dokładność pozycji: im mniejszy, tym lepiej; poniżej 2 jest dobrze), wysokość i prędkość GPS oraz pozycja telefonu.</li>
+<li><b>Ramki GPS</b>: surowe komunikaty odebrane z lokalizatora. Przydatne, aby sprawdzić, czy łącze radiowe działa.</li>
+</ul>
+<h2>Przyciski</h2>
+<ul>
+<li><b>Prawy górny róg</b>: połącz / rozłącz odbiornik.</li>
+<li><b>Prawy dolny róg</b>: komunikaty głosowe włączone / wyłączone.</li>
+<li><b>Na dole pośrodku</b>: mapa lub widok satelitarny (tylko na stronie mapy).</li>
+<li><b>Lewy dolny róg</b>: zamknij aplikację.</li>
+</ul>
+<h2>Komunikaty głosowe</h2>
+<p>Aplikacja może podawać głosem odległość do modelu, połączenie i utratę satelitów, dzięki czemu nie musisz odrywać wzroku od modelu. Wybierz je na drugiej stronie ustawień.</p>
+<h2>Wskazówki, jak odnaleźć model</h2>
+<ul>
+<li>Śledzenie trwa także przy wyłączonym ekranie (powiadomienie „Śledzenie w toku”).</li>
+<li><b>Ostatnia znana pozycja</b> modelu jest zapamiętywana, nawet po zamknięciu aplikacji: jeśli sygnał zniknie, idź do tej pozycji.</li>
+<li>Komunikat „Utracono sygnał satelitów” pojawia się, gdy przez 30 sekund nie dotarła żadna poprawna pozycja.</li>
+<li>Brak sieci na lotnisku? Wyświetl ten teren na mapie (także w widoku satelitarnym) przed wyjazdem: obrazy zostaną w telefonie.</li>
+</ul>
+<h2>Menu</h2>
+<ul>
+<li><b>Udostępnij</b>: wysyła zrzut ekranu.</li>
+<li><b>Ustawienia aplikacji</b>: patrz pomoc do ustawień.</li>
+<li><b>Ustawienia 3DR, BT, LoRa E220, LoRa E32</b>: konfiguracja modułów radiowych lub Bluetooth kablem TTL.</li>
+<li><b>Urządzenie Bluetooth</b>: wybór odbiornika Bluetooth.</li>
+<li><b>Pomoc</b> i <b>O aplikacji</b>.</li>
+</ul>
+</body>
+</html>

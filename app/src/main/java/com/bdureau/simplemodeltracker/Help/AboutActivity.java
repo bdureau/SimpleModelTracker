@@ -11,10 +11,10 @@ import com.bdureau.simplemodeltracker.ConsoleApplication;
 import com.bdureau.simplemodeltracker.R;
 
 
-/**
+/*
 *   @description: just an about screen
 *   @author: boris.dureau@neuf.fr
-**/
+*/
 public class AboutActivity extends AppCompatActivity {
 
     Button btnDismiss;

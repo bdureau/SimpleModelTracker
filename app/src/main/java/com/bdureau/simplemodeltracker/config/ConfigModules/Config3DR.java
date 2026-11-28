@@ -28,10 +28,10 @@ import com.bdureau.simplemodeltracker.ShareHandler;
 import com.bdureau.simplemodeltracker.config.AppTabConfigActivity;
 import com.physicaloid.lib.Physicaloid;
 
-/**
+/*
  * @description: This allows the configuration of 3DR telemetry modules from the phone using a ttl cable
  * @author: boris.dureau@neuf.fr
- **/
+ */
 
 public class Config3DR extends AppCompatActivity {
 

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuração de um módulo Bluetooth</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Configuração de um módulo Bluetooth</h1>
+<p>Este ecrã configura um módulo Bluetooth (HC-05, HC-06, JDY-30, JDY-31, SPP, AT-09) para funcionar com o localizador ou o recetor: nome, PIN e velocidade.</p>
+<img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="">
+<h2>O que precisa</h2>
+<ul>
+<li>Um cabo USB-TTL.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Um adaptador USB OTG (USB-C ou micro-USB, conforme o telemóvel).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Fios ou uma placa adaptadora para ligar o módulo ao cabo.</li>
+</ul>
+<div class="note">Os módulos novos vêm normalmente a 9600 baud, enquanto as placas usam 38400 baud por predefinição. Ambos têm de ter a mesma velocidade.</div>
+<div class="warn">Nunca desligue o módulo nem o cabo durante a leitura ou a gravação da configuração.</div>
+<h2>Ler a configuração</h2>
+<ol>
+<li>Ligue o módulo ao telemóvel com o cabo TTL e o adaptador OTG.</li>
+<li>Escolha o tipo de módulo na lista. Não tem a certeza? Experimente HC-05, HC-06 ou Unknown.</li>
+<li>Toque em <b>Ler configuração</b>. A aplicação tenta 38400 baud e depois as outras velocidades até o módulo responder.</li>
+<li>São mostradas as definições atuais do módulo.</li>
+</ol>
+<h2>Guardar a configuração</h2>
+<ol>
+<li>Altere o nome, o PIN e a velocidade (38400, igual às placas).</li>
+<li>Toque em <b>Guardar configuração</b>. Em caso de erro, nada é alterado.</li>
+</ol>
+<div class="note">Repita para cada módulo a configurar.</div>
+</body>
+</html>

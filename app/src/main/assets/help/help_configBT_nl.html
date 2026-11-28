@@ -1,117 +1,46 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul, ol {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .img-container {
-            margin: 10px 0 16px 0;
-        }
-        .img-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #e53e3e;
-            padding: 12px 14px;
-            margin: 16px 0;
-            border-radius: 0 4px 4px 0;
-            color: #9b2c2c;
-            font-weight: 600;
-        }
-        .note {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .note p:last-child, .warning p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een Bluetooth-module instellen</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Configuratie van de Bluetooth-module</h1>
-<p>Om uw hoogtemeter via Bluetooth te verbinden met uw telefoon of tablet, moet de module werken met dezelfde communicatiesnelheid (baudrate) als de hoogtemeterprintplaat.</p>
-<p>Met dit scherm kunt u compatibele standaardmodules configureren, zoals de HC-05, HC-06, JDY-30, JDY-31, SPP en AT-09.</p>
-<div class="img-container">
-    <img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="Bluetooth module"/>
-</div>
-
-<h2>Vereiste hardware</h2>
+<h1>Een Bluetooth-module instellen</h1>
+<p>Dit scherm stelt een Bluetooth-module in (HC-05, HC-06, JDY-30, JDY-31, SPP, AT-09) zodat ze werkt met uw tracker of ontvanger: naam, pincode en snelheid.</p>
+<img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="">
+<h2>Wat u nodig hebt</h2>
 <ul>
-    <li><strong>USB-naar-seriële TTL-kabel</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="USB-naar-seriële TTL-kabel"/></div>
-    </li>
-    <li><strong>USB OTG-adapter (USB-C of Micro-USB afhankelijk van uw Android-apparaat)</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB OTG-adapter (USB-C of Micro-USB afhankelijk van uw Android-apparaat)"/></div>
-    </li>
-    <li><strong>JST-adapter en bijbehorende JST-bedrading</strong></li>
+<li>Een USB-TTL-kabel.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Een USB OTG-adapter (USB-C of micro-USB, afhankelijk van uw telefoon).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Draadjes of een adapterprint om de module op de kabel aan te sluiten.</li>
 </ul>
-
-<div class="note">
-    <p>Deze modules worden meestal geleverd met een voorinstelling van 9600 baud. De hoogtemeter werkt standaard echter op 38400 baud. Zorg er daarom voor dat u de juiste snelheid instelt.</p>
-</div>
-
-<div class="warning">
-    <p>LET OP: Koppel de module of kabel nooit los tijdens het lezen of schrijven van instellingen.</p>
-</div>
-
-<h2>De moduleconfiguratie ophalen</h2>
+<div class="note">Nieuwe modules staan meestal op 9600 baud, terwijl de printen standaard 38400 baud gebruiken. Beide moeten dezelfde snelheid hebben.</div>
+<div class="warn">Koppel de module of de kabel nooit los terwijl de configuratie gelezen of geschreven wordt.</div>
+<h2>De configuratie lezen</h2>
 <ol>
-    <li>Sluit de Bluetooth-module aan op uw Android-apparaat met behulp van de TTL-kabel en de USB OTG-adapter.</li>
-    <li>Selecteer het type Bluetooth-module in het vervolgkeuzemenu. Als u het niet zeker weet, kies dan HC-05, HC-06 of Unknown. Als geen enkele module werkt, neem dan contact op met foto's en referenties van de module.</li>
-    <li>Tik op <strong>[Retrieve cfg]</strong> (Configuratie ophalen). De app probeert verbinding te maken met de standaardsnelheid van 38400 baud. Als dat mislukt, worden automatisch verschillende snelheden getest tot er verbinding is.</li>
-    <li>Zodra de verbinding actief is, worden de huidige instellingen van de module geladen zodat u deze kunt aanpassen.</li>
+<li>Sluit de module aan op de telefoon met de TTL-kabel en de OTG-adapter.</li>
+<li>Kies het type module in de lijst. Niet zeker? Probeer HC-05, HC-06 of Unknown.</li>
+<li>Tik op <b>Config ophalen</b>. De app probeert 38400 baud en daarna de andere snelheden tot de module antwoordt.</li>
+<li>De huidige instellingen van de module worden getoond.</li>
 </ol>
-
-<h2>De nieuwe configuratie opslaan</h2>
+<h2>De configuratie opslaan</h2>
 <ol>
-    <li>Pas de gewenste instellingen aan, zoals de modulenaam, pincode of baudrate. Zorg ervoor dat de gekozen baudrate overeenkomt met uw hoogtemeter (meestal 38400 baud).</li>
-    <li>Tik op <strong>[Save cfg]</strong> (Configuratie opslaan). De configuratieopdrachten worden naar de module geschreven. Als er een fout optreedt, wordt het opslagproces veilig afgebroken.</li>
+<li>Wijzig de naam, de pincode en de snelheid (38400 om bij de printen te passen).</li>
+<li>Tik op <b>Config opslaan</b>. Bij een fout wordt er niets gewijzigd.</li>
 </ol>
-
-<p><em>Opmerking: U dient deze stappen voor elke Bluetooth-module die u wilt configureren afzonderlijk te herhalen.</em></p>
+<div class="note">Herhaal dit voor elke module die u wilt instellen.</div>
 </body>
 </html>

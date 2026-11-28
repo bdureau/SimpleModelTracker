@@ -186,4 +186,14 @@
     <string name="lora_fec">FEC:</string>
     <string name="lora_e220_settings">Lora E220-instellingen...</string>
     <string name="lora_e32_settings">Lora E32-instellingen...</string>
+    <string name="map_view_satellite">Satelliet</string>
+    <string name="map_view_plan">Kaart</string>
+    <string name="config_unsaved_title">Niet-opgeslagen wijzigingen</string>
+    <string name="config_unsaved_msg">De instellingen zijn gewijzigd maar niet opgeslagen. Wilt u ze opslaan voordat u afsluit?</string>
+    <string name="config_unsaved_save">Opslaan</string>
+    <string name="config_unsaved_discard">Afsluiten zonder opslaan</string>
+    <string name="config_unsaved_stay">Blijven</string>
+    <string name="config_default_title">Standaardinstellingen herstellen</string>
+    <string name="config_default_msg">Alle instellingen (taal, eenheden, verbinding, model, gesproken meldingen...) worden vervangen door hun standaardwaarde. Ze worden pas opgeslagen met Opslaan. De laatst bekende positie van het model blijft bewaard. Doorgaan?</string>
+    <string name="config_default_confirm">Herstellen</string>
 </resources>

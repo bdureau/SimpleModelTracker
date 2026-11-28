@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein LoRa-Modul einstellen (Ebyte E220 / E32)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Ein LoRa-Modul einstellen (Ebyte E220 / E32)</h1>
+<p>Die LoRa-Module von Ebyte haben eine große Reichweite bei geringer Leistung. Sie arbeiten paarweise: eines im Modell, eines am Telefon. Das Menü bietet einen Bildschirm für die <b>E220</b>-Module und einen für die <b>E32</b>-Module.</p>
+<h2>Getestete Module</h2>
+<ul>
+<li>E220-400T22D, E220-400T30D, E220-400T30S</li>
+<li>E220-900T22S, E220-900T30D, E220-900T30S</li>
+<li>E32-Module derselben Familien</li>
+</ul>
+<img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="">
+<img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="">
+<h2>Was Sie brauchen</h2>
+<ul>
+<li>Ein USB-TTL-Kabel.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Einen USB-OTG-Adapter (USB-C oder Micro-USB, je nach Telefon).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Kabel oder eine Adapterplatine, um das Modul mit dem Kabel zu verbinden.</li>
+</ul>
+<div class="note"><b>Konfigurationsmodus</b>: Stecken Sie vor dem Anschließen die beiden Jumper <b>M0 und M1</b> (beide Pins auf High). In diesem Modus kommuniziert das Modul immer mit 9600 Baud.</div>
+<div class="note"><b>Beide Module des Paares</b> müssen denselben Kanal, dieselbe Adresse, dieselbe Funkrate und denselben Schlüssel haben. Ihre serielle Geschwindigkeit muss der der Platinen entsprechen (Standard 38400 Baud).</div>
+<div class="note">Ein 30-dBm-Modul (1 W) kann mehr Strom brauchen, als das Telefon liefern kann: verwenden Sie bei Bedarf eine externe Stromversorgung.</div>
+<div class="warn">Trennen Sie nie das Modul oder das Kabel, während die Konfiguration gelesen oder geschrieben wird.</div>
+<h2>Konfiguration lesen</h2>
+<ol>
+<li>Stecken Sie die Jumper M0 und M1 und schließen Sie das Modul mit dem TTL-Kabel und dem OTG-Adapter an.</li>
+<li>Tippen Sie auf <b>Konfiguration lesen</b>: die App liest die Einstellungen des Moduls.</li>
+<li>Die aktuellen Einstellungen werden angezeigt.</li>
+</ol>
+<h2>Konfiguration speichern</h2>
+<ol>
+<li>Ändern Sie die Einstellungen. Behalten Sie die serielle Geschwindigkeit von 38400 Baud und denselben Kanal und Schlüssel auf beiden Modulen.</li>
+<li>Tippen Sie auf <b>Konfiguration speichern</b>. Bei einem Fehler wird nichts geändert.</li>
+<li>Machen Sie dasselbe für das zweite Modul.</li>
+</ol>
+<div class="warn">Entfernen Sie die Jumper M0 und M1 (normaler Modus), bevor Sie die Module verwenden, sonst senden sie nicht.</div>
+<div class="note">LoRa-Module werden auf den ESP32-Höhenmesserplatinen noch nicht unterstützt.</div>
+</body>
+</html>

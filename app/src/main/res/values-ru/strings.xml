@@ -186,4 +186,14 @@
     <string name="lora_fec">FEC:</string>
     <string name="lora_e220_settings">Настройки Lora E220...</string>
     <string name="lora_e32_settings">Настройки Lora E32...</string>
+    <string name="map_view_satellite">Спутник</string>
+    <string name="map_view_plan">Карта</string>
+    <string name="config_unsaved_title">Несохранённые изменения</string>
+    <string name="config_unsaved_msg">Настройки изменены, но не сохранены. Сохранить их перед выходом?</string>
+    <string name="config_unsaved_save">Сохранить</string>
+    <string name="config_unsaved_discard">Выйти без сохранения</string>
+    <string name="config_unsaved_stay">Остаться</string>
+    <string name="config_default_title">Восстановить настройки по умолчанию</string>
+    <string name="config_default_msg">Все настройки (язык, единицы, подключение, модель, голосовые сообщения...) будут заменены значениями по умолчанию. Они сохранятся только после нажатия «Сохранить». Последнее известное положение модели сохраняется. Продолжить?</string>
+    <string name="config_default_confirm">Восстановить</string>
 </resources>

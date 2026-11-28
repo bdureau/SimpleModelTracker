@@ -1,144 +1,56 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul, ol {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .img-container {
-            margin: 10px 0 16px 0;
-        }
-        .img-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #e53e3e;
-            padding: 12px 14px;
-            margin: 16px 0;
-            border-radius: 0 4px 4px 0;
-            color: #9b2c2c;
-            font-weight: 600;
-        }
-        .note {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .note p:last-child, .warning p:last-child {
-            margin-bottom: 0;
-        }
-        .modules-list {
-            columns: 2;
-            -webkit-columns: 2;
-            -moz-columns: 2;
-            list-style-type: square;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Een LoRa-module instellen (Ebyte E220 / E32)</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Configuratie van de eByte LoRa E220-module</h1>
-<p>Om telemetrie over lange afstand mogelijk te maken, vervangt u de Bluetooth-module door een eByte LoRa E220-radiomodule.</p>
-
-<h2>Ondersteunde en geteste modules</h2>
-<ul class="modules-list">
-    <li><code>E220-400T30D</code></li>
-    <li><code>E220-400T30S</code></li>
-    <li><code>E220-900T30D</code></li>
-    <li><code>E220-900T30S</code></li>
-    <li><code>E220-400T22D</code></li>
-    <li><code>E220-900T22S</code></li>
-</ul>
-
-<div class="img-container">
-    <img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="LoRa E220-900T22S"/>
-</div>
-<div class="img-container">
-    <img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="LoRa E220-900T30D"/>
-</div>
-
-<h2>Vereiste hardware</h2>
+<h1>Een LoRa-module instellen (Ebyte E220 / E32)</h1>
+<p>De LoRa-modules van Ebyte hebben een groot bereik met weinig vermogen. Ze werken in paren: één in het model en één aan de telefoon. Het menu heeft een scherm voor de <b>E220</b>-modules en een voor de <b>E32</b>-modules.</p>
+<h2>Geteste modules</h2>
 <ul>
-    <li><strong>USB-naar-seriële TTL-kabel</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="USB-naar-seriële TTL-kabel"/></div>
-    </li>
-    <li><strong>USB OTG-adapter (USB-C of Micro-USB afhankelijk van uw apparaat)</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="USB OTG-adapter (USB-C of Micro-USB afhankelijk van uw apparaat)"/></div>
-    </li>
-    <li><strong>JST-adapter en bijbehorende JST-bedrading</strong></li>
+<li>E220-400T22D, E220-400T30D, E220-400T30S</li>
+<li>E220-900T22S, E220-900T30D, E220-900T30S</li>
+<li>E32-modules uit dezelfde families</li>
 </ul>
-
-<p>Zorg ervoor dat de batterij van uw Android-apparaat voldoende stroom levert aan de LoRa-module. Gebruik een externe voedingsbron bij zware zendmodules (30 dBm / 1W).</p>
-
-<div class="note">
-    <p><strong>Configuratiemodus (M0/M1): Plaats beide jumpers op pinnen M0 en M1 om de configuratiemodus te activeren.</strong></p>
-    <p>Programmiersnelheid: De interne configuratieregisters werken strikt op 9600 baud. De seriële communicatiesnelheid voor vluchtgegevens moet overeenkomen met de hoogtemeter (standaard 38400 baud).</p>
-    <p>LoRa-systemen werken in paren: stel zowel de boordzender als de grondontvanger in met identieke radioparameters (frequentiekanaal, netwerkadres, luchtsnelheid en encryptiesleutel).</p>
-</div>
-
-<div class="warning">
-    <p>LET OP: Koppel de module of kabel nooit los tijdens het lezen of schrijven van instellingen.</p>
-</div>
-
-<h2>De moduleconfiguratie ophalen</h2>
+<img src="file:///android_asset/help/images/E220-900T22S.jpg" alt="">
+<img src="file:///android_asset/help/images/E220-900T30D.jpg" alt="">
+<h2>Wat u nodig hebt</h2>
+<ul>
+<li>Een USB-TTL-kabel.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Een USB OTG-adapter (USB-C of micro-USB, afhankelijk van uw telefoon).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Draadjes of een adapterprint om de module op de kabel aan te sluiten.</li>
+</ul>
+<div class="note"><b>Configuratiemodus</b>: plaats de twee jumpers <b>M0 en M1</b> (beide pinnen hoog) voordat u de module aansluit. In deze modus communiceert de module altijd op 9600 baud.</div>
+<div class="note">De <b>twee modules van het paar</b> moeten hetzelfde kanaal, adres, dezelfde radiosnelheid en sleutel hebben. Hun seriële snelheid moet die van de printen zijn (standaard 38400 baud).</div>
+<div class="note">Een module van 30 dBm (1 W) kan meer stroom vragen dan de telefoon kan leveren: gebruik zo nodig een externe voeding.</div>
+<div class="warn">Koppel de module of de kabel nooit los terwijl de configuratie gelezen of geschreven wordt.</div>
+<h2>De configuratie lezen</h2>
 <ol>
-    <li>Controleer of beide jumpers zijn geplaatst en sluit de module aan op uw Android-apparaat via de TTL-kabel en de USB OTG-adapter.</li>
-    <li>Tik op <strong>[Retrieve cfg]</strong> (Configuratie ophalen). De app maakt verbinding op 9600 baud en leest de registers uit.</li>
-    <li>Zodra het uitlezen is voltooid, worden de huidige instellingen van de module weergegeven.</li>
+<li>Plaats de jumpers M0 en M1 en sluit de module aan met de TTL-kabel en de OTG-adapter.</li>
+<li>Tik op <b>Config ophalen</b>: de app leest de instellingen van de module.</li>
+<li>De huidige instellingen worden getoond.</li>
 </ol>
-
-<h2>De nieuwe configuratie opslaan</h2>
+<h2>De configuratie opslaan</h2>
 <ol>
-    <li>Pas de gewenste parameters aan. Zorg ervoor dat de gekozen baudrate overeenkomt met uw hoogtemeter (standaard 38400 baud).</li>
-    <li>Controleer of het frequentiekanaal en de encryptiesleutel identiek zijn ingesteld op zowel de zender als de ontvanger.</li>
-    <li>Tik op <strong>[Save cfg]</strong> (Configuratie opslaan). De gegevens worden opgeslagen in het permanente geheugen. Bij een fout wordt het proces veilig afgebroken.</li>
+<li>Wijzig de instellingen. Houd de seriële snelheid op 38400 baud en hetzelfde kanaal en dezelfde sleutel op beide modules.</li>
+<li>Tik op <b>Config opslaan</b>. Bij een fout wordt er niets gewijzigd.</li>
+<li>Doe hetzelfde voor de tweede module.</li>
 </ol>
-
-<div class="note">
-    <p><em>Opmerking: Herhaal deze configuratiestappen afzonderlijk voor beide modules van het LoRa-paar.</em></p>
-    <p><strong>Belangrijk: Verwijder beide jumpers (normale werkmodus M0=0, M1=0) voordat u met de raket gaat vliegen.</strong></p>
-    <p>Compatibiliteit: LoRa-telemetriemodules worden momenteel niet ondersteund op ESP32-hoogtemeterprintplaten.</p>
-</div>
+<div class="warn">Verwijder de jumpers M0 en M1 (normale modus) voordat u de modules gebruikt, anders zenden ze niet.</div>
+<div class="note">LoRa-modules worden nog niet ondersteund op de ESP32-hoogtemeterprinten.</div>
 </body>
 </html>

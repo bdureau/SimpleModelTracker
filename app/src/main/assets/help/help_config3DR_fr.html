@@ -1,117 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul, ol {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .img-container {
-            margin: 10px 0 16px 0;
-        }
-        .img-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-        }
-        .warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #e53e3e;
-            padding: 12px 14px;
-            margin: 16px 0;
-            border-radius: 0 4px 4px 0;
-            color: #9b2c2c;
-            font-weight: 600;
-        }
-        .note {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .note p:last-child, .warning p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration d'un module de télémétrie 3DR</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Configuration du module de télémétrie 3DR</h1>
-<p>Pour effectuer de la télémétrie longue distance, vous devez remplacer le module Bluetooth par un module radio 3DR.</p>
-<div class="img-container">
-    <img src="file:///android_asset/help/images/3DR_module-small.png" alt="3DR Module"/>
-</div>
-<p>La batterie de votre appareil Android doit fournir une alimentation suffisante au module. Prévoyez une alimentation externe ou un hub USB alimenté si vous utilisez un module haute puissance.</p>
-
-<h2>Matériel requis</h2>
+<h1>Configuration d'un module de télémétrie 3DR</h1>
+<p>Les modules radio 3DR portent plus loin que le Bluetooth. Ils fonctionnent par paire : un dans le modèle, un branché au téléphone. Cet écran lit et modifie leurs réglages.</p>
+<img src="file:///android_asset/help/images/3DR_module-small.png" alt="">
+<h2>Ce qu'il vous faut</h2>
 <ul>
-    <li><strong>Câble adaptateur USB-Série TTL</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt="Câble adaptateur USB-Série TTL"/></div>
-    </li>
-    <li><strong>Adaptateur USB OTG (USB-C ou Micro-USB selon votre appareil Android)</strong>
-        <div class="img-container"><img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt="Adaptateur USB OTG (USB-C ou Micro-USB selon votre appareil Android)"/></div>
-    </li>
-    <li><strong>Adaptateur JST et câbles de liaison JST correspondants</strong></li>
+<li>Un câble USB-TTL.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Un adaptateur USB OTG (USB-C ou micro-USB selon votre téléphone).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Des fils ou une carte adaptateur pour relier le module au câble.</li>
 </ul>
-
-<div class="note">
-    <p>Ces modules sont généralement livrés préconfigurés à 57600 bauds. La carte altimètre fonctionnant par défaut à 38400 bauds, assurez-vous de configurer la vitesse adéquate.</p>
-    <p>Les modules 3DR fonctionnent toujours par paire : vous devez impérativement configurer l'émetteur embarqué et le récepteur au sol avec les mêmes paramètres (Net ID, fréquence, canaux et débit).</p>
-</div>
-
-<div class="warning">
-    <p>ATTENTION : Ne débranchez jamais le module ou le câble pendant la lecture ou l'écriture des paramètres.</p>
-</div>
-
-<h2>Charger la configuration du module</h2>
+<div class="note">Les modules neufs sont en général réglés à 57600 bauds, alors que les cartes utilisent 38400 bauds par défaut. Les <b>deux modules de la paire</b> doivent avoir les mêmes réglages : vitesse, Net ID, fréquences, canaux et vitesse radio (air speed).</div>
+<div class="note">Un module puissant peut consommer plus de courant que le téléphone ne peut fournir : utilisez si besoin un hub USB alimenté.</div>
+<div class="warn">Ne débranchez jamais le module ni le câble pendant la lecture ou l'écriture de la configuration.</div>
+<h2>Lire la configuration</h2>
 <ol>
-    <li>Raccordez le module 3DR à votre appareil Android avec le câble TTL et l'adaptateur USB OTG.</li>
-    <li>Appuyez sur <strong>[Charger cfg]</strong>. L'application teste automatiquement différentes vitesses en bauds jusqu'à établir la liaison série.</li>
-    <li>Une fois connecté, les paramètres actuels du module s'affichent automatiquement dans l'interface.</li>
+<li>Reliez le module au téléphone avec le câble TTL et l'adaptateur OTG.</li>
+<li>Appuyez sur <b>Charger cfg</b>. L'application essaie les vitesses habituelles jusqu'à ce que le module réponde.</li>
+<li>Les réglages actuels du module s'affichent.</li>
 </ol>
-
-<h2>Sauvegarder la nouvelle configuration</h2>
+<h2>Enregistrer la configuration</h2>
 <ol>
-    <li>Modifiez les paramètres nécessaires (vitesse en bauds, Net ID, fréquence, débit radio, puissance d'émission). Vérifiez que la vitesse correspond bien à votre altimètre.</li>
-    <li>Appuyez sur <strong>[Sauver cfg]</strong>. Les commandes AT sont envoyées et écrites en mémoire permanente (EEPROM). En cas d'erreur, la sauvegarde est interrompue pour préserver la mémoire.</li>
+<li>Modifiez les réglages (vitesse, Net ID, fréquences, vitesse radio, puissance...).</li>
+<li>Appuyez sur <b>Sauver Cfg</b> : les réglages sont écrits dans la mémoire du module. En cas d'erreur, rien n'est modifié.</li>
 </ol>
-
-<p><em>Remarque : Cette opération de configuration doit être répétée individuellement sur chacun des deux modules de la paire.</em></p>
+<div class="note">Faites de même pour le second module de la paire, avec les mêmes valeurs.</div>
 </body>
 </html>

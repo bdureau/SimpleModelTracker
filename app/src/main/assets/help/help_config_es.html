@@ -1,75 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .highlight {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .highlight p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajustes de la aplicación</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Configuración de Simple Model Tracker</h1>
-<p>El aspecto visual, las unidades y el comportamiento de la aplicación se pueden personalizar a través de dos pantallas de ajustes.</p>
-
-<h2>Primera pantalla: Ajustes generales</h2>
+<h1>Ajustes de la aplicación</h1>
+<p>Los ajustes están en dos páginas: deslice a la izquierda o a la derecha. Pulse <b>Guardar</b> (icono de disquete) para conservar los cambios, <b>Predeterminado</b> para volver a los valores por defecto y la <b>marca de verificación</b> para cerrar.</p>
+<h2>Página 1: general</h2>
 <ul>
-    <li><strong>Color de la trayectoria:</strong> Elija el color de la línea de seguimiento mostrada en el mapa.</li>
-    <li><strong>Idioma de la ayuda:</strong> Seleccione el idioma de la documentación de ayuda. El inglés es el idioma de referencia y siempre estará actualizado.</li>
-    <li><strong>Unidades de la aplicación:</strong> Alterne entre el sistema métrico (metros, km/h) e imperial (pies, mph).</li>
-    <li><strong>Velocidad en baudios:</strong> Ajuste la velocidad de comunicación serie si utiliza un módulo de telemetría más lento.</li>
-    <li><strong>Tipo de conexión:</strong> Seleccione entre conexión Bluetooth o USB OTG. El Bluetooth resulta más fiable si el cable USB físico queda algo suelto.</li>
-    <li><strong>Tipo de modelo:</strong> Seleccione diferentes iconos para el marcador del mapa según el tipo de modelo o cohete que esté rastreando.</li>
+<li><b>Color de línea del mapa</b>: color de la línea dibujada en el mapa entre usted y el modelo.</li>
+<li><b>Idioma de la aplicación</b>: <b>Idioma del teléfono</b> sigue al teléfono; si no, el idioma elegido se usa para las pantallas, la voz y esta ayuda, sea cual sea el idioma del teléfono.</li>
+<li><b>Unidades de la aplicación</b>: metros (km/h) o pies (mph).</li>
+<li><b>Velocidad (baudios)</b>: velocidad del enlace con el receptor. Debe ser la misma que la del módulo receptor (38400 por defecto).</li>
+<li><b>Tipo de conexión</b>: <b>USB</b> (cable y adaptador OTG) o <b>Bluetooth</b>. El Bluetooth evita los problemas de un cable flojo.</li>
+<li><b>Tipo de modelo</b>: icono del modelo en el mapa y su nombre en los avisos.</li>
 </ul>
-
-<h2>Segunda pantalla: Telemetría por voz</h2>
-<div class="highlight">
-    <p>Configure la síntesis de voz para los avisos de telemetría en tiempo real. Mientras mantiene la vista fija en el cielo buscando su modelo, los avisos sonoros le permiten seguir los eventos sin mirar la pantalla. Puede elegir qué eventos escuchar y cambiar la voz del sintetizador.</p>
-</div>
+<h2>Página 2: avisos de voz</h2>
+<ul>
+<li><b>Aviso conectado/desconectado</b>: anuncia la conexión y la desconexión del receptor.</li>
+<li><b>Aviso adquisición de satélites</b>: anuncia cuando el localizador ha encontrado sus satélites y cuando los ha perdido.</li>
+<li><b>Aviso distancia</b>: anuncia la distancia al modelo.</li>
+<li><b>Aviso no conectado</b>: le recuerda que el receptor no está conectado.</li>
+<li><b>Intervalo de los avisos</b>: tiempo entre dos avisos (de 5 a 60 segundos).</li>
+<li><b>Anunciar la distancia si cambió en</b>: la distancia solo se vuelve a decir si cambió al menos este valor (<b>Siempre</b> = en cada intervalo).</li>
+<li><b>Voz de telemetría</b>: voz usada para los avisos; pulse <b>Probar voz</b> para escucharla.</li>
+</ul>
+<div class="note">Las voces vienen del motor de síntesis de voz del teléfono. Si no se ofrece ninguna voz para su idioma, instálela en los ajustes de Android (Salida de texto a voz).</div>
 </body>
 </html>

@@ -186,4 +186,14 @@
     <string name="lora_fec">FEC:</string>
     <string name="lora_e220_settings">Impostazioni Lora E220...</string>
     <string name="lora_e32_settings">Impostazioni Lora E32...</string>
+    <string name="map_view_satellite">Satellite</string>
+    <string name="map_view_plan">Mappa</string>
+    <string name="config_unsaved_title">Modifiche non salvate</string>
+    <string name="config_unsaved_msg">Le impostazioni sono state modificate ma non salvate. Vuoi salvarle prima di uscire?</string>
+    <string name="config_unsaved_save">Salva</string>
+    <string name="config_unsaved_discard">Esci senza salvare</string>
+    <string name="config_unsaved_stay">Resta</string>
+    <string name="config_default_title">Ripristina le impostazioni predefinite</string>
+    <string name="config_default_msg">Tutte le impostazioni (lingua, unità, connessione, modello, annunci vocali...) saranno sostituite dal valore predefinito. Saranno memorizzate solo premendo Salva. L\'ultima posizione nota del modello viene conservata. Continuare?</string>
+    <string name="config_default_confirm">Ripristina</string>
 </resources>

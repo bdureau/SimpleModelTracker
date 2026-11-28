@@ -19,7 +19,6 @@ import com.bdureau.simplemodeltracker.config.AppConfigData;
 
 import org.osmdroid.api.IMapController;
 import org.osmdroid.config.Configuration;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
@@ -68,7 +67,10 @@ public class TrackMapFragment extends Fragment {
         textViewdistance = (TextView) view.findViewById(R.id.textViewdistance);
 
         mMap = (MapView) view.findViewById(R.id.mapOpenMap);
-        mMap.setTileSource(TileSourceFactory.MAPNIK);
+        // Map or satellite view (IGN in France, Esri elsewhere), attribution of the sources.
+        // The button is the one of the main screen, at the bottom between "Dismiss" and the
+        // sound button; the attribution is written just above these buttons.
+        SatelliteMap.setup(mMap, requireActivity().findViewById(R.id.butMapType), 40);
         mMap.setBuiltInZoomControls(true);
         mMap.setMultiTouchControls(true);
 

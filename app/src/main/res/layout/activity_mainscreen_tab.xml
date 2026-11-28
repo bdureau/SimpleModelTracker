@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignWithParentIfMissing="false"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="40dp"
             android:layout_alignParentBottom="true"
             android:layout_centerInParent="true"
             android:layout_centerHorizontal="true"
@@ -57,6 +57,16 @@
         android:layout_centerHorizontal="true"
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
+        />
+
+    <!-- Map / satellite view of the map tab (track.SatelliteMap, wired by TrackMapFragment),
+         between "Dismiss" and the sound button; shown on the map tab only. The dots of the
+         tabs are raised above it. -->
+    <Button
+        android:id="@+id/butMapType"
+        android:layout_width="60dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
         />
 
     <Button

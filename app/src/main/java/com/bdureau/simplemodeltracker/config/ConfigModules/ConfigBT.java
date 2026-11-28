@@ -1,5 +1,6 @@
 package com.bdureau.simplemodeltracker.config.ConfigModules;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
@@ -29,13 +30,13 @@ import com.bdureau.simplemodeltracker.config.AppTabConfigActivity;
 import com.physicaloid.lib.Physicaloid;
 import com.physicaloid.lib.usb.driver.uart.UartConfig;
 
-/**
+/*
  * @description: This allows the configuration of bluetooth modules from the phone using a
  * ttl cable.
  * This is not perfect code but should work. Feel free to re-use it for your own project.
  * Make sure that you report any bugs or suggestions so that it can be improved
  * @author: boris.dureau@neuf.fr
- **/
+ */
 public class ConfigBT extends AppCompatActivity {
 
     Physicaloid mPhysicaloid;
@@ -62,6 +63,14 @@ public class ConfigBT extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+        // Back key and back gesture (onBackPressed() is no longer called for the gestures)
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Log.d(TAG, "back pressed");
+                finish();
+            }
+        });
 
         myBT = (ConsoleApplication) getApplication();
 
@@ -184,11 +193,6 @@ public class ConfigBT extends AppCompatActivity {
 
     public void onClickDismiss(View v) {
         //close();
-        finish();
-    }
-    @Override
-    public void onBackPressed() {
-        Log.d(TAG, "onBackPressed()");
         finish();
     }
     @Override

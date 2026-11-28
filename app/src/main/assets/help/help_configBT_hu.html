@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluetooth modul beállítása</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Bluetooth modul beállítása</h1>
+<p>Ez a képernyő beállít egy Bluetooth modult (HC-05, HC-06, JDY-30, JDY-31, SPP, AT-09), hogy működjön a nyomkövetővel vagy a vevővel: név, PIN és sebesség.</p>
+<img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="">
+<h2>Amire szüksége van</h2>
+<ul>
+<li>Egy USB-TTL kábel.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Egy USB OTG adapter (USB-C vagy micro-USB, a telefontól függően).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Vezetékek vagy adapterpanel a modul és a kábel összekötéséhez.</li>
+</ul>
+<div class="note">Az új modulok általában 9600 baudra vannak állítva, a panelek viszont alapértelmezésként 38400 baudot használnak. A kettőnek azonos sebességűnek kell lennie.</div>
+<div class="warn">Soha ne húzza ki a modult vagy a kábelt a beállítások olvasása vagy írása közben.</div>
+<h2>A beállítások kiolvasása</h2>
+<ol>
+<li>Csatlakoztassa a modult a telefonhoz a TTL kábellel és az OTG adapterrel.</li>
+<li>Válassza ki a modul típusát a listából. Nem biztos benne? Próbálja a HC-05, HC-06 vagy Unknown típust.</li>
+<li>Koppintson a <b>Beállítások kiolvasása</b> gombra. Az alkalmazás előbb 38400 baudot, majd a többi sebességet próbálja, amíg a modul nem válaszol.</li>
+<li>Megjelennek a modul jelenlegi beállításai.</li>
+</ol>
+<h2>A beállítások mentése</h2>
+<ol>
+<li>Módosítsa a nevet, a PIN kódot és a sebességet (38400, ahogy a paneleken).</li>
+<li>Koppintson a <b>Beállítások mentése</b> gombra. Hiba esetén semmi sem változik.</li>
+</ol>
+<div class="note">Ismételje meg minden beállítandó modulnál.</div>
+</body>
+</html>

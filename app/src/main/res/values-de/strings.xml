@@ -1,0 +1,221 @@
+<resources>
+    <string name="app_name">SimpleModelTracker</string>
+    <!-- GPS -->
+    <string name="gps_network_not_enabled">Möchten Sie das GPS einschalten?</string>
+    <string name="open_location_settings">OK</string>
+    <string name="Cancel">Abbrechen</string>
+    <string name="gps_status">GPS-Status</string>
+    <string name="satellites">Satelliten</string>
+    <string name="hdop">hdop</string>
+    <string name="gps_altitude">GPS-Höhe</string>
+    <string name="gps_speed">GPS-Geschwindigkeit</string>
+    <string name="location_age">Alter der Position</string>
+    <string name="time_sat_acquisition">Zeit der Satellitensuche</string>
+    <string name="tel_latitude">Breite Telefon</string>
+    <string name="tel_longitude">Länge Telefon</string>
+    <string name="latitude">Breitengrad</string>
+    <string name="longitude">Längengrad</string>
+
+    <!-- config -->
+    <string name="color_black">SCHWARZ</string>
+    <string name="color_white">WEISS</string>
+    <string name="color_magenta">MAGENTA</string>
+    <string name="color_blue">BLAU</string>
+    <string name="color_yellow">GELB</string>
+    <string name="color_green">GRÜN</string>
+    <string name="color_gray">GRAU</string>
+    <string name="color_cyan">CYAN</string>
+    <string name="color_dkgray">DUNKELGRAU</string>
+    <string name="color_ltgray">HELLGRAU</string>
+    <string name="color_red">ROT</string>
+    <!-- Application preference screen-->
+    <string name="titre_application_pref">App-Einstellungen</string>
+    <string name="map_line_color">Linienfarbe auf der Karte</string>
+    <string name="altigps_config">AltiGPS-Konfiguration</string>
+    <string name="application_langage_config">Sprache der App</string>
+    <string name="application_units_config">Einheiten der App</string>
+    <string name="baud_rate">Baudrate</string>
+    <string name="connection_type">Verbindungsart</string>
+    <string name="telemetry_voice">Stimme der Telemetrie</string>
+    <string name="test_telemetry_voice">Stimme testen</string>
+    <string name="phone_english">Englisch</string>
+    <string name="phone_french">Französisch</string>
+    <string name="phone_language">Sprache des Telefons</string>
+    <string name="config_unit_meters">Meter</string>
+    <string name="config_unit_feet">Fuß</string>
+
+    <!-- About screen -->
+    <string name="about_screen">Über</string>
+    <string name="simple_tracker_version">Simple Tracker Version</string>
+    <string name="dismiss_about">Schließen</string>
+    <string name="version"> pre 2.0.0 candidate 4</string>
+
+    <!--connection screen -->
+    <string name="select_device_to_use">Gerät auswählen</string>
+
+    <!-- bluetooth messages -->
+    <string name="BT_msg1">Bluetooth nicht verfügbar</string>
+    <string name="BT_msg2">Keine gekoppelten Bluetooth-Geräte gefunden.</string>
+    <string name="select_bluetooth_device">Bluetooth-Gerät auswählen</string>
+
+    <!-- Menu -->
+    <string name="share">Teilen</string>
+    <string name="help">Hilfe</string>
+    <string name="about">Über</string>
+    <string name="action_settings">App-Einstellungen</string>
+    <string name="bluetooth_device">Bluetooth-Gerät</string>
+    <string name="disconnected">getrennt</string>
+    <string name="connected">Verbunden</string>
+
+    <!--telemetry module config -->
+    <string name="m3DR_load_cfg">Konfiguration des 3DR-Moduls wird geladen</string>
+    <string name="m3DR_retrieving_cfg">Konfiguration wird gelesen</string>
+    <string name="m3DR_no_errors">Daten ohne Fehler gespeichert\n AT&amp;W wird ausgeführt</string>
+    <string name="m3DR_we_have_errors">Es ist ein Fehler aufgetreten\n nicht gespeichert\n Bitte erneut versuchen</string>
+    <string name="m3DR_saving_cancelled">Das Speichern wurde abgebrochen</string>
+    <string name="m3DR_run_command">Befehl wird ausgeführt </string>
+    <string name="m3DR_cancel_retrieve">Lesen wird abgebrochen</string>
+    <string name="m3DR_run_at0">Befehl AT0 wird ausgeführt (AT-Modus verlassen)</string>
+    <string name="m3DR_run_save">Speicherbefehle werden ausgeführt</string>
+    <string name="m3DR_save_cfg">Konfiguration wird gespeichert</string>
+    <string name="m3DR_Cancel">Abbrechen</string>
+    <string name="m3DR_attempt_con">Verbindung zum 3DR-Modul wird hergestellt</string>
+    <string name="m3DR_attempt_con2">Verbindungsversuch mit:</string>
+    <string name="m3DR_connect_ok">Verbindung erfolgreich mit:</string>
+    <string name="m3DR_failed_con">Verbindung fehlgeschlagen.\n USB abziehen und wieder einstecken\n App neu starten\n Dann erneut versuchen</string>
+    <string name="m3DR_connecting">Verbindung wird hergestellt</string>
+    <string name="configure_telemetry_module">Telemetriemodul konfigurieren</string>
+    <string name="m3DR_version">Version:</string>
+    <string name="rssi">RSSI:</string>
+    <string name="format">Format:</string>
+    <string name="baud">Baud</string>
+    <string name="air_speed">Funkrate</string>
+    <string name="net_id">Net ID</string>
+    <string name="tx_power">Sendeleistung</string>
+    <string name="ecc">ECC</string>
+    <string name="op_resend">Op Resend</string>
+    <string name="rts_cts">RTS CTS</string>
+    <string name="mavlink">Mavlink</string>
+    <string name="lbt_rssi">LBT RSSI</string>
+    <string name="min_freq">Min. Freq.</string>
+    <string name="max_freq">Max. Freq.</string>
+    <string name="nbr_of_channels">Anzahl Kanäle</string>
+    <string name="duty_cycle">Tastgrad</string>
+    <string name="max_win_ms">Max. Fenster (ms)</string>
+    <string name="retrieve_config">Konfiguration lesen</string>
+    <string name="m3DR_save_config">Konfiguration speichern</string>
+    <string name="bt_info_msg">Hier können Sie ein Bluetooth-Modul konfigurieren. Sie benötigen ein TTL-Kabel und einen Adapter, um das Modul mit dem Telefon zu verbinden. Siehe Online-Hilfe</string>
+    <string name="bt_info_title">Konfiguration des Bluetooth-Moduls</string>
+    <string name="bt_info_ok">OK</string>
+    <string name="loading_bt_config_msg">Konfiguration des Bluetooth-Moduls wird geladen</string>
+    <string name="dr_info_msg">Hier können Sie ein 3DR-Telemetriemodul konfigurieren. Sie benötigen ein TTL-Kabel und einen Adapter, um das Modul mit dem Telefon zu verbinden. Siehe Online-Hilfe</string>
+    <string name="dr_info_title">Konfiguration des 3DR-Moduls</string>
+    <string name="configure_bluetooth_module">Bluetooth-Modul konfigurieren</string>
+    <string name="module">Modul:</string>
+    <string name="bt_baud_rate">Baudrate:</string>
+    <string name="pin">PIN:</string>
+    <string name="module_name">Modulname:</string>
+
+    <!-- Lora module-->
+    <string name="lora_configure_module_title">LoRa-Modul konfigurieren</string>
+    <string name="lora_module_channel">Kanal:</string>
+    <string name="lora_module_trans_mode">Übertragungsmodus:</string>
+    <string name="lora_module_address">Adresse:</string>
+    <string name="lora_module_channel_rssi">Kanal-RSSI</string>
+    <string name="lora_module_key">Schlüssel:</string>
+    <string name="lora_module_parity">Parität</string>
+    <string name="lora_module_wor_cycle">WOR-Zyklus</string>
+    <string name="lora_module_lbt">LBT:</string>
+    <string name="lora_module_air_rate">Funkrate:</string>
+    <string name="lora_module_power">Leistung:</string>
+    <string name="lora_module_packet_rssi">Paket-RSSI:</string>
+    <string name="lora_module_packet_size">Paketgröße:</string>
+    <string name="lora_module_config_msg">Hier können Sie LoRa-Telemetriemodule konfigurieren</string>
+    <string name="lora_module_config_msg_title">Konfiguration des LoRa-Telemetriemoduls</string>
+    <string name="lora_module_config_button_ok">OK</string>
+    <string name="lora_module_loading_config_msg">Konfiguration des LoRa-Moduls wird geladen</string>
+    <string name="lora_module_channel_msg">Der Kanal des Moduls darf nicht leer sein</string>
+    <string name="lora_module_invalid_channel">Ungültiger Kanal</string>
+    <string name="lora_module_channel_value_msg">Der Kanal muss zwischen 0 und 83 liegen</string>
+    <string name="lora_module_address_empty_msg">Die Adresse des Moduls darf nicht leer sein</string>
+    <string name="lora_module_address_range">Die Adresse muss zwischen 0 und 65535 liegen</string>
+    <string name="lora_module_address_invalid">Ungültige Adresse</string>
+    <string name="lora_module_updating_address_msg">Moduladresse wird aktualisiert</string>
+    <string name="lora_module_updating_msg2">Serielle Geschwindigkeit, Parität und Funkrate werden aktualisiert</string>
+    <string name="lora_module_updating_msg3">Paket, RSSI-Rauschen und Sendeleistung werden aktualisiert</string>
+    <string name="lora_module_updating_msg4">Kanal wird aktualisiert</string>
+    <string name="lora_module_updating_msg5">RSSI-Byte, Übertragungsmodus, LBT und WOR-Zyklus werden aktualisiert</string>
+    <string name="lora_module_updating_msg6">Schlüssel wird aktualisiert</string>
+    <string name="lora_module_connecting_msg">Verbindung zum LoRa-Modul wird hergestellt</string>
+
+    <string name="module_name_cannot_be_empty_msg">Der Modulname darf nicht leer sein\n</string>
+    <string name="module_pin_cannot_be_empty_msg">Die PIN des Moduls darf nicht leer sein\n</string>
+    <string name="attempting_connect_msg">Verbindung zum Bluetooth-Modul wird hergestellt</string>
+    <string name="attempting_connect_bt_msg">Verbindung zum Bluetooth-Modul wird hergestellt</string>
+
+    <string name="_3dr_settings">3DR-Einstellungen...</string>
+    <string name="bt_settings">BT-Einstellungen...</string>
+
+    <string name="main_screen_actity">Abbrechen</string>
+    <string name="MS_msg1">Verbindung wird hergestellt...</string>
+    <string name="MS_msg2">Bitte warten!!!</string>
+    <string name="notconnected_msg">Keine Verbindung, bitte das Empfangsmodul verbinden</string>
+    <string name="sat_acq_complete_msg">Satellitensuche abgeschlossen</string>
+    <string name="sat_acq_lost_msg">Satellitensignal verloren</string>
+    <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Dank an Philippe Huguenin-Bergenat \n für alle Tests</string>
+    <string name="distance">Entfernung</string>
+
+    <string name="share_with">Teilen mit</string>
+    <string name="share_file">Datei teilen</string>
+    <string name="simpletracker_has_shared">SimpleTracker hat Informationen mit Ihnen geteilt</string>
+    <string name="no_app_available">Keine App verfügbar</string>
+    <string name="model_rocket">Rakete</string>
+    <string name="model_boat">Boot</string>
+    <string name="model_car">Auto</string>
+    <string name="model_ballon">Heißluftballon</string>
+    <string name="model_plane">Flugzeug</string>
+    <string name="model_type">Modelltyp:</string>
+
+
+    <!-- added: voice announcements, drone, messages -->
+    <string name="model_drone">Drohne</string>
+    <string name="telemetry_config">Telemetrie-Konfiguration</string>
+    <string name="event_connected_disconnected">Ereignis verbunden/getrennt</string>
+    <string name="event_satellite_acquisition">Ereignis Satellitensuche</string>
+    <string name="event_distance">Ereignis Entfernung</string>
+    <string name="event_not_connected">Ereignis nicht verbunden</string>
+    <string name="announce_interval">Ansageintervall</string>
+    <string name="distance_min_change">Entfernung ansagen, wenn sie sich geändert hat um</string>
+    <string name="announce_always">Immer</string>
+    <string name="seconds_value">%1$d s</string>
+    <string name="unit_short_meters">m</string>
+    <string name="unit_short_feet">ft</string>
+    <string name="speed_kmh">km/h</string>
+    <string name="speed_mph">mph</string>
+    <string name="usb_permission_denied">USB-Berechtigung nicht erteilt</string>
+    <string name="usb_device_detected">USB-Gerät erkannt, Verbindung wird hergestellt</string>
+    <string name="connection_failed">Verbindung fehlgeschlagen</string>
+    <string name="location_permission_required">Die Standortberechtigung wird benötigt, um die Entfernung zum Modell zu berechnen</string>
+    <string name="notification_channel_tracking">Verfolgung</string>
+    <string name="notification_tracking_text">Verfolgung läuft</string>
+    <string name="module_not_connected">Nicht verbunden!</string>
+    <string name="share_error">Der Screenshot kann nicht erstellt werden</string>
+    <string name="tts_test_phrase">Dies ist die Stimme von Simple Model Tracker. Entfernung 120 Meter.</string>
+    <string name="lora_e32_configure_title">LoRa-E32-Modul konfigurieren</string>
+    <string name="lora_io_mode">IO-Modus</string>
+    <string name="lora_fixed_mode">Fester Modus</string>
+    <string name="lora_wor_timing">WOR-Zeit:</string>
+    <string name="lora_fec">FEC:</string>
+    <string name="lora_e220_settings">LoRa-E220-Einstellungen...</string>
+    <string name="lora_e32_settings">LoRa-E32-Einstellungen...</string>
+    <string name="map_view_satellite">Satellit</string>
+    <string name="map_view_plan">Karte</string>
+    <string name="config_unsaved_title">Nicht gespeicherte Änderungen</string>
+    <string name="config_unsaved_msg">Die Einstellungen wurden geändert, aber nicht gespeichert. Vor dem Verlassen speichern?</string>
+    <string name="config_unsaved_save">Speichern</string>
+    <string name="config_unsaved_discard">Ohne Speichern verlassen</string>
+    <string name="config_unsaved_stay">Bleiben</string>
+    <string name="config_default_title">Standardeinstellungen wiederherstellen</string>
+    <string name="config_default_msg">Alle Einstellungen (Sprache, Einheiten, Verbindung, Modell, Sprachansagen...) werden durch ihren Standardwert ersetzt. Sie werden erst mit Speichern gespeichert. Die letzte bekannte Position des Modells bleibt erhalten. Fortfahren?</string>
+    <string name="config_default_confirm">Wiederherstellen</string>
+</resources>

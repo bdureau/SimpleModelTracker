@@ -1,5 +1,6 @@
 package com.bdureau.simplemodeltracker.config.ConfigModules;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
@@ -28,13 +29,13 @@ import com.physicaloid.lib.Physicaloid;
 
 import java.nio.ByteBuffer;
 
-/**
+/*
  * @description: This allows the configuration of Lora E220 Ebytes telemetry modules from an Android
  * phone or tablet using a ttl cable.
  * This is not perfect code but should work. Feel free to re-use it for your own project.
  * Make sure that you report any bugs or suggestions so that it can be improved
  * @author: boris.dureau@neuf.fr
- **/
+ */
 public class ConfigLoraE220 extends AppCompatActivity {
     Physicaloid mPhysicaloid;
     public String TAG = "ConfigLoraE220.class";
@@ -62,6 +63,14 @@ public class ConfigLoraE220 extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Back key and back gesture (onBackPressed() is no longer called for the gestures)
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Log.d(TAG, "back pressed");
+                finish();
+            }
+        });
         setContentView(R.layout.activity_config_lora);
 
         btRetrieveConfig = (Button) findViewById(R.id.butLoraRetrieveConfig);
@@ -359,11 +368,6 @@ public class ConfigLoraE220 extends AppCompatActivity {
         finish();
     }
 
-    @Override
-    public void onBackPressed() {
-        Log.d(TAG, "onBackPressed()");
-        finish();
-    }
     @Override
     public void onDestroy() {
         Log.d(TAG, "onDestroy()");

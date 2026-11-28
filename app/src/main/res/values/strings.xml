@@ -209,4 +209,14 @@
     <string name="lora_e220_settings">Lora E220 settings...</string>
     <string name="lora_e32_settings">Lora E32 settings...</string>
     <string name="copyright" translatable="false">Copyright (c) Boris du Reau 2016-2026</string>
+    <string name="map_view_satellite">Satellite</string>
+    <string name="map_view_plan">Map</string>
+    <string name="config_unsaved_title">Unsaved changes</string>
+    <string name="config_unsaved_msg">The settings were changed but not saved. Do you want to save them before leaving?</string>
+    <string name="config_unsaved_save">Save</string>
+    <string name="config_unsaved_discard">Leave without saving</string>
+    <string name="config_unsaved_stay">Stay</string>
+    <string name="config_default_title">Restore the default settings</string>
+    <string name="config_default_msg">Every setting (language, units, connection, model, voice announcements...) will be replaced by its default value. They are stored only when you press Save. The last known position of the model is kept. Continue?</string>
+    <string name="config_default_confirm">Restore</string>
 </resources>

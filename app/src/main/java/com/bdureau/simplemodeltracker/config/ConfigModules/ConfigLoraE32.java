@@ -1,7 +1,7 @@
 package com.bdureau.simplemodeltracker.config.ConfigModules;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -62,6 +62,14 @@ public class ConfigLoraE32 extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Back key and back gesture (onBackPressed() is no longer called for the gestures)
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Log.d(TAG, "back pressed");
+                finish();
+            }
+        });
         setContentView(R.layout.activity_config_lorae32);
 
         btRetrieveConfig = (Button) findViewById(R.id.butLoraRetrieveConfig);
@@ -318,11 +326,6 @@ public class ConfigLoraE32 extends AppCompatActivity {
 
 
     public void onClickDismiss(View v) {
-        finish();
-    }
-    @Override
-    public void onBackPressed() {
-        Log.d(TAG, "onBackPressed()");
         finish();
     }
     @Override

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konfiguracja modułu Bluetooth</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Konfiguracja modułu Bluetooth</h1>
+<p>Ten ekran konfiguruje moduł Bluetooth (HC-05, HC-06, JDY-30, JDY-31, SPP, AT-09), aby działał z lokalizatorem lub odbiornikiem: nazwę, PIN i prędkość.</p>
+<img src="file:///android_asset/help/images/bluetooth_module.jpg" alt="">
+<h2>Czego potrzebujesz</h2>
+<ul>
+<li>Kabla USB-TTL.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Przejściówki USB OTG (USB-C lub micro-USB, zależnie od telefonu).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Przewodów lub płytki przejściowej do podłączenia modułu do kabla.</li>
+</ul>
+<div class="note">Nowe moduły są zwykle ustawione na 9600 bodów, a płytki domyślnie używają 38400 bodów. Oba muszą mieć tę samą prędkość.</div>
+<div class="warn">Nigdy nie odłączaj modułu ani kabla podczas odczytu lub zapisu konfiguracji.</div>
+<h2>Odczyt konfiguracji</h2>
+<ol>
+<li>Podłącz moduł do telefonu kablem TTL i przejściówką OTG.</li>
+<li>Wybierz typ modułu z listy. Nie wiesz? Spróbuj HC-05, HC-06 lub Unknown.</li>
+<li>Dotknij <b>Odczytaj konfigurację</b>. Aplikacja próbuje 38400 bodów, a potem innych prędkości, aż moduł odpowie.</li>
+<li>Zostaną wyświetlone bieżące ustawienia modułu.</li>
+</ol>
+<h2>Zapis konfiguracji</h2>
+<ol>
+<li>Zmień nazwę, PIN i prędkość (38400, tak jak płytki).</li>
+<li>Dotknij <b>Zapisz konfigurację</b>. W razie błędu nic nie zostanie zmienione.</li>
+</ol>
+<div class="note">Powtórz dla każdego modułu, który chcesz skonfigurować.</div>
+</body>
+</html>

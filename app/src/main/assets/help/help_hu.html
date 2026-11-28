@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Model Tracker</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Simple Model Tracker</h1>
+<p>A Simple Model Tracker segít megtalálni a modelljét (rakéta, repülőgép, drón, autó, hajó vagy ballon). A fedélzeti GPS nyomkövető rádión küldi el a helyzetét; az alkalmazás ezt térképen mutatja, a távolsággal és az iránnyal együtt onnan, ahol Ön áll.</p>
+<h2>Amire szüksége van</h2>
+<ul>
+<li>Egy <b>GPS nyomkövető</b> a modellben, rádiómodullal (LoRa E220 / E32, 3DR) vagy Bluetooth modullal.</li>
+<li>A <b>vevő</b>: ugyanolyan rádiómodul, <b>USB OTG kábellel</b> a telefonhoz csatlakoztatva, vagy egy Bluetooth modul.</li>
+<li>A telefon bekapcsolt <b>helymeghatározása</b>, hogy kiszámítható legyen a modell távolsága.</li>
+</ul>
+<h2>Első lépések</h2>
+<ol>
+<li>Nyissa meg a <b>⋮ &gt; Alkalmazás beállításai</b> menüt: válassza ki a <b>kapcsolat típusát</b> (USB vagy Bluetooth), a vevő <b>átviteli sebességét</b> (alapértelmezés: 38400) és a <b>modell típusát</b>. Mentse.</li>
+<li>Kapcsolja be a nyomkövetőt a szabadban, ahonnan jól látszik az ég, és várja meg, amíg meghatározza a GPS helyzetét.</li>
+<li><b>USB</b>: csatlakoztassa a vevőt; az alkalmazás magától kapcsolódik (engedélyezze az USB hozzáférést). <b>Bluetooth</b>: koppintson a jobb felső <b>csatlakozás</b> gombra; első alkalommal válassza ki a modult a listából (lásd a Bluetooth súgót).</li>
+<li>A modell megjelenik a térképen, a távolság pedig a képernyő tetején.</li>
+</ol>
+<h2>A három oldal (lapozzon balra vagy jobbra)</h2>
+<ul>
+<li><b>Térkép</b>: Ön (személy ikon), a modell (a típusának ikonja), a kettőjük közötti vonal, a távolság és egy iránytű. A lent középen lévő gomb vált a <b>térkép</b> és a <b>műholdkép</b> között (Franciaországban az IGN légifotói, máshol az Esri képei).</li>
+<li><b>Információk</b>: a modell szélessége és hosszúsága, a műholdak száma, a <b>hdop</b> (a helyzet pontossága: minél kisebb, annál jobb; 2 alatt jó), a GPS magasság és sebesség, valamint a telefon helyzete.</li>
+<li><b>GPS üzenetek</b>: a nyomkövetőtől érkező nyers üzenetek. Hasznos annak ellenőrzésére, hogy működik-e a rádiókapcsolat.</li>
+</ul>
+<h2>A gombok</h2>
+<ul>
+<li><b>Jobbra fent</b>: a vevő csatlakoztatása / leválasztása.</li>
+<li><b>Jobbra lent</b>: hangos bemondások be / ki.</li>
+<li><b>Lent középen</b>: térkép vagy műholdkép (csak a térkép oldalon).</li>
+<li><b>Balra lent</b>: kilépés az alkalmazásból.</li>
+</ul>
+<h2>Hangos bemondások</h2>
+<p>Az alkalmazás bemondhatja a modell távolságát, a kapcsolatot és a műholdak elvesztését, így nem kell levennie a szemét a modellről. Ezeket a beállítások második oldalán választhatja ki.</p>
+<h2>Tippek a modell megtalálásához</h2>
+<ul>
+<li>A követés kikapcsolt képernyővel is folytatódik („Követés folyamatban” értesítés).</li>
+<li>A modell <b>utolsó ismert helyzete</b> megmarad, az alkalmazás bezárása után is: ha megszakad a jel, menjen erre a helyre.</li>
+<li>A „Műholdjel elveszett” bemondás akkor hangzik el, ha 30 másodpercig nem érkezett érvényes helyzet.</li>
+<li>Nincs hálózat a terepen? Indulás előtt nézze meg a területet a térképen (műholdképen is): a képek a telefonon maradnak.</li>
+</ul>
+<h2>A menü</h2>
+<ul>
+<li><b>Megosztás</b>: képernyőképet küld.</li>
+<li><b>Alkalmazás beállításai</b>: lásd a beállítások súgóját.</li>
+<li><b>3DR, BT, LoRa E220, LoRa E32 beállítások</b>: a rádió- vagy Bluetooth modulok beállítása TTL kábellel.</li>
+<li><b>Bluetooth eszköz</b>: a Bluetooth vevő kiválasztása.</li>
+<li><b>Súgó</b> és <b>Névjegy</b>.</li>
+</ul>
+</body>
+</html>

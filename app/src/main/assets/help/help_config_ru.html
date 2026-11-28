@@ -1,75 +1,44 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.45rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        h2 {
-            color: #2b6cb0;
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 0.98rem;
-        }
-        ul {
-            margin: 0 0 16px 0;
-            padding-left: 22px;
-        }
-        li {
-            margin-bottom: 8px;
-            font-size: 0.98rem;
-        }
-        li strong {
-            color: #1a202c;
-        }
-        .highlight {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 12px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-        .highlight p:last-child {
-            margin-bottom: 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настройки приложения</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Настройка Simple Model Tracker</h1>
-<p>Внешний вид, единицы измерения и поведение приложения настраиваются на двух удобных экранах параметров.</p>
-
-<h2>Первый экран: Общие настройки</h2>
+<h1>Настройки приложения</h1>
+<p>Настройки находятся на двух страницах: листайте влево или вправо. Нажмите <b>Сохранить</b> (значок дискеты), чтобы сохранить изменения, <b>По умолчанию</b>, чтобы вернуть стандартные значения, и <b>галочку</b>, чтобы закрыть.</p>
+<h2>Страница 1: общие</h2>
 <ul>
-    <li><strong>Цвет линии маршрута:</strong> Выбор цвета траектории движения модели, отображаемой на карте.</li>
-    <li><strong>Язык справки:</strong> Выбор языка документации приложения. Английский язык является основным и всегда актуален.</li>
-    <li><strong>Единицы измерения:</strong> Переключение между метрической (метры, км/ч) и имперской (футы, мили/ч) системами.</li>
-    <li><strong>Скорость передачи (Baud rate):</strong> Возможность изменить скорость последовательного порта при использовании низкоскоростных радиомодулей.</li>
-    <li><strong>Тип подключения:</strong> Выбор между Bluetooth и кабелем USB OTG. Bluetooth надежнее при ненадежном физическом USB-разъеме.</li>
-    <li><strong>Тип модели:</strong> Выбор различных значков на карте в зависимости от типа отслеживаемого летательного аппарата или ракеты.</li>
+<li><b>Цвет линии на карте</b>: цвет линии между вами и моделью.</li>
+<li><b>Язык приложения</b>: <b>Язык телефона</b> — как на телефоне; иначе выбранный язык используется для экранов, голоса и этой справки, независимо от языка телефона.</li>
+<li><b>Единицы измерения</b>: метры (км/ч) или футы (миль/ч).</li>
+<li><b>Скорость (бод)</b>: скорость связи с приёмником. Она должна совпадать со скоростью модуля приёмника (по умолчанию 38400).</li>
+<li><b>Тип подключения</b>: <b>USB</b> (кабель и переходник OTG) или <b>Bluetooth</b>. Bluetooth избавляет от проблем с плохо держащимся кабелем.</li>
+<li><b>Тип модели</b>: значок модели на карте и её название в голосовых сообщениях.</li>
 </ul>
-
-<h2>Второй экран: Голосовая телеметрия</h2>
-<div class="highlight">
-    <p>Настройка синтезатора речи для голосового оповещения о событиях телеметрии. Когда вы визуально следите за моделью в небе, звуковые подсказки позволяют получать ключевые данные, не отвлекаясь на экран. Вы можете выбрать типы озвучиваемых событий и настроить голос.</p>
-</div>
+<h2>Страница 2: голосовые сообщения</h2>
+<ul>
+<li><b>Сообщать о подключении/отключении</b>: сообщает о подключении и отключении приёмника.</li>
+<li><b>Сообщать о поиске спутников</b>: сообщает, когда трекер нашёл спутники и когда потерял их.</li>
+<li><b>Сообщать расстояние</b>: сообщает расстояние до модели.</li>
+<li><b>Сообщать об отсутствии подключения</b>: напоминает, что приёмник не подключён.</li>
+<li><b>Интервал сообщений</b>: время между двумя сообщениями (от 5 до 60 секунд).</li>
+<li><b>Сообщать расстояние, если оно изменилось на</b>: расстояние повторяется, только если оно изменилось хотя бы на эту величину (<b>Всегда</b> — при каждом интервале).</li>
+<li><b>Голос телеметрии</b>: голос для сообщений; нажмите <b>Проверить голос</b>, чтобы его послушать.</li>
+</ul>
+<div class="note">Голоса берутся из системы синтеза речи телефона. Если для вашего языка нет голоса, установите его в настройках Android (Синтез речи).</div>
 </body>
 </html>

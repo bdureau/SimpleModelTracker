@@ -1,44 +1,67 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #2c3e50;
-            background-color: #ffffff;
-            margin: 0;
-            padding: 16px 20px;
-        }
-        h1 {
-            color: #1a365d;
-            font-size: 1.5rem;
-            border-bottom: 2px solid #3182ce;
-            padding-bottom: 8px;
-            margin-top: 0;
-            margin-bottom: 16px;
-        }
-        p {
-            margin: 0 0 12px 0;
-            font-size: 1rem;
-        }
-        .highlight {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 10px 14px;
-            margin: 14px 0;
-            border-radius: 0 4px 4px 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Model Tracker</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
 </head>
 <body>
-<h1>Ayuda de Simple Model Tracker</h1>
-<p>Esta aplicación se puede utilizar con un módulo GPS conectado a un módulo de telemetría de largo alcance como Ebyte LoRa o 3DR.</p>
-<div class="highlight">
-    <p>Le permite rastrear cualquier modelo mostrando la última posición conocida directamente en el mapa.</p>
-</div>
-<p>Es posible conectarse al receptor de telemetría mediante un cable USB (OTG) o a través de un módulo Bluetooth.</p>
+<h1>Simple Model Tracker</h1>
+<p>Simple Model Tracker le ayuda a encontrar su modelo (cohete, avión, dron, coche, barco o globo). Un localizador GPS a bordo envía su posición por radio; la aplicación la muestra en un mapa con la distancia y la dirección desde donde usted está.</p>
+<h2>Lo que necesita</h2>
+<ul>
+<li>Un <b>localizador GPS</b> en el modelo, con un módulo de radio (LoRa E220 / E32, 3DR) o un módulo Bluetooth.</li>
+<li>El <b>receptor</b>: el mismo tipo de módulo de radio, conectado al teléfono con un <b>cable USB OTG</b>, o un módulo Bluetooth.</li>
+<li>La <b>ubicación</b> del teléfono activada, para calcular la distancia al modelo.</li>
+</ul>
+<h2>Para empezar</h2>
+<ol>
+<li>Abra el menú <b>⋮ &gt; Ajustes de la aplicación</b>: elija el <b>tipo de conexión</b> (USB o Bluetooth), la <b>velocidad (baudios)</b> de su receptor (38400 por defecto) y el <b>tipo de modelo</b>. Guarde.</li>
+<li>Encienda el localizador al aire libre, con el cielo despejado, y espere a que obtenga su posición GPS.</li>
+<li><b>USB</b>: conecte el receptor; la aplicación se conecta sola (acepte el permiso USB). <b>Bluetooth</b>: pulse el botón de <b>conexión</b> arriba a la derecha; la primera vez, elija su módulo en la lista (vea la ayuda Bluetooth).</li>
+<li>El modelo aparece en el mapa, con la distancia en la parte superior de la pantalla.</li>
+</ol>
+<h2>Las tres páginas (deslice a la izquierda o a la derecha)</h2>
+<ul>
+<li><b>Mapa</b>: usted (icono de persona), el modelo (icono de su tipo), la línea entre ambos, la distancia y una brújula. El botón abajo en el centro cambia entre el <b>mapa</b> y la <b>vista satélite</b> (fotos aéreas del IGN en Francia, Esri en el resto del mundo).</li>
+<li><b>Información</b>: latitud y longitud del modelo, número de satélites, <b>hdop</b> (precisión de la posición: cuanto más pequeño, mejor; por debajo de 2 es bueno), altitud y velocidad GPS, y la posición del teléfono.</li>
+<li><b>Tramas GPS</b>: los mensajes recibidos del localizador tal cual. Útil para comprobar que el enlace de radio funciona.</li>
+</ul>
+<h2>Los botones</h2>
+<ul>
+<li><b>Arriba a la derecha</b>: conectar / desconectar el receptor.</li>
+<li><b>Abajo a la derecha</b>: avisos de voz activados / desactivados.</li>
+<li><b>Abajo en el centro</b>: mapa o vista satélite (solo en la página del mapa).</li>
+<li><b>Abajo a la izquierda</b>: salir de la aplicación.</li>
+</ul>
+<h2>Avisos de voz</h2>
+<p>La aplicación puede anunciar la distancia al modelo, la conexión y la pérdida de los satélites, para que no aparte la vista del modelo. Elíjalos en la segunda página de los ajustes.</p>
+<h2>Consejos para recuperar su modelo</h2>
+<ul>
+<li>El seguimiento continúa con la pantalla apagada (notificación «Seguimiento en curso»).</li>
+<li>Se guarda la <b>última posición conocida</b> del modelo, incluso después de cerrar la aplicación: si se pierde la señal, vaya a esa posición.</li>
+<li>Se anuncia «Adquisición de satélites perdida» cuando no se ha recibido ninguna posición válida durante 30 segundos.</li>
+<li>¿Sin red en el terreno? Muestre la zona en el mapa (y en vista satélite) antes de salir: las imágenes se quedan en el teléfono.</li>
+</ul>
+<h2>El menú</h2>
+<ul>
+<li><b>Compartir</b>: envía una captura de pantalla.</li>
+<li><b>Ajustes de la aplicación</b>: vea la ayuda de los ajustes.</li>
+<li><b>Ajustes 3DR, BT, Lora E220, Lora E32</b>: configure sus módulos de radio o Bluetooth con un cable TTL.</li>
+<li><b>dispositivo Bluetooth</b>: elija el receptor Bluetooth.</li>
+<li><b>Ayuda</b> y <b>Acerca de</b>.</li>
+</ul>
 </body>
 </html>

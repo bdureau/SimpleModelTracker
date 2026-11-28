@@ -1,0 +1,221 @@
+<resources>
+    <string name="app_name">SimpleModelTracker</string>
+    <!-- GPS -->
+    <string name="gps_network_not_enabled">Bekapcsolja a GPS-t?</string>
+    <string name="open_location_settings">OK</string>
+    <string name="Cancel">Mégse</string>
+    <string name="gps_status">GPS állapot</string>
+    <string name="satellites">Műholdak</string>
+    <string name="hdop">hdop</string>
+    <string name="gps_altitude">GPS magasság</string>
+    <string name="gps_speed">GPS sebesség</string>
+    <string name="location_age">Pozíció kora</string>
+    <string name="time_sat_acquisition">Műholdkeresés ideje</string>
+    <string name="tel_latitude">Telefon szélesség</string>
+    <string name="tel_longitude">Telefon hosszúság</string>
+    <string name="latitude">Szélesség</string>
+    <string name="longitude">Hosszúság</string>
+
+    <!-- config -->
+    <string name="color_black">FEKETE</string>
+    <string name="color_white">FEHÉR</string>
+    <string name="color_magenta">BÍBOR</string>
+    <string name="color_blue">KÉK</string>
+    <string name="color_yellow">SÁRGA</string>
+    <string name="color_green">ZÖLD</string>
+    <string name="color_gray">SZÜRKE</string>
+    <string name="color_cyan">CIÁN</string>
+    <string name="color_dkgray">SÖTÉTSZÜRKE</string>
+    <string name="color_ltgray">VILÁGOSSZÜRKE</string>
+    <string name="color_red">PIROS</string>
+    <!-- Application preference screen-->
+    <string name="titre_application_pref">Alkalmazás beállításai</string>
+    <string name="map_line_color">Vonal színe a térképen</string>
+    <string name="altigps_config">AltiGPS beállítás</string>
+    <string name="application_langage_config">Alkalmazás nyelve</string>
+    <string name="application_units_config">Mértékegységek</string>
+    <string name="baud_rate">Átviteli sebesség (baud)</string>
+    <string name="connection_type">Kapcsolat típusa</string>
+    <string name="telemetry_voice">Telemetria hang</string>
+    <string name="test_telemetry_voice">Hang tesztelése</string>
+    <string name="phone_english">Angol</string>
+    <string name="phone_french">Francia</string>
+    <string name="phone_language">Telefon nyelve</string>
+    <string name="config_unit_meters">Méter</string>
+    <string name="config_unit_feet">Láb</string>
+
+    <!-- About screen -->
+    <string name="about_screen">Névjegy</string>
+    <string name="simple_tracker_version">Simple Tracker verzió</string>
+    <string name="dismiss_about">Bezárás</string>
+    <string name="version"> pre 2.0.0 candidate 4</string>
+
+    <!--connection screen -->
+    <string name="select_device_to_use">Válassza ki a használt eszközt</string>
+
+    <!-- bluetooth messages -->
+    <string name="BT_msg1">A Bluetooth nem érhető el</string>
+    <string name="BT_msg2">Nincs párosított Bluetooth eszköz.</string>
+    <string name="select_bluetooth_device">Bluetooth eszköz kiválasztása</string>
+
+    <!-- Menu -->
+    <string name="share">Megosztás</string>
+    <string name="help">Súgó</string>
+    <string name="about">Névjegy</string>
+    <string name="action_settings">Alkalmazás beállításai</string>
+    <string name="bluetooth_device">Bluetooth eszköz</string>
+    <string name="disconnected">leválasztva</string>
+    <string name="connected">Csatlakoztatva</string>
+
+    <!--telemetry module config -->
+    <string name="m3DR_load_cfg">A 3DR modul beállításainak betöltése</string>
+    <string name="m3DR_retrieving_cfg">Beállítások kiolvasása</string>
+    <string name="m3DR_no_errors">Mentés hiba nélkül\n AT&amp;W futtatása</string>
+    <string name="m3DR_we_have_errors">Hiba történt\n nincs mentés\n Próbálja újra</string>
+    <string name="m3DR_saving_cancelled">A mentés megszakítva</string>
+    <string name="m3DR_run_command">Parancs futtatása </string>
+    <string name="m3DR_cancel_retrieve">Kiolvasás megszakítása</string>
+    <string name="m3DR_run_at0">AT0 parancs futtatása (kilépés az AT módból)</string>
+    <string name="m3DR_run_save">Mentési parancsok futtatása</string>
+    <string name="m3DR_save_cfg">Beállítások mentése</string>
+    <string name="m3DR_Cancel">Mégse</string>
+    <string name="m3DR_attempt_con">Csatlakozás a 3DR modulhoz</string>
+    <string name="m3DR_attempt_con2">Csatlakozási kísérlet:</string>
+    <string name="m3DR_connect_ok">Sikeres csatlakozás:</string>
+    <string name="m3DR_failed_con">A csatlakozás nem sikerült.\n Húzza ki és dugja vissza az USB-t\n Indítsa újra az alkalmazást\n Majd próbálja újra</string>
+    <string name="m3DR_connecting">Csatlakozás</string>
+    <string name="configure_telemetry_module">Telemetria modul beállítása</string>
+    <string name="m3DR_version">Verzió:</string>
+    <string name="rssi">RSSI:</string>
+    <string name="format">Formátum:</string>
+    <string name="baud">Baud</string>
+    <string name="air_speed">Rádiós sebesség</string>
+    <string name="net_id">Net ID</string>
+    <string name="tx_power">Adóteljesítmény</string>
+    <string name="ecc">ECC</string>
+    <string name="op_resend">Op Resend</string>
+    <string name="rts_cts">RTS CTS</string>
+    <string name="mavlink">Mavlink</string>
+    <string name="lbt_rssi">LBT RSSI</string>
+    <string name="min_freq">Min. frekv.</string>
+    <string name="max_freq">Max. frekv.</string>
+    <string name="nbr_of_channels">Csatornák száma</string>
+    <string name="duty_cycle">Kitöltési tényező</string>
+    <string name="max_win_ms">Max. ablak (ms)</string>
+    <string name="retrieve_config">Beállítások kiolvasása</string>
+    <string name="m3DR_save_config">Beállítások mentése</string>
+    <string name="bt_info_msg">Itt beállíthat egy Bluetooth modult. A modul telefonhoz csatlakoztatásához TTL kábel és adapter szükséges. Nézze meg az online súgót</string>
+    <string name="bt_info_title">Bluetooth modul beállítása</string>
+    <string name="bt_info_ok">OK</string>
+    <string name="loading_bt_config_msg">A Bluetooth modul beállításainak betöltése</string>
+    <string name="dr_info_msg">Itt beállíthat egy 3DR telemetria modult. A modul telefonhoz csatlakoztatásához TTL kábel és adapter szükséges. Nézze meg az online súgót</string>
+    <string name="dr_info_title">3DR modul beállítása</string>
+    <string name="configure_bluetooth_module">Bluetooth modul beállítása</string>
+    <string name="module">Modul:</string>
+    <string name="bt_baud_rate">Átviteli sebesség:</string>
+    <string name="pin">PIN:</string>
+    <string name="module_name">Modul neve:</string>
+
+    <!-- Lora module-->
+    <string name="lora_configure_module_title">LoRa modul beállítása</string>
+    <string name="lora_module_channel">Csatorna:</string>
+    <string name="lora_module_trans_mode">Átviteli mód:</string>
+    <string name="lora_module_address">Cím:</string>
+    <string name="lora_module_channel_rssi">Csatorna RSSI</string>
+    <string name="lora_module_key">Kulcs:</string>
+    <string name="lora_module_parity">Paritás</string>
+    <string name="lora_module_wor_cycle">WOR ciklus</string>
+    <string name="lora_module_lbt">LBT:</string>
+    <string name="lora_module_air_rate">Rádiós sebesség:</string>
+    <string name="lora_module_power">Teljesítmény:</string>
+    <string name="lora_module_packet_rssi">Csomag RSSI:</string>
+    <string name="lora_module_packet_size">Csomagméret:</string>
+    <string name="lora_module_config_msg">Itt beállíthatja a LoRa telemetria modulokat</string>
+    <string name="lora_module_config_msg_title">LoRa telemetria modul beállítása</string>
+    <string name="lora_module_config_button_ok">OK</string>
+    <string name="lora_module_loading_config_msg">A LoRa modul beállításainak betöltése</string>
+    <string name="lora_module_channel_msg">A modul csatornája nem lehet üres</string>
+    <string name="lora_module_invalid_channel">Érvénytelen csatorna</string>
+    <string name="lora_module_channel_value_msg">A csatorna értéke 0 és 83 között lehet</string>
+    <string name="lora_module_address_empty_msg">A modul címe nem lehet üres</string>
+    <string name="lora_module_address_range">A cím értéke 0 és 65535 között lehet</string>
+    <string name="lora_module_address_invalid">Érvénytelen cím</string>
+    <string name="lora_module_updating_address_msg">A modul címének frissítése</string>
+    <string name="lora_module_updating_msg2">Soros sebesség, paritás és rádiós sebesség frissítése</string>
+    <string name="lora_module_updating_msg3">Csomag, RSSI zaj és adóteljesítmény frissítése</string>
+    <string name="lora_module_updating_msg4">Csatorna frissítése</string>
+    <string name="lora_module_updating_msg5">RSSI bájt, átviteli mód, LBT és WOR ciklus frissítése</string>
+    <string name="lora_module_updating_msg6">Kulcs frissítése</string>
+    <string name="lora_module_connecting_msg">Csatlakozás a LoRa modulhoz</string>
+
+    <string name="module_name_cannot_be_empty_msg">A modul neve nem lehet üres\n</string>
+    <string name="module_pin_cannot_be_empty_msg">A modul PIN kódja nem lehet üres\n</string>
+    <string name="attempting_connect_msg">Csatlakozás a Bluetooth modulhoz</string>
+    <string name="attempting_connect_bt_msg">Csatlakozás a Bluetooth modulhoz</string>
+
+    <string name="_3dr_settings">3DR beállítások...</string>
+    <string name="bt_settings">BT beállítások...</string>
+
+    <string name="main_screen_actity">Mégse</string>
+    <string name="MS_msg1">Csatlakozás...</string>
+    <string name="MS_msg2">Kérem, várjon!!!</string>
+    <string name="notconnected_msg">Nincs kapcsolat, csatlakoztassa a vevő modult</string>
+    <string name="sat_acq_complete_msg">Műholdak megtalálva</string>
+    <string name="sat_acq_lost_msg">Műholdjel elveszett</string>
+    <string name="credit_goes_to_philippe_huguenin_bergenat_n_for_all_the_testing">Köszönet Philippe Huguenin-Bergenat-nak \n a sok tesztelésért</string>
+    <string name="distance">Távolság</string>
+
+    <string name="share_with">Megosztás ezzel</string>
+    <string name="share_file">Fájl megosztása</string>
+    <string name="simpletracker_has_shared">A SimpleTracker információt osztott meg Önnel</string>
+    <string name="no_app_available">Nincs elérhető alkalmazás</string>
+    <string name="model_rocket">Rakéta</string>
+    <string name="model_boat">Hajó</string>
+    <string name="model_car">Autó</string>
+    <string name="model_ballon">Hőlégballon</string>
+    <string name="model_plane">Repülőgép</string>
+    <string name="model_type">Modell típusa:</string>
+
+
+    <!-- added: voice announcements, drone, messages -->
+    <string name="model_drone">Drón</string>
+    <string name="telemetry_config">Telemetria beállítása</string>
+    <string name="event_connected_disconnected">Csatlakozás/leválasztás esemény</string>
+    <string name="event_satellite_acquisition">Műholdkeresés esemény</string>
+    <string name="event_distance">Távolság esemény</string>
+    <string name="event_not_connected">Nincs kapcsolat esemény</string>
+    <string name="announce_interval">Bemondások gyakorisága</string>
+    <string name="distance_min_change">Távolság bemondása, ha ennyit változott</string>
+    <string name="announce_always">Mindig</string>
+    <string name="seconds_value">%1$d mp</string>
+    <string name="unit_short_meters">m</string>
+    <string name="unit_short_feet">ft</string>
+    <string name="speed_kmh">km/h</string>
+    <string name="speed_mph">mph</string>
+    <string name="usb_permission_denied">Az USB engedély nincs megadva</string>
+    <string name="usb_device_detected">USB eszköz észlelve, csatlakozás</string>
+    <string name="connection_failed">A csatlakozás nem sikerült</string>
+    <string name="location_permission_required">A modell távolságának kiszámításához helymeghatározási engedély szükséges</string>
+    <string name="notification_channel_tracking">Követés</string>
+    <string name="notification_tracking_text">Követés folyamatban</string>
+    <string name="module_not_connected">Nincs kapcsolat!</string>
+    <string name="share_error">A képernyőkép nem készíthető el</string>
+    <string name="tts_test_phrase">Ez a Simple Model Tracker hangja. Távolság 120 méter.</string>
+    <string name="lora_e32_configure_title">LoRa E32 modul beállítása</string>
+    <string name="lora_io_mode">IO mód</string>
+    <string name="lora_fixed_mode">Fix mód</string>
+    <string name="lora_wor_timing">WOR időzítés:</string>
+    <string name="lora_fec">FEC:</string>
+    <string name="lora_e220_settings">LoRa E220 beállítások...</string>
+    <string name="lora_e32_settings">LoRa E32 beállítások...</string>
+    <string name="map_view_satellite">Műhold</string>
+    <string name="map_view_plan">Térkép</string>
+    <string name="config_unsaved_title">Nem mentett módosítások</string>
+    <string name="config_unsaved_msg">A beállítások megváltoztak, de nincsenek mentve. Menti őket kilépés előtt?</string>
+    <string name="config_unsaved_save">Mentés</string>
+    <string name="config_unsaved_discard">Kilépés mentés nélkül</string>
+    <string name="config_unsaved_stay">Maradok</string>
+    <string name="config_default_title">Alapértelmezett beállítások visszaállítása</string>
+    <string name="config_default_msg">Minden beállítás (nyelv, mértékegységek, kapcsolat, modell, hangos bemondások...) az alapértékre áll vissza. Csak a Mentés gombbal kerülnek tárolásra. A modell utolsó ismert helyzete megmarad. Folytatja?</string>
+    <string name="config_default_confirm">Visszaállítás</string>
+</resources>

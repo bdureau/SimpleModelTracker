@@ -301,14 +301,8 @@ public class ConsoleApplication extends Application {
 
     public Configuration getAppLocal() {
 
-        Locale locale = null;
-        if (AppConf.getApplicationLanguage() == 1) {
-            locale = Locale.FRENCH;//new Locale("fr_FR");
-        } else if (AppConf.getApplicationLanguage() == 2) {
-            locale = Locale.ENGLISH;//new Locale("en_US");
-        } else {
-            locale = Locale.getDefault();
-        }
+        // Same rule as the screens (setting "Application language", see LanguageHelper)
+        Locale locale = new Locale(LanguageHelper.getLanguage(AppConf));
 
 
         Configuration config = new Configuration();

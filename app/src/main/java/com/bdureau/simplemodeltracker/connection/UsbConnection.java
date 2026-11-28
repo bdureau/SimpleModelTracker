@@ -1,12 +1,12 @@
 package com.bdureau.simplemodeltracker.connection;
-/**
+/*
  *
  *   @description: This is the USB connection class. Not that the input strean has been overwritten
  *   from the USB library to fix a bug
  *
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbDeviceConnection;
 import android.hardware.usb.UsbManager;
@@ -16,9 +16,6 @@ import android.util.Log;
 import com.felhr.usbserial.UsbSerialDevice;
 import com.felhr.usbserial.UsbSerialInterface;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 

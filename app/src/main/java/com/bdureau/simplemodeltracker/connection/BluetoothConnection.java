@@ -1,10 +1,10 @@
 package com.bdureau.simplemodeltracker.connection;
-/**
+/*
  *
  *   @description: This class has all the methods to deal with your bluetooth connection
  *   @author: boris.dureau@neuf.fr
  *
- **/
+ */
 
 import android.Manifest;
 import android.bluetooth.BluetoothAdapter;

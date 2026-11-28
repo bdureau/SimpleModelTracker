@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuração de um módulo de telemetria 3DR</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:#2c3e50;background:#fff;margin:0;padding:16px 20px}
+h1{color:#1a365d;font-size:1.45rem;border-bottom:2px solid #3182ce;padding-bottom:8px;margin:0 0 16px 0}
+h2{color:#2b6cb0;font-size:1.15rem;margin:22px 0 10px 0}
+p{margin:0 0 12px 0;font-size:.98rem}
+ul,ol{margin:0 0 16px 0;padding-left:22px}
+li{margin-bottom:8px;font-size:.98rem}
+b{color:#1a202c}
+img{max-width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);margin:8px 0 12px 0;display:block}
+.note{background:#ebf8ff;border-left:4px solid #3182ce;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.warn{background:#fff5f5;border-left:4px solid #e53e3e;padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0;color:#9b2c2c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Configuração de um módulo de telemetria 3DR</h1>
+<p>Os módulos de rádio 3DR chegam mais longe do que o Bluetooth. Funcionam aos pares: um no modelo e outro ligado ao telemóvel. Este ecrã lê e altera as suas definições.</p>
+<img src="file:///android_asset/help/images/3DR_module-small.png" alt="">
+<h2>O que precisa</h2>
+<ul>
+<li>Um cabo USB-TTL.<img src="file:///android_asset/help/images/ttl_cable-small.jpg" alt=""></li>
+<li>Um adaptador USB OTG (USB-C ou micro-USB, conforme o telemóvel).<img src="file:///android_asset/help/images/usb_adpter-small.jpg" alt=""></li>
+<li>Fios ou uma placa adaptadora para ligar o módulo ao cabo.</li>
+</ul>
+<div class="note">Os módulos novos vêm normalmente a 57600 baud, enquanto as placas usam 38400 baud por predefinição. Os <b>dois módulos do par</b> têm de ter as mesmas definições: velocidade, Net ID, frequências, canais e velocidade rádio (air speed).</div>
+<div class="note">Um módulo potente pode consumir mais corrente do que o telemóvel consegue fornecer: se necessário, use um hub USB alimentado.</div>
+<div class="warn">Nunca desligue o módulo nem o cabo durante a leitura ou a gravação da configuração.</div>
+<h2>Ler a configuração</h2>
+<ol>
+<li>Ligue o módulo ao telemóvel com o cabo TTL e o adaptador OTG.</li>
+<li>Toque em <b>Ler configuração</b>. A aplicação tenta as velocidades habituais até o módulo responder.</li>
+<li>São mostradas as definições atuais do módulo.</li>
+</ol>
+<h2>Guardar a configuração</h2>
+<ol>
+<li>Altere as definições (velocidade, Net ID, frequências, velocidade rádio, potência...).</li>
+<li>Toque em <b>Guardar configuração</b>: as definições são gravadas na memória do módulo. Em caso de erro, nada é alterado.</li>
+</ol>
+<div class="note">Faça o mesmo no segundo módulo do par, com os mesmos valores.</div>
+</body>
+</html>
